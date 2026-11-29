@@ -513,7 +513,7 @@ body.toc-open{overflow:hidden}
 .toc-item a{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.45rem 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)} /* reference range as smaller subtext beneath the title (Kevin 29 Nov) */
 .toc-item a:hover .toc-label{color:var(--accent)}
 .toc-l0 .toc-label{font-weight:700}
-.toc-l1{padding-left:1.25rem}
+.toc-l1{padding-left:2rem} /* ms2 indented one clear step under ms1 (Kevin 29 Nov) */
 .toc-l2{padding-left:2.5rem}
 .toc-l3{padding-left:3.75rem}
 .toc-label{min-width:0}
