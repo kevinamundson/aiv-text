@@ -324,12 +324,34 @@
   /* Chapter grid (5 across) for one book. Chapter numbers are retained for
      listing the Psalms within their books (Kevin 29 Nov). */
   function chapterGrid(gb) { return chapterRangeGrid(gb, 1, gb[2]); }
-  /* Chapter grid for a chapter range (the expandable grid under an ms1 entry). */
+  /* For a book, the chapters that carry a d (superscript) and/or a qd
+     (postscript), from the TOC data. Used for the Psalm chapter corner tags
+     (Kevin 29 Nov). */
+  function chapterMarks(bookId) {
+    var marks = {};
+    var entries = (window.AIV_TOC && window.AIV_TOC[bookId]) || [];
+    entries.forEach(function (e) {
+      if (e[0] === "d" || e[0] === "qd") {
+        var m = marks[e[2]] || (marks[e[2]] = {});
+        m[e[0]] = true;
+      }
+    });
+    return marks;
+  }
+  /* Chapter grid for a chapter range (the expandable grid under an ms1 entry).
+     For Psalms, a chapter that has a d gets a top-left corner tag and one
+     that has a qd gets a bottom-right corner tag (Kevin 29 Nov). */
   function chapterRangeGrid(gb, startCh, endCh) {
+    var marks = (gb[0] === "PSA") ? chapterMarks("PSA") : null;
     var ul = el("ul", "panel-grid" + ((endCh - startCh + 1) < 5 ? " few" : ""));
     ul.setAttribute("aria-label", "Chapters " + startCh + "–" + endCh + " of " + gb[1]);
     for (var i = startCh; i <= endCh; i++) {
-      var li = el("li"), a = el("a", "", String(i)); a.href = href(gb[0], i);
+      var cls = "";
+      if (marks && marks[i]) {
+        if (marks[i].d) cls += " has-d";
+        if (marks[i].qd) cls += " has-qd";
+      }
+      var li = el("li"), a = el("a", cls.trim(), String(i)); a.href = href(gb[0], i);
       a.setAttribute("aria-label", (gb[0] === "PSA" ? "Psalm " : gb[1] + " ") + i);
       if (gb[0] === curBook && String(i) === curCh) a.setAttribute("aria-current", "page");
       li.appendChild(a); ul.appendChild(li);

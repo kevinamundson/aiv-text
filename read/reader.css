@@ -246,9 +246,15 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 .panel-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}
 .panel-grid.few{display:flex;justify-content:center}
 .panel-grid.few li{width:calc((100% - 4 * .35rem) / 5)}
-.panel-grid a{display:block;text-align:center;padding:.4rem 0;border-radius:.35rem;background:rgba(255,255,255,.08);text-decoration:none;color:#f0e6cf}
+.panel-grid a{display:block;text-align:center;padding:.4rem 0;border-radius:.35rem;background:rgba(255,255,255,.08);text-decoration:none;color:#f0e6cf;position:relative;overflow:hidden}
 .panel-grid a:hover,.panel-grid a:focus-visible{background:rgba(255,255,255,.2)}
 .panel-grid a[aria-current]{background:var(--gold);color:#1f1f1f}
+/* Psalm chapter corner tags (Kevin 29 Nov): a small gold angled corner tag in
+   the top left of a chapter that has a d (superscript) and in the bottom right
+   of a chapter that has a qd (postscript). overflow:hidden above clips the
+   tags to the cell, so the rounded outside corner is kept. */
+.panel-grid a.has-d::before{content:"";position:absolute;top:0;left:0;width:0;height:0;border-style:solid;border-width:9px 9px 0 0;border-color:var(--gold) transparent transparent transparent}
+.panel-grid a.has-qd::after{content:"";position:absolute;bottom:0;right:0;width:0;height:0;border-style:solid;border-width:0 0 9px 9px;border-color:transparent transparent var(--gold) transparent}
 /* Book view toggle (Kevin 29 Nov): a button whose label spans columns 1-4
    of the five-column grid, with the bookmark icon over column 5. It switches
    the book navigation area between Chapters (outline icon) and the ms1
