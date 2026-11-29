@@ -596,10 +596,10 @@
     if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); setOpen(false); return; }
     if (!panel.hidden || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    /* In page reading mode the arrow keys turn pages, not chapters
+    /* In the paged reading modes the arrow keys turn pages, not chapters
        (Kevin 29 Nov). readMode/prevPage/nextPage are defined in the reading
        modes section below; this only runs on a keypress, after the IIFE. */
-    if (readMode === "pages") {
+    if (isBookMode()) {
       if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prevPage(); return; }
       if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); nextPage(); return; }
     }
@@ -899,7 +899,7 @@
   var readModeBtn = null, themeBtn = null;
   var mainText = document.querySelector("main.text");
   var pageBar = null, pageLabel = null, pagePrev = null, pageNext = null;
-  var pageIndex = 0, totalPages = 1, pageWidth = 0;
+  var pageIndex = 0, totalPages = 1, pageWidth = 0, pageStep = 0;
   function isBookMode() { return readMode === "pages" || readMode === "split"; }
   /* Top-bar buttons. The chapter HTML predates them, so they are built here
      at runtime (and the next reader rebuild will carry them in the template,
@@ -1167,7 +1167,7 @@
         var url = "/read/" + curBook + "/" + sec.startCh;
         if (location.pathname !== url) history.pushState({section: idx}, "", url);
       } catch (e) {}
-      if (readMode === "pages") {
+      if (isBookMode()) {
         pageIndex = opts.atEnd ? 9999 : 0;
         showPageBar(true);
         /* The bar shows only the Book Title on the first page of a section,
@@ -1181,7 +1181,7 @@
           layoutPages();
           updateBarTitle();
           showLowerNav();
-          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages" && sectionViewActive) { layoutPages(); updateBarTitle(); } });
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (isBookMode() && sectionViewActive) { layoutPages(); updateBarTitle(); } });
         });
       } else {
         showPageBar(false);
@@ -1196,7 +1196,7 @@
       curSectionIdx = -1;
       showChapterView();
       applyBookTypography(true);
-      if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+      if (isBookMode()) { pageIndex = 0; layoutPages(); showPageBar(true); }
       return false;
     });
   }
@@ -1238,15 +1238,10 @@
     bookEl.textContent = bookName;
     secEl.textContent = secName || "";
     /* Show the section line only once the section title is no longer visible
-       in the pane: in Page view that is any page after the first; in Split
-       view it is once the heading has scrolled out of view. */
+       in the pane: in either paged view that is any page after the first. */
     var showSec = false;
     if (secName) {
-      if (readMode === "pages") showSec = pageIndex > 0;
-      else if (readMode === "split") {
-        var h = mainText ? mainText.querySelector(".usfm-ms1") : null;
-        showSec = !h || h.getBoundingClientRect().bottom <= 0;
-      }
+      if (isBookMode()) showSec = pageIndex > 0;
     }
     body.classList.toggle("bar-show-section", showSec);
   }
@@ -1312,12 +1307,12 @@
         if (!wasBook || !sectionViewActive) {
           applyBookTypography(false);
           showSectionView(curSectionIdx, {});
-        } else if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+        } else if (isBookMode()) { pageIndex = 0; layoutPages(); showPageBar(true); }
         else { showPageBar(false); if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; } }
       } else {
         if (sectionViewActive) showChapterView();
         applyBookTypography(true);
-        if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+        if (isBookMode()) { pageIndex = 0; layoutPages(); showPageBar(true); }
         else { showPageBar(false); if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; } }
       }
     } else {
@@ -1451,20 +1446,33 @@
     });
   }
   function layoutPages() {
-    if (readMode !== "pages" || !mainText) return;
+    /* Paginated reading (Kevin 29 Nov): Page view shows one column per page;
+       Split view shows two columns per page. The page advance is the pane
+       width plus, in Split, the column gap between the two columns on a
+       page — that gap also sits between the last column of one page and the
+       first column of the next, so the advance must include it or the pages
+       drift by one gap per turn. */
+    if (!isBookMode() || !mainText) return;
     pageWidth = mainText.clientWidth;
     if (!pageWidth) return;
-    mainText.style.columnWidth = pageWidth + "px";
-    totalPages = Math.max(1, Math.ceil(mainText.scrollWidth / pageWidth));
+    var cols = (readMode === "split") ? 2 : 1;
+    var gap = 0;
+    if (cols > 1) {
+      try { gap = parseFloat(getComputedStyle(mainText).columnGap) || 0; } catch (e) { gap = 0; }
+    }
+    var colW = (pageWidth - (cols - 1) * gap) / cols;
+    mainText.style.columnWidth = colW + "px";
+    pageStep = pageWidth + (cols > 1 ? gap : 0);
+    totalPages = Math.max(1, Math.ceil((mainText.scrollWidth + gap) / pageStep));
     if (pageIndex > totalPages - 1) pageIndex = totalPages - 1;
-    mainText.scrollLeft = pageIndex * pageWidth;
+    mainText.scrollLeft = pageIndex * pageStep;
     updatePageBar();
   }
   function goToPage(i) {
-    if (readMode !== "pages" || !mainText) return;
+    if (!isBookMode() || !mainText) return;
     layoutPages();
     pageIndex = Math.max(0, Math.min(totalPages - 1, i));
-    mainText.scrollTo({left: pageIndex * pageWidth, behavior: "smooth"});
+    mainText.scrollTo({left: pageIndex * pageStep, behavior: "smooth"});
     updatePageBar();
     updateBarTitle();
     /* A new page appears: show the lower navigation (mobile), then let it
@@ -1501,7 +1509,7 @@
     }
   }
   function nextPage() {
-    if (readMode !== "pages") return;
+    if (!isBookMode()) return;
     if (pageIndex < totalPages - 1) { goToPage(pageIndex + 1); return; }
     /* At the last page: the next section, else the next chapter in a book
        without sections, else the next book. */
@@ -1517,7 +1525,7 @@
     goToNextBook();
   }
   function prevPage() {
-    if (readMode !== "pages") return;
+    if (!isBookMode()) return;
     if (pageIndex > 0) { goToPage(pageIndex - 1); return; }
     /* At the first page: the previous section, else the previous chapter in
        a book without sections, else the previous book. */
@@ -1527,15 +1535,15 @@
     if (ch > 1) { location.href = "/read/" + curBook + "/" + (ch - 1); return; }
     goToPrevBook();
   }
-  /* Swipe left/right to turn pages (touch). */
+  /* Swipe left/right to turn pages (touch). Works in both paged views. */
   var touchX = null, touchY = null;
   if (mainText) {
     mainText.addEventListener("touchstart", function (e) {
-      if (readMode !== "pages" || !e.changedTouches.length) return;
+      if (!isBookMode() || !e.changedTouches.length) return;
       touchX = e.changedTouches[0].clientX; touchY = e.changedTouches[0].clientY;
     }, {passive: true});
     mainText.addEventListener("touchend", function (e) {
-      if (readMode !== "pages" || touchX == null || !e.changedTouches.length) return;
+      if (!isBookMode() || touchX == null || !e.changedTouches.length) return;
       var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
       touchX = touchY = null;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
@@ -1547,77 +1555,27 @@
      of the split view back to scrolling. */
   window.addEventListener("resize", function () {
     if (readMode === "split" && !isDesktop()) { applyReadMode("scroll"); return; }
-    if (readMode === "pages") layoutPages();
+    if (isBookMode()) layoutPages();
     /* A viewport grown to desktop size shows the lower navigation again. */
     if (!isMobileNav()) body.classList.remove("nav-hidden");
   });
-  /* In Split view the section line appears in the bar once the section title
-     has scrolled out of view (Kevin 29 Nov). */
-  window.addEventListener("scroll", function () {
-    if (readMode === "split") updateBarTitle();
-  }, {passive: true});
-  window.addEventListener("load", function () { if (readMode === "pages") layoutPages(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages") layoutPages(); });
+  window.addEventListener("load", function () { if (isBookMode()) layoutPages(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (isBookMode()) layoutPages(); });
   buildPageBar();
   ensureHeaderButtons();
   applyReadMode(readMode);
-  /* In Book Mode the chapter fabs are page buttons, not chapter buttons.
-     Page view: turn one page (past the end of a section, the next section).
-     Split view: scroll one viewport (past the end of a section, the next
-     section). Scrolling view: the fabs keep their normal chapter links. */
-  function splitNextPage() {
-    var nearBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 20);
-    if (nearBottom && useSectionView) {
-      var list = ms1Entries(curBook);
-      if (curSectionIdx >= 0 && curSectionIdx < list.length - 1) {
-        showSectionView(curSectionIdx + 1, {});
-        window.scrollTo(0, 0);
-        return;
-      }
-      /* Last section: the next book, chapter 1. */
-      goToNextBook();
-      return;
-    }
-    if (nearBottom && !useSectionView) {
-      /* No sections: the next chapter in this book, else the next book. */
-      var n = bookChapters(curBook);
-      var ch = parseInt(curCh, 10) || 0;
-      if (ch < n) { location.href = "/read/" + curBook + "/" + (ch + 1); return; }
-      goToNextBook();
-      return;
-    }
-    window.scrollBy({top: window.innerHeight, behavior: "smooth"});
-  }
-  function splitPrevPage() {
-    if (window.scrollY <= 20 && useSectionView && curSectionIdx > 0) {
-      showSectionView(curSectionIdx - 1, {atEnd: true});
-      setTimeout(function () { window.scrollTo(0, document.documentElement.scrollHeight); }, 350);
-      return;
-    }
-    if (window.scrollY <= 20 && useSectionView) {
-      /* First section: the previous book, last chapter. */
-      goToPrevBook();
-      return;
-    }
-    if (window.scrollY <= 20 && !useSectionView) {
-      /* No sections: the previous chapter in this book, else the previous
-         book. */
-      var ch = parseInt(curCh, 10) || 0;
-      if (ch > 1) { location.href = "/read/" + curBook + "/" + (ch - 1); return; }
-      goToPrevBook();
-      return;
-    }
-    window.scrollBy({top: -window.innerHeight, behavior: "smooth"});
-  }
+  /* In Book Mode the chapter fabs are page buttons, not chapter buttons:
+     they turn one page (past the end of a section, the next section). The
+     fabs are hidden in Book Mode since PR #62, so these handlers only run
+     if the buttons are ever shown again; swipe, arrow keys, and the page
+     indicator turn pages. Scrolling view keeps the normal chapter links. */
   var fabPrev = document.querySelector(".fab.prev");
   var fabNext = document.querySelector(".fab.next");
   if (fabPrev) fabPrev.addEventListener("click", function (e) {
-    if (readMode === "pages") { e.preventDefault(); prevPage(); }
-    else if (readMode === "split") { e.preventDefault(); splitPrevPage(); }
+    if (isBookMode()) { e.preventDefault(); prevPage(); }
   });
   if (fabNext) fabNext.addEventListener("click", function (e) {
-    if (readMode === "pages") { e.preventDefault(); nextPage(); }
-    else if (readMode === "split") { e.preventDefault(); splitNextPage(); }
+    if (isBookMode()) { e.preventDefault(); nextPage(); }
   });
   /* Section navigation moves the URL to the section's start chapter, so the
      back button returns to the previous section. */

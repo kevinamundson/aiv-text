@@ -560,10 +560,22 @@ body.read-pages main.text{
   margin-bottom:0;
 }
 /* Two-column split reading view (desktop only, Kevin 29 Nov): the chapter
-   flows in two columns in a wider pane; the page still scrolls vertically. */
+   flows in two columns per page in a wider pane, and swiping (or the arrow
+   keys, or the page indicator) turns the page — there is no vertical
+   scrolling, exactly like Page view. JS sets the column width so two
+   columns plus the gap fill the pane; the column count is not fixed in CSS
+   (the content flows into as many columns as it needs, and paging scrolls
+   the text sideways two columns at a time). */
 @media (min-width:64rem){
-  body.read-split .page{max-width:72rem}
-  body.read-split main.text{column-count:2;column-gap:3rem}
+  body.read-split{overflow:hidden}
+  body.read-split .page{max-width:72rem;padding-bottom:0}
+  body.read-split .site{display:none}
+  body.read-split main.text{
+    height:calc(100dvh - var(--bar) - 5rem);
+    column-gap:3rem;
+    overflow:hidden;
+    margin-bottom:0;
+  }
 }
 /* Book-mode typography (Kevin 29 Nov): in the book views the chapter number
    does not display as its own element (reader.js folds it into the first
@@ -585,7 +597,7 @@ body.read-split main.text .usfm-ms4{font-size:1em}
    footnote opens in a pop-up modal when its link is tapped. The list stays
    in the document so the modal can read it; it is only hidden from view. */
 body.read-pages section.notes,body.read-split section.notes{display:none}
-/* Page bar (page view only): prev/next page buttons and the page number,
+/* Page bar (paged views: Page and Split): prev/next page buttons and the page number,
    fixed at the bottom centre between the chapter prev/next buttons. */
 .page-bar{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;
   display:flex;align-items:center;gap:.4rem;height:3.1rem;padding:0 .35rem;border-radius:2rem;
