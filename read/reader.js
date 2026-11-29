@@ -39,8 +39,14 @@
     var tocScript = document.createElement("script");
     tocScript.src = "/read/toc-data.js";
     /* Re-apply the book-mode top bar once the TOC data arrives (it carries
-       the ms1 section names). Only runs on a user load, after the IIFE. */
-    tocScript.onload = function () { if (typeof isBookMode === "function" && isBookMode()) applyBookTypography(true); };
+       the ms1 section names). If the book turns out to have sections, switch
+       to the section flow. Only runs on a user load, after the IIFE. */
+    tocScript.onload = function () {
+      if (typeof isBookMode !== "function" || !isBookMode()) return;
+      if (typeof refreshSectionState === "function") refreshSectionState();
+      if (typeof useSectionView !== "undefined" && useSectionView && typeof sectionViewActive !== "undefined" && !sectionViewActive) showSectionView(curSectionIdx, {});
+      else if (typeof applyBookTypography === "function") applyBookTypography(true);
+    };
     document.head.appendChild(tocScript);
   }
   var body = document.body, page = document.querySelector(".page");
@@ -944,29 +950,245 @@
     }
     return name;
   }
+  /* ---- ms1 sections: Book Mode flows by section, not by chapter ---- */
+  /* A section runs from its ms1 heading to just before the next ms1 heading,
+     so it can span chapters ("Record of YHWH God" is GEN 1 + GEN 2:1-4,
+     ending on the colophon; "Record of Adam" begins at GEN 2:5). The section
+     content is stitched together from the chapter pages, which are fetched
+     and parsed. Books without ms1 headings keep the chapter flow. */
+  function ms1Entries(bookId) {
+    var entries = (window.AIV_TOC && window.AIV_TOC[bookId]) || [];
+    var out = [];
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (e[0] === "ms1") out.push({name: e[1], startCh: e[2], startV: e[3], ref: e[4], index: out.length});
+    }
+    return out;
+  }
+  function bookChapters(bookId) {
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i][0] === bookId) return BOOKS[i][2];
+    return 0;
+  }
+  function sectionForChapter(bookId, ch) {
+    var list = ms1Entries(bookId);
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (s.startCh < ch || (s.startCh === ch && s.startV <= 1)) idx = i;
+      else break;
+    }
+    return idx;
+  }
+  var curSection = null;
+  var curSectionIdx = -1;
+  var useSectionView = false;
+  var sectionViewActive = false;
+  var chapterViewFrag = null;
+  function refreshSectionState() {
+    var list = ms1Entries(curBook);
+    useSectionView = list.length > 0;
+    var ch = parseInt(curCh, 10) || 0;
+    var m = location.pathname.match(/\/read\/([A-Z0-9]+)\/(\d+)/);
+    if (m && m[1] === curBook) ch = parseInt(m[2], 10);
+    curSectionIdx = useSectionView ? sectionForChapter(curBook, ch) : -1;
+    curSection = (curSectionIdx >= 0) ? list[curSectionIdx] : null;
+  }
+  var chapterCache = {};
+  function fetchChapterDoc(bookId, ch) {
+    var key = bookId + "/" + ch;
+    if (chapterCache[key]) return chapterCache[key];
+    var p = fetch("/read/" + bookId + "/" + ch + ".html", {credentials: "same-origin"})
+      .then(function (r) { if (!r.ok) throw new Error("chapter " + ch + " failed"); return r.text(); })
+      .then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
+    chapterCache[key] = p;
+    return p;
+  }
+  function isMs1Heading(el, name) {
+    return el && el.classList && el.classList.contains("usfm-ms1") && el.textContent.trim() === name;
+  }
+  /* Extract a slice of a chapter's main.text. fromName: start at the ms1
+     heading with this text (inclusive); null = from the start. toName: stop
+     before the ms1 heading with this text (exclusive); null = to the end.
+     The notes section is skipped here; footnotes are collected separately. */
+  function sliceMainText(mainEl, fromName, toName) {
+    var frag = document.createDocumentFragment();
+    var started = (fromName == null);
+    var foundFrom = started;
+    var kids = mainEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      var child = kids[i];
+      if (child.classList && child.classList.contains("notes")) continue;
+      if (!started) {
+        if (isMs1Heading(child, fromName)) { started = true; foundFrom = true; }
+        else continue;
+      }
+      if (started && toName && isMs1Heading(child, toName)) break;
+      frag.appendChild(child.cloneNode(true));
+    }
+    if (!foundFrom && fromName != null) {
+      frag = document.createDocumentFragment();
+      for (var j = 0; j < kids.length; j++) {
+        var c2 = kids[j];
+        if (c2.classList && c2.classList.contains("notes")) continue;
+        frag.appendChild(c2.cloneNode(true));
+      }
+    }
+    return frag;
+  }
+  /* Prefix every id and every "#..." href in a subtree, so ids from different
+     chapters cannot collide once stitched together (verse sups, footnote
+     calls and back-links are all chapter-scoped in the source HTML). */
+  function rescopeIds(root, prefix) {
+    var all = root.querySelectorAll("[id]");
+    for (var i = 0; i < all.length; i++) all[i].id = prefix + all[i].id;
+    var links = root.querySelectorAll('a[href^="#"]');
+    for (var j = 0; j < links.length; j++) {
+      var h = links[j].getAttribute("href");
+      links[j].setAttribute("href", "#" + prefix + h.slice(1));
+    }
+  }
+  function buildSectionContent(bookId, sectionIdx) {
+    var list = ms1Entries(bookId);
+    var sec = list[sectionIdx];
+    if (!sec) return Promise.reject(new Error("no such section"));
+    var next = (sectionIdx + 1 < list.length) ? list[sectionIdx + 1] : null;
+    var lastCh = bookChapters(bookId);
+    var endCh = next ? next.startCh : lastCh;
+    var frags = {};
+    var notesByCh = {};
+    var jobs = [];
+    for (var ch = sec.startCh; ch <= endCh; ch++) {
+      (function (ch) {
+        jobs.push(fetchChapterDoc(bookId, ch).then(function (doc) {
+          var mainEl = doc.querySelector("main.text");
+          if (!mainEl) { frags[ch] = document.createDocumentFragment(); notesByCh[ch] = []; return; }
+          var fromName = (ch === sec.startCh) ? sec.name : null;
+          var toName = (next && ch === next.startCh) ? next.name : null;
+          var frag = sliceMainText(mainEl, fromName, toName);
+          var prefix = bookId + ch + "-";
+          var calls = frag.querySelectorAll("a.fn-call");
+          var defs = [];
+          var seen = {};
+          for (var k = 0; k < calls.length; k++) {
+            var href = calls[k].getAttribute("href") || "";
+            var fid = href.charAt(0) === "#" ? href.slice(1) : "";
+            if (!fid || seen[fid]) continue;
+            seen[fid] = true;
+            var def = doc.getElementById(fid);
+            if (def) defs.push(def.cloneNode(true));
+          }
+          rescopeIds(frag, prefix);
+          frags[ch] = frag;
+          notesByCh[ch] = defs.map(function (d) { rescopeIds(d, prefix); return d; });
+        }));
+      })(ch);
+    }
+    return Promise.all(jobs).then(function () {
+      var combined = document.createDocumentFragment();
+      var notesOl = null;
+      for (var ch = sec.startCh; ch <= endCh; ch++) {
+        if (frags[ch]) combined.appendChild(frags[ch]);
+        var defs = notesByCh[ch] || [];
+        if (defs.length) {
+          if (!notesOl) notesOl = document.createElement("ol");
+          for (var d = 0; d < defs.length; d++) notesOl.appendChild(defs[d]);
+        }
+      }
+      if (notesOl) {
+        var notesSec = el("section", "notes");
+        notesSec.setAttribute("aria-label", "Notes");
+        notesSec.appendChild(el("h2", "chrome", "Notes"));
+        notesSec.appendChild(notesOl);
+        combined.appendChild(notesSec);
+      }
+      return combined;
+    });
+  }
+  function saveChapterView() {
+    if (chapterViewFrag) return;
+    chapterViewFrag = document.createDocumentFragment();
+    while (mainText.firstChild) chapterViewFrag.appendChild(mainText.firstChild);
+  }
+  function showChapterView() {
+    if (!chapterViewFrag) return;
+    mainText.innerHTML = "";
+    mainText.appendChild(chapterViewFrag);
+    chapterViewFrag = null;
+    sectionViewActive = false;
+    mainText.style.columnWidth = "";
+    mainText.scrollLeft = 0;
+  }
+  function showSectionView(idx, opts) {
+    opts = opts || {};
+    var list = ms1Entries(curBook);
+    if (idx < 0 || idx >= list.length) return Promise.resolve(false);
+    var sec = list[idx];
+    curSectionIdx = idx;
+    curSection = sec;
+    return buildSectionContent(curBook, idx).then(function (frag) {
+      /* Guard against a stale load: only swap the content in if we are still
+         in Book Mode and still on this section. */
+      if (!isBookMode() || curSectionIdx !== idx) return false;
+      saveChapterView();
+      mainText.innerHTML = "";
+      mainText.appendChild(frag);
+      sectionViewActive = true;
+      applyBookTypography(true);
+      try {
+        var url = "/read/" + curBook + "/" + sec.startCh;
+        if (location.pathname !== url) history.pushState({section: idx}, "", url);
+      } catch (e) {}
+      if (readMode === "pages") {
+        pageIndex = opts.atEnd ? 9999 : 0;
+        layoutPages();
+        showPageBar(true);
+      } else {
+        showPageBar(false);
+        if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; }
+      }
+      return true;
+    }).catch(function () {
+      /* The section could not be built (a chapter failed to load); fall back
+         to the chapter flow for this page load. */
+      useSectionView = false;
+      curSection = null;
+      curSectionIdx = -1;
+      showChapterView();
+      applyBookTypography(true);
+      if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+      return false;
+    });
+  }
   /* Book-mode typography (Kevin 29 Nov): the chapter number does not display
-     on its own. The top bar shows the ms1 section name for the chapter, and
-     when verse numbers are shown, the chapter reference is placed before the
-     first verse ("5:1"); later verses keep just their verse number. */
+     on its own. The top bar shows the ms1 section name, and when verse
+     numbers are shown, the chapter reference is placed before the first verse
+     ("5:1" for a chapter, "2:5" for a section starting at GEN 2:5); later
+     verses keep just their verse number. */
   function applyBookTypography(on) {
     var showVn = !body.classList.contains("hide-vn");
-    var v1 = document.getElementById("v1");
+    var v1 = mainText ? mainText.querySelector(".usfm-v") : null;
     if (v1) {
       if (on && showVn) {
         if (!v1.dataset.orig) v1.dataset.orig = v1.textContent;
-        v1.textContent = curCh + ":" + v1.dataset.orig;
+        var label;
+        if (useSectionView && curSection) label = curSection.startCh + ":" + curSection.startV;
+        else label = curCh + ":" + v1.dataset.orig;
+        v1.textContent = label;
       } else if (v1.dataset.orig) {
         v1.textContent = v1.dataset.orig; delete v1.dataset.orig;
       }
     }
     if (barTitle) {
       if (on) {
-        var ms1 = governingMs1(curBook, parseInt(curCh, 10) || 0);
-        barTitle.textContent = ms1 || barTitleFull.replace(/\s+\d+$/, "");
+        var name = null;
+        if (useSectionView && curSection) name = curSection.name;
+        else name = governingMs1(curBook, parseInt(curCh, 10) || 0);
+        barTitle.textContent = name || barTitleFull.replace(/\s+\d+$/, "");
       } else barTitle.textContent = barTitleFull;
     }
   }
   function applyReadMode(mode) {
+    var wasBook = isBookMode();
     readMode = mode;
     try { localStorage.setItem(READ_MODE_KEY, readMode); } catch (e) {}
     body.classList.toggle("read-pages", readMode === "pages");
@@ -977,9 +1199,26 @@
       readModeBtn.setAttribute("aria-label", "Reading mode: " + label + ". Tap to change.");
       readModeBtn.title = "Reading mode: " + label;
     }
-    applyBookTypography(isBookMode());
-    if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
-    else { showPageBar(false); if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; } }
+    if (isBookMode()) {
+      if (!wasBook) refreshSectionState();
+      if (useSectionView) {
+        if (!wasBook || !sectionViewActive) {
+          applyBookTypography(false);
+          showSectionView(curSectionIdx, {});
+        } else if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+        else { showPageBar(false); if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; } }
+      } else {
+        if (sectionViewActive) showChapterView();
+        applyBookTypography(true);
+        if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+        else { showPageBar(false); if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; } }
+      }
+    } else {
+      if (sectionViewActive) showChapterView();
+      applyBookTypography(false);
+      showPageBar(false);
+      if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; }
+    }
   }
   function cycleReadMode() {
     if (readMode === "scroll") applyReadMode("pages");
@@ -1023,8 +1262,22 @@
     mainText.scrollTo({left: pageIndex * pageWidth, behavior: "smooth"});
     updatePageBar();
   }
-  function nextPage() { goToPage(pageIndex + 1); }
-  function prevPage() { goToPage(pageIndex - 1); }
+  function nextPage() {
+    if (readMode !== "pages") return;
+    if (pageIndex < totalPages - 1) { goToPage(pageIndex + 1); return; }
+    /* At the last page of a section, the next page is the next section. */
+    if (useSectionView) {
+      var list = ms1Entries(curBook);
+      if (curSectionIdx >= 0 && curSectionIdx < list.length - 1) { showSectionView(curSectionIdx + 1, {}); return; }
+    }
+  }
+  function prevPage() {
+    if (readMode !== "pages") return;
+    if (pageIndex > 0) { goToPage(pageIndex - 1); return; }
+    /* At the first page of a section, the previous page is the previous
+       section, landing on its last page. */
+    if (useSectionView && curSectionIdx > 0) { showSectionView(curSectionIdx - 1, {atEnd: true}); return; }
+  }
   /* Swipe left/right to turn pages (touch). */
   var touchX = null, touchY = null;
   if (mainText) {
@@ -1052,6 +1305,35 @@
   buildPageBar();
   ensureHeaderButtons();
   applyReadMode(readMode);
+  /* In Book Mode the chapter fabs move between sections, not chapters. When
+     there is no further section in that direction, the fab keeps its normal
+     chapter link (so the last section's "next" still leaves the book). */
+  var fabPrev = document.querySelector(".fab.prev");
+  var fabNext = document.querySelector(".fab.next");
+  if (fabPrev) fabPrev.addEventListener("click", function (e) {
+    if (isBookMode() && useSectionView && curSectionIdx > 0) {
+      e.preventDefault();
+      showSectionView(curSectionIdx - 1, {atEnd: true});
+    }
+  });
+  if (fabNext) fabNext.addEventListener("click", function (e) {
+    if (isBookMode() && useSectionView) {
+      var list = ms1Entries(curBook);
+      if (curSectionIdx >= 0 && curSectionIdx < list.length - 1) {
+        e.preventDefault();
+        showSectionView(curSectionIdx + 1, {});
+      }
+    }
+  });
+  /* Section navigation moves the URL to the section's start chapter, so the
+     back button returns to the previous section. */
+  window.addEventListener("popstate", function () {
+    if (!isBookMode() || !useSectionView) return;
+    var m = location.pathname.match(/\/read\/([A-Z0-9]+)\/(\d+)/);
+    if (!m || m[1] !== curBook) return;
+    var idx = sectionForChapter(curBook, parseInt(m[2], 10));
+    if (idx >= 0 && idx !== curSectionIdx) showSectionView(idx, {});
+  });
   /* Re-apply the book typography when the Verse Numbers setting changes: the
      "5:1" only shows while verse numbers are shown. */
   if (window.MutationObserver) {
