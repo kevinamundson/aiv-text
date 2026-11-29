@@ -510,14 +510,14 @@ body.toc-open{overflow:hidden}
   font-size:1.6rem;line-height:1;width:2.3rem;height:2.3rem;border-radius:50%;cursor:pointer}
 .toc-close:hover{color:var(--ink)}
 .toc-list{list-style:none;margin:0;padding:0}
-.toc-item a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.45rem 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)}
+.toc-item a{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.45rem 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)} /* reference range as smaller subtext beneath the title (Kevin 29 Nov) */
 .toc-item a:hover .toc-label{color:var(--accent)}
 .toc-l0 .toc-label{font-weight:700}
 .toc-l1{padding-left:1.25rem}
 .toc-l2{padding-left:2.5rem}
 .toc-l3{padding-left:3.75rem}
 .toc-label{min-width:0}
-.toc-ref{flex:none;color:var(--muted);font-size:.85rem;white-space:nowrap}
+.toc-ref{color:var(--muted);font-size:.75rem;white-space:nowrap}
 .toc-empty{color:var(--muted);text-align:center;margin:1rem 0}
 .toc-foot{display:flex;border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
 .toc-foot button{flex:1;appearance:none;font-family:var(--sans);font-size:1rem;font-weight:600;padding:.7rem .5rem;border-radius:.5rem;cursor:pointer}
