@@ -396,7 +396,14 @@ def build_toc():
                 elif st == "qd":
                     vid = p.get("vid", "")
                     # qd paras with no vid are verse-text colophons, not
-                    # postscripts: leave them out of the TOC.
+                    # postscripts: leave them out of the TOC — except the
+                    # verse-carrying postscript (Ps 72:20), which has no vid
+                    # but carries its verse sid inside it.
+                    if not vid:
+                        for v in p.iter("verse"):
+                            if v.get("sid"):
+                                vid = v.get("sid")
+                                break
                     if vid:
                         ch, vs = vid.split(" ", 1)[1].split(":")
                         entries.append(["qd", text, int(ch), int(vs), f"{ch}:{vs}"])
