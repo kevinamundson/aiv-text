@@ -255,6 +255,10 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
    tags to the cell, so the rounded outside corner is kept. */
 .panel-grid a.has-d::before{content:"";position:absolute;top:0;left:0;width:0;height:0;border-style:solid;border-width:9px 9px 0 0;border-color:var(--tan) transparent transparent transparent}
 .panel-grid a.has-qd::after{content:"";position:absolute;bottom:0;right:0;width:0;height:0;border-style:solid;border-width:0 0 9px 9px;border-color:transparent transparent var(--tan) transparent}
+/* On the selected chapter (gold background) the corner tags use the chapter's
+   own dark text colour (#1f1f1f) instead of tan, for contrast (Kevin 29 Nov). */
+.panel-grid a[aria-current].has-d::before{border-color:#1f1f1f transparent transparent transparent}
+.panel-grid a[aria-current].has-qd::after{border-color:transparent transparent #1f1f1f transparent}
 /* Book view toggle (Kevin 29 Nov): a button whose label spans columns 1-4
    of the five-column grid, with the bookmark icon over column 5. It switches
    the book navigation area between Chapters (outline icon) and the ms1
