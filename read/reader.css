@@ -66,7 +66,17 @@ header.bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:a
 /* Left cluster: menu + theme shortcut (Kevin 29 Nov). */
 .bar-left{display:flex;align-items:center;gap:.15rem}
 .bar-title{justify-self:center;color:var(--ink);text-decoration:none;font-weight:600;
-  font-size:1.12rem;padding:.3rem .7rem;border-radius:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  font-size:1.12rem;padding:.3rem .7rem;border-radius:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+/* Two-line title bar (Kevin 29 Nov): in Book Mode the Book Title (gray) sits
+   above the Section Title (smaller, centered), in the same bar height. The
+   section line is hidden on the first page of a section (its title is already
+   in the pane); once the page is turned the Book Title shrinks and the
+   Section Title appears below it. */
+.bar-title .bar-book{color:var(--muted);font-weight:600;font-size:1.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bar-title .bar-section{display:none;color:var(--ink);font-weight:600;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body.bar-show-section .bar-title .bar-book{font-size:.82rem}
+body.bar-show-section .bar-title .bar-section{display:block}
 .bar-right{display:flex;align-items:center;gap:.15rem}
 .status{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;padding:.1rem .45rem;border-radius:3px;letter-spacing:.06em;text-decoration:none}
 /* Scripture text */

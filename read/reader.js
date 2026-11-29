@@ -905,6 +905,16 @@
      in which case the existing buttons are just wired up). */
   function ensureHeaderButtons() {
     if (!headerBar) return;
+    /* Two-line title (Kevin 29 Nov): the bar title carries the Book Title
+       stacked above the Section Title. Restructure the single text node the
+       deployed HTML carries into the two spans (the next rebuild writes them
+       directly in build_reader.py). */
+    if (barTitle && !barTitle.querySelector(".bar-book")) {
+      var bookEl = el("span", "bar-book", barTitle.textContent);
+      var secEl = el("span", "bar-section");
+      barTitle.textContent = "";
+      barTitle.appendChild(bookEl); barTitle.appendChild(secEl);
+    }
     /* Theme shortcut, top left by the menu: opens Settings scrolled to the
        bottom, where the theme controls are. */
     themeBtn = headerBar.querySelector(".bar-btn.theme");
@@ -1175,28 +1185,85 @@
      numbers are shown, the chapter reference is placed before the first verse
      ("5:1" for a chapter, "2:5" for a section starting at GEN 2:5); later
      verses keep just their verse number. */
-  function applyBookTypography(on) {
-    var showVn = !body.classList.contains("hide-vn");
-    var v1 = mainText ? mainText.querySelector(".usfm-v") : null;
-    if (v1) {
-      if (on && showVn) {
-        if (!v1.dataset.orig) v1.dataset.orig = v1.textContent;
-        var label;
-        if (useSectionView && curSection) label = curSection.startCh + ":" + curSection.startV;
-        else label = curCh + ":" + v1.dataset.orig;
-        v1.textContent = label;
-      } else if (v1.dataset.orig) {
-        v1.textContent = v1.dataset.orig; delete v1.dataset.orig;
+  /* Two-line title bar (Kevin 29 Nov): in Book Mode the bar shows the Book
+     Title (gray) stacked above the Section Title (smaller, centered), in the
+     same bar height. On the first page of a section the section title is
+     already displayed in the reading pane, so the bar shows only the Book
+     Title; once the page is turned the Book Title shrinks and the Section
+     Title appears below it. In scrolling view the bar keeps its single line
+     ("Book Chapter"). */
+  function updateBarTitle() {
+    if (!barTitle) return;
+    var bookEl = barTitle.querySelector(".bar-book");
+    var secEl = barTitle.querySelector(".bar-section");
+    if (!bookEl || !secEl) {
+      /* Fallback if the title was never restructured into spans: the old
+         single-line behaviour. */
+      if (isBookMode()) {
+        var nm = (useSectionView && curSection) ? curSection.name : governingMs1(curBook, parseInt(curCh, 10) || 0);
+        barTitle.textContent = nm || barTitleFull.replace(/\s+\d+$/, "");
+      } else barTitle.textContent = barTitleFull;
+      return;
+    }
+    if (!isBookMode()) {
+      bookEl.textContent = barTitleFull;
+      secEl.textContent = "";
+      body.classList.remove("bar-show-section");
+      return;
+    }
+    var bookName = (byId[curBook] ? byId[curBook][1] : "") || barTitleFull.replace(/\s+\d+$/, "");
+    var secName = null;
+    if (useSectionView && curSection) secName = curSection.name;
+    else secName = governingMs1(curBook, parseInt(curCh, 10) || 0);
+    bookEl.textContent = bookName;
+    secEl.textContent = secName || "";
+    /* Show the section line only once the section title is no longer visible
+       in the pane: in Page view that is any page after the first; in Split
+       view it is once the heading has scrolled out of view. */
+    var showSec = false;
+    if (secName) {
+      if (readMode === "pages") showSec = pageIndex > 0;
+      else if (readMode === "split") {
+        var h = mainText ? mainText.querySelector(".usfm-ms1") : null;
+        showSec = !h || h.getBoundingClientRect().bottom <= 0;
       }
     }
-    if (barTitle) {
-      if (on) {
-        var name = null;
-        if (useSectionView && curSection) name = curSection.name;
-        else name = governingMs1(curBook, parseInt(curCh, 10) || 0);
-        barTitle.textContent = name || barTitleFull.replace(/\s+\d+$/, "");
-      } else barTitle.textContent = barTitleFull;
+    body.classList.toggle("bar-show-section", showSec);
+  }
+  function applyBookTypography(on) {
+    var showVn = !body.classList.contains("hide-vn");
+    if (mainText) {
+      var verses = mainText.querySelectorAll(".usfm-v");
+      if (on && showVn) {
+        /* The first verse of the section (or chapter) carries its start ref. */
+        var v1 = verses[0];
+        if (v1) {
+          if (!v1.dataset.orig) v1.dataset.orig = v1.textContent;
+          var label;
+          if (useSectionView && curSection) label = curSection.startCh + ":" + curSection.startV;
+          else label = curCh + ":" + v1.dataset.orig;
+          v1.textContent = label;
+        }
+        /* The first verse of every chapter in the section carries its own
+           ref (e.g. 3:1, 4:1). In the section view the ids are rescoped as
+           GEN3-v1, so a verse whose id ends in "-v1" opens a chapter. */
+        if (useSectionView) {
+          for (var i = 1; i < verses.length; i++) {
+            var v = verses[i];
+            var m = v.id ? v.id.match(/(\d+)-v1$/) : null;
+            if (!m) continue;
+            if (!v.dataset.orig) v.dataset.orig = v.textContent;
+            v.textContent = m[1] + ":1";
+          }
+        }
+      } else {
+        for (var j = 0; j < verses.length; j++) {
+          var w = verses[j];
+          if (w.dataset.orig) { w.textContent = w.dataset.orig; delete w.dataset.orig; }
+        }
+      }
     }
+    updateBarTitle();
   }
   function applyReadMode(mode) {
     var wasBook = isBookMode();
@@ -1284,6 +1351,7 @@
     pageIndex = Math.max(0, Math.min(totalPages - 1, i));
     mainText.scrollTo({left: pageIndex * pageWidth, behavior: "smooth"});
     updatePageBar();
+    updateBarTitle();
   }
   function nextPage() {
     if (readMode !== "pages") return;
@@ -1323,6 +1391,11 @@
     if (readMode === "split" && !isDesktop()) { applyReadMode("scroll"); return; }
     if (readMode === "pages") layoutPages();
   });
+  /* In Split view the section line appears in the bar once the section title
+     has scrolled out of view (Kevin 29 Nov). */
+  window.addEventListener("scroll", function () {
+    if (readMode === "split") updateBarTitle();
+  }, {passive: true});
   window.addEventListener("load", function () { if (readMode === "pages") layoutPages(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages") layoutPages(); });
   buildPageBar();
