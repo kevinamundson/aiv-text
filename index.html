@@ -140,6 +140,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
       deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
     } else if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
       alert("To install the AIV Bible: tap Share, then Add to Home Screen.");
+    } else if (/Macintosh/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent)) {
+      alert("To install the AIV Bible in Safari: choose File > Add to Dock.");
     } else {
       alert("To install the AIV Bible, use your browser's menu and choose Install.");
     }
