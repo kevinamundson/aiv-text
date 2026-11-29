@@ -168,7 +168,7 @@ section.notes li{margin:.35rem 0;padding-left:1.6em;text-indent:-1.6em}
    not to crowd the pane; capped at the viewport so it never overflows a very small screen. */
 .scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45)}
 .panel{position:fixed;top:0;left:0;bottom:0;z-index:40;width:min(18rem,100vw);
-  background:linear-gradient(to right,#3a3a3a,#1f1f1f);color:var(--tan);font-family:var(--sans);
+  background:linear-gradient(to right,rgb(47,47,48),rgb(19,19,20));color:var(--tan);font-family:var(--sans);
   overflow-y:auto;overscroll-behavior:contain;padding:0 .8rem 2rem;font-size:.95rem;box-shadow:4px 0 18px rgba(0,0,0,.35);
   animation:slidein .22s ease}
 @keyframes slidein{from{transform:translateX(-100%)}to{transform:none}}
