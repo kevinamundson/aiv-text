@@ -111,8 +111,8 @@
   var OT_ORDERS = {
     tanakh: [
       {title: "The Torah (Law)", books: ["GEN", "EXO", "LEV", "NUM", "DEU"]},
-      {title: "Nevi'im (Prophets)", books: ["JOS", "JDG", "1SA", "2SA", "1KI", "2KI", "ISA", "JER", "EZK", "HOS", "JOL", "AMO", "OBA", "JON", "MIC", "NAM", "HAB", "ZEP", "HAG", "ZEC", "MAL"]},
-      {title: "Ketuvim (Writings)", books: ["PSA", "PRO", "JOB", "SNG", "RUT", "LAM", "ECC", "EST", "DAN", "EZR", "NEH", "1CH", "2CH"]}
+      {title: "Nevi'im (Prophets)", books: ["JOS", "JDG", "SAM", "KGS", "ISA", "JER", "EZK", "HOS", "JOL", "AMO", "OBA", "JON", "MIC", "NAM", "HAB", "ZEP", "HAG", "ZEC", "MAL"]},
+      {title: "Ketuvim (Writings)", books: ["PSA", "PRO", "JOB", "SNG", "RUT", "LAM", "ECC", "EST", "DAN", "EZR", "NEH", "CHR"]}
     ],
     conventional: [
       {title: "Law", books: ["GEN", "EXO", "LEV", "NUM", "DEU"]},
@@ -121,6 +121,30 @@
       {title: "Prophets", books: ["ISA", "JER", "LAM", "EZK", "DAN", "HOS", "JOL", "AMO", "OBA", "JON", "MIC", "NAM", "HAB", "ZEP", "HAG", "ZEC", "MAL"]}
     ]
   };
+  /* Tanakh grouping (Kevin 29 Nov): in Tanakh order, 1 and 2 Samuel, Kings,
+     and Chronicles are listed as their single book; the 1 and 2 appear inside
+     the selection area, only in the chapter view. Conventional order keeps
+     the two books separate. */
+  var TANAKH_GROUPS = {
+    SAM: {name: "Samuel", books: ["1SA", "2SA"]},
+    KGS: {name: "Kings", books: ["1KI", "2KI"]},
+    CHR: {name: "Chronicles", books: ["1CH", "2CH"]}
+  };
+  /* Group id for a book in Tanakh order, or null. */
+  function groupOf(bookId) {
+    for (var gid in TANAKH_GROUPS) {
+      if (TANAKH_GROUPS[gid].books.indexOf(bookId) >= 0) return gid;
+    }
+    return null;
+  }
+  /* Whether a book (or group object) matches any of the search hits. */
+  function rowMatches(b, hits) {
+    if (!b) return false;
+    if (b.group) {
+      return b.books.some(function (id) { return hits.indexOf(byId[id]) >= 0; });
+    }
+    return hits.indexOf(b) >= 0;
+  }
   var ORDER_KEY = "aiv-ot-order";
   var order = "tanakh";
   try { var savedOrder = localStorage.getItem(ORDER_KEY); if (savedOrder === "conventional" || savedOrder === "tanakh") order = savedOrder; } catch (e) {}
@@ -172,6 +196,21 @@
       cells[b[0]] = {cell: c, a: a, row: row, b: b};
       return {cell: c, b: b};
     }
+    /* A Tanakh group row (Samuel / Kings / Chronicles): one row for the single
+       book name; its selection area shows the two books' chapters. The cell's
+       book is a group object ({id, name, books, group:true}) so the search
+       filter can match either book. */
+    function groupCell(gid, row) {
+      var g = TANAKH_GROUPS[gid];
+      var gb = {id: gid, name: g.name, books: g.books, group: true};
+      var c = el("div", "panel-cell ot");
+      var a = el("a", "", g.name); a.href = href(g.books[0], 1); a.dataset.book = gid;
+      a.setAttribute("aria-expanded", "false");
+      if (g.books.indexOf(curBook) >= 0) a.setAttribute("aria-current", "true");
+      c.appendChild(a);
+      cells[gid] = {cell: c, a: a, row: row, b: gb};
+      return {cell: c, b: gb};
+    }
     OT_ORDERS[order].forEach(function (sec) {
       var hrow = el("div", "panel-row panel-sec-row");
       var hc = el("div", "panel-cell ot");
@@ -184,9 +223,11 @@
       rows.push([hrow, nt.b ? [[nt.cell, nt.b]] : [], secRec]);
       sections.push(secRec);
       sec.books.forEach(function (id) {
-        var b = byId[id]; if (!b) return;
         var row = el("div", "panel-row");
-        var ot = otCell(b, row);
+        /* Tanakh group (Samuel / Kings / Chronicles) in Tanakh order only;
+           in Conventional order the ids are ordinary books. */
+        var ot = (order === "tanakh" && TANAKH_GROUPS[id]) ? groupCell(id, row) : (function () { var b = byId[id]; if (!b) return null; return otCell(b, row); })();
+        if (!ot) return;
         row.appendChild(ot.cell);
         var nt2 = ntCell(row);
         row.appendChild(nt2.cell);
@@ -216,7 +257,13 @@
     btnTan.setAttribute("aria-pressed", String(order === "tanakh"));
     closeGrid();
     buildRows();
-    if (wasOpen && cells[wasOpen]) showGrid(wasOpen, false);
+    /* Reopen what was open, mapped across the grouping: a Tanakh group opens
+       its first book in Conventional order, and a grouped book opens its
+       group in Tanakh order. */
+    var reopen = wasOpen;
+    if (reopen && order === "conventional" && TANAKH_GROUPS[reopen]) reopen = TANAKH_GROUPS[reopen].books[0];
+    else if (reopen && order === "tanakh") reopen = groupOf(reopen) || reopen;
+    if (reopen && cells[reopen]) showGrid(reopen, false);
   }
   btnConv.addEventListener("click", function () { setOrder("conventional"); });
   btnTan.addEventListener("click", function () { setOrder("tanakh"); });
@@ -232,35 +279,109 @@
     if (openId && cells[openId]) { cells[openId].a.setAttribute("aria-expanded", "false"); cells[openId].cell.classList.remove("open"); }
     pop = null; openId = null;
   }
-  function showGrid(id, focus) {
-    var b = byId[id]; if (!b) return;
-    closeGrid();
-    var c = cells[id];
-    pop = el("div", "panel-pop " + (b[3] === "OT" ? "from-ot" : "from-nt")); pop.id = "chapters-" + id;
-    var ul = el("ul", "panel-grid" + (b[2] < 5 ? " few" : "")); ul.setAttribute("aria-label", "Chapters of " + b[1]);
-    for (var i = 1; i <= b[2]; i++) {
-      var li = el("li"), a = el("a", "", String(i)); a.href = href(b[0], i);
-      a.setAttribute("aria-label", (b[0] === "PSA" ? "Psalm " : b[1] + " ") + i);
-      if (b[0] === curBook && String(i) === curCh) a.setAttribute("aria-current", "page");
+  /* ---- book selection area: chapters grid / ms1 headings list ---- */
+  /* Bookmark / section-marker icon for the view toggle (Kevin 29 Nov):
+     outline when the Chapters view is showing, filled gold when the ms1
+     headings list is showing. */
+  var BOOKMARK_OUTLINE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+  var BOOKMARK_FILLED = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+  /* ms1 headings for a book, or for both books of a Tanakh group. Each entry
+     carries its own book so the link goes to the right book. */
+  function ms1Entries(id) {
+    var ids = (order === "tanakh" && TANAKH_GROUPS[id]) ? TANAKH_GROUPS[id].books : [id];
+    var out = [];
+    ids.forEach(function (bid) {
+      var entries = (window.AIV_TOC && window.AIV_TOC[bid]) || [];
+      entries.forEach(function (e) {
+        if (e[0] === "ms1") out.push({book: bid, text: e[1], ch: e[2], vs: e[3], ref: e[4]});
+      });
+    });
+    return out;
+  }
+  /* Chapter grid (5 across) for one book. Chapter numbers are retained for
+     listing the Psalms within their books (Kevin 29 Nov). */
+  function chapterGrid(gb) {
+    var ul = el("ul", "panel-grid" + (gb[2] < 5 ? " few" : ""));
+    ul.setAttribute("aria-label", "Chapters of " + gb[1]);
+    for (var i = 1; i <= gb[2]; i++) {
+      var li = el("li"), a = el("a", "", String(i)); a.href = href(gb[0], i);
+      a.setAttribute("aria-label", (gb[0] === "PSA" ? "Psalm " : gb[1] + " ") + i);
+      if (gb[0] === curBook && String(i) === curCh) a.setAttribute("aria-current", "page");
       li.appendChild(a); ul.appendChild(li);
     }
-    /* Table of Contents link above the chapter grid (Kevin 28 Nov): opens a
-       modal listing the book's ms/d/qd headings with their references. Shown
-       only when the book has headings in the TOC data. */
-    var tocEntries = window.AIV_TOC && window.AIV_TOC[id];
-    if (tocEntries && tocEntries.length) {
-      var tocLink = el("a", "panel-toc");
-      tocLink.href = "#";
-      tocLink.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Table of Contents</span>';
-      tocLink.addEventListener("click", function (e) { e.preventDefault(); openToc(id); });
-      pop.appendChild(tocLink);
+    return ul;
+  }
+  function showGrid(id, focus) {
+    var group = (order === "tanakh") ? TANAKH_GROUPS[id] : null;
+    var b = group ? null : byId[id];
+    if (!group && !b) return;
+    closeGrid();
+    var c = cells[id];
+    if (!c) return;
+    pop = el("div", "panel-pop " + (group || b[3] === "OT" ? "from-ot" : "from-nt")); pop.id = "chapters-" + id;
+    /* The view toggle (Kevin 29 Nov): a button whose label spans columns 1-4
+       of the five-column grid, with the bookmark icon over column 5. It
+       switches the book navigation area between Chapters (outline icon) and
+       the ms1 headings list (solid icon). Grayed out when the book has no
+       ms1 headings. */
+    var ms1 = ms1Entries(id);
+    var hasMs1 = ms1.length > 0;
+    var viewBtn = el("button", "panel-view-btn"); viewBtn.type = "button";
+    viewBtn.setAttribute("aria-pressed", "false");
+    var viewLabel = el("span", "panel-view-label", "Table of Contents");
+    var viewIcon = el("span", "panel-view-icon");
+    viewIcon.innerHTML = BOOKMARK_OUTLINE;
+    viewBtn.appendChild(viewLabel); viewBtn.appendChild(viewIcon);
+    /* Chapters view: the chapter grid. For a Tanakh group the 1 and 2 appear
+       inside the selection area, only here: a "1" / "2" label over each
+       book's chapter grid. */
+    var chaptersView = el("div", "panel-view-chapters");
+    if (group) {
+      group.books.forEach(function (bid, idx) {
+        chaptersView.appendChild(el("div", "panel-group-label", String(idx + 1)));
+        chaptersView.appendChild(chapterGrid(byId[bid]));
+      });
+    } else {
+      chaptersView.appendChild(chapterGrid(b));
     }
-    pop.appendChild(ul);
+    /* ms1 headings list view: the book's ms1 headings with their ranges,
+       each linking to its passage. */
+    var ms1View = el("div", "panel-view-ms1"); ms1View.hidden = true;
+    if (hasMs1) {
+      var mul = el("ul", "panel-ms1-list");
+      ms1.forEach(function (m) {
+        var li = el("li");
+        var a = el("a");
+        a.href = href(m.book, m.ch) + "#v" + m.vs;
+        a.appendChild(el("span", "panel-ms1-label", m.text));
+        a.appendChild(el("span", "panel-ms1-ref", m.ref));
+        li.appendChild(a); mul.appendChild(li);
+      });
+      ms1View.appendChild(mul);
+    } else {
+      ms1View.appendChild(el("p", "panel-ms1-empty", "No section headings in this book."));
+    }
+    var showingMs1 = false;
+    function setView(ms1On) {
+      showingMs1 = ms1On;
+      chaptersView.hidden = ms1On;
+      ms1View.hidden = !ms1On;
+      viewIcon.innerHTML = ms1On ? BOOKMARK_FILLED : BOOKMARK_OUTLINE;
+      viewLabel.textContent = ms1On ? "Chapters" : "Table of Contents";
+      viewBtn.classList.toggle("on", ms1On);
+      viewBtn.setAttribute("aria-pressed", String(ms1On));
+      viewBtn.setAttribute("aria-label", ms1On ? "Show chapters" : "Show section headings");
+    }
+    viewBtn.addEventListener("click", function () { if (hasMs1) setView(!showingMs1); });
+    if (!hasMs1) { viewBtn.disabled = true; viewBtn.classList.add("disabled"); }
+    pop.appendChild(viewBtn);
+    pop.appendChild(chaptersView);
+    pop.appendChild(ms1View);
     c.row.after(pop);
     c.a.setAttribute("aria-expanded", "true"); c.a.setAttribute("aria-controls", pop.id); c.cell.classList.add("open");
     openId = id;
-    if (focus) (ul.querySelector('[aria-current="page"]') || ul.querySelector("a")).focus();
-    var cur = ul.querySelector('[aria-current="page"]');
+    if (focus) { var f = chaptersView.querySelector('[aria-current="page"]') || chaptersView.querySelector("a"); if (f) f.focus(); }
+    var cur = chaptersView.querySelector('[aria-current="page"]');
     (cur || c.a).scrollIntoView({block: "nearest"});
   }
   rowsEl.addEventListener("click", function (e) {
@@ -279,11 +400,11 @@
         // or if the NT book sharing this row matches
         var any = false;
         sec.items.forEach(function (it) {
-          if (!q.trim() || (p && p.hits.indexOf(it.b) >= 0)) any = true;
+          if (!q.trim() || (p && rowMatches(it.b, p.hits))) any = true;
         });
         pair.forEach(function (it) {
           if (!it) return;
-          var show = !q.trim() || (p && p.hits.indexOf(it[1]) >= 0);
+          var show = !q.trim() || (p && rowMatches(it[1], p.hits));
           it[0].classList.toggle("off", !show); if (show) { any = true; n++; }
         });
         row.hidden = q.trim() ? !any : false;
@@ -292,7 +413,7 @@
       var anyRow = false;
       pair.forEach(function (it) {
         if (!it) return;
-        var show = !q.trim() || (p && p.hits.indexOf(it[1]) >= 0);
+        var show = !q.trim() || (p && rowMatches(it[1], p.hits));
         it[0].classList.toggle("off", !show); if (show) { anyRow = true; n++; }
       });
       row.hidden = !anyRow;
@@ -316,7 +437,10 @@
     openers.forEach(function (o) { o.setAttribute("aria-expanded", String(open)); });
     document.querySelectorAll(".page, .fab").forEach(function (n) { if (open) n.setAttribute("inert", ""); else n.removeAttribute("inert"); });
     if (open) {
-      if (curBook && byId[curBook] && openId !== curBook && !input.value.trim()) showGrid(curBook, false);
+      /* Open the current book's grid; in Tanakh order a grouped book opens
+         its single-book row (Samuel / Kings / Chronicles). */
+      var openBook = (order === "tanakh" && groupOf(curBook)) || curBook;
+      if (openBook && (byId[openBook] || TANAKH_GROUPS[openBook]) && openId !== openBook && !input.value.trim()) showGrid(openBook, false);
       if (focusSearch || !curBook) input.focus();
       else (pop && pop.querySelector('[aria-current="page"]') || close).focus();
     } else if (lastFocus) lastFocus.focus({ preventScroll: true }); // keyboard position kept; no visible ring (reader.css)

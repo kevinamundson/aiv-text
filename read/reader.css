@@ -249,13 +249,33 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 .panel-grid a{display:block;text-align:center;padding:.4rem 0;border-radius:.35rem;background:rgba(255,255,255,.08);text-decoration:none;color:#f0e6cf}
 .panel-grid a:hover,.panel-grid a:focus-visible{background:rgba(255,255,255,.2)}
 .panel-grid a[aria-current]{background:var(--gold);color:#1f1f1f}
-/* Table of Contents link above the chapter grid (Kevin 28 Nov): opens the
-   book's outline modal; gold on dark like the panel-go button. */
-.panel-toc{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.5rem .65rem;margin-bottom:.55rem;
+/* Book view toggle (Kevin 29 Nov): a button whose label spans columns 1-4
+   of the five-column grid, with the bookmark icon over column 5. It switches
+   the book navigation area between Chapters (outline icon) and the ms1
+   headings list (solid icon). Grayed out when the book has no ms1 headings. */
+.panel-view-btn{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;align-items:center;width:100%;padding:.5rem .65rem;margin-bottom:.55rem;
   border:1px solid rgba(255,255,255,.14);border-radius:.45rem;background:rgba(0,0,0,.28);
-  color:var(--gold)!important;text-decoration:none;font-weight:600;font-size:.9rem}
-.panel-toc:hover{background:rgba(255,255,255,.08);color:#fff}
-.panel-toc svg{flex:none;width:1.1rem;height:1.1rem}
+  color:var(--gold);font-weight:600;font-size:.9rem;font-family:inherit;cursor:pointer}
+.panel-view-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.panel-view-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.panel-view-btn.disabled{color:#777;cursor:default}
+.panel-view-btn.disabled:hover{background:rgba(0,0,0,.28);color:#777}
+.panel-view-label{grid-column:1 / span 4;text-align:center}
+.panel-view-icon{grid-column:5;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.panel-view-btn.disabled .panel-view-icon{color:#777}
+.panel-view-icon svg{flex:none;width:1.1rem;height:1.1rem}
+.panel-view-btn.on .panel-view-icon{color:var(--gold)}
+/* "1" / "2" label over each book's chapter grid inside a Tanakh group (Samuel,
+   Kings, Chronicles) — the 1 and 2 appear only in the chapter view. */
+.panel-group-label{margin:.35rem 0 .3rem;color:#a8a8a8;font-size:.8rem;font-weight:600;text-align:center}
+.panel-group-label:first-child{margin-top:0}
+/* ms1 headings list view: the book's ms1 headings with their ranges. */
+.panel-ms1-list{list-style:none;margin:0;padding:0}
+.panel-ms1-list a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.45rem 0;text-decoration:none;color:#f0e6cf;border-bottom:1px solid rgba(255,255,255,.08)}
+.panel-ms1-list a:hover .panel-ms1-label{color:var(--gold)}
+.panel-ms1-label{font-weight:700;min-width:0}
+.panel-ms1-ref{flex:none;color:#a8a8a8;font-size:.85rem;white-space:nowrap}
+.panel-ms1-empty{color:#a8a8a8;text-align:center;margin:.5rem 0}
 .panel-foot{margin-top:1.6rem;font-size:.8rem;color:#a8a8a8;text-align:center}
 .panel-foot a{color:#cfcfcf}
 /* Settings button in the panel foot: looks like the foot links */
