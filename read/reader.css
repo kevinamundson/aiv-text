@@ -9,7 +9,7 @@
 /* Themes (reader settings): museum is the :root default above; light and dark
    override the same variables so every themed surface follows the choice. */
 html[data-theme="light"]{--bg:#ffffff;--ink:#1a1a1a;--muted:#666;--rule:#ddd;--accent:#840000;--surface:#fff;--target:#f3ead2;--red:#c00}
-html[data-theme="dark"]{--bg:#161616;--ink:#e6e6e6;--muted:#a8a8a8;--rule:#3a3a3a;--accent:#d98c8c;--surface:#222;--target:#3a3226;--red:#e06c6c}
+html[data-theme="dark"]{--bg:#161616;--ink:#e6e6e6;--muted:#a8a8a8;--rule:#3a3a3a;--accent:#e2b75e;--surface:#222;--target:#3a3226;--red:#e06c6c}
 @media (max-width:600px){:root{--usfm-inch:3.5em}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -168,7 +168,7 @@ section.notes li{margin:.35rem 0;padding-left:1.6em;text-indent:-1.6em}
    not to crowd the pane; capped at the viewport so it never overflows a very small screen. */
 .scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45)}
 .panel{position:fixed;top:0;left:0;bottom:0;z-index:40;width:min(18rem,100vw);
-  background:linear-gradient(to right,#3a3a3a,#1f1f1f);color:var(--tan);font-family:var(--sans);
+  background:linear-gradient(to right,rgb(47,47,48),rgb(19,19,20));color:var(--tan);font-family:var(--sans);
   overflow-y:auto;overscroll-behavior:contain;padding:0 .8rem 2rem;font-size:.95rem;box-shadow:4px 0 18px rgba(0,0,0,.35);
   animation:slidein .22s ease}
 @keyframes slidein{from{transform:translateX(-100%)}to{transform:none}}
