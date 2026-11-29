@@ -44,6 +44,7 @@
     tocScript.onload = function () {
       if (typeof isBookMode !== "function" || !isBookMode()) return;
       if (typeof refreshSectionState === "function") refreshSectionState();
+      if (typeof refreshTocSelect === "function") refreshTocSelect();
       if (typeof useSectionView !== "undefined" && useSectionView && typeof sectionViewActive !== "undefined" && !sectionViewActive) showSectionView(curSectionIdx, {});
       else if (typeof applyBookTypography === "function") applyBookTypography(true);
     };
@@ -897,7 +898,7 @@
   var barTitleFull = barTitle ? barTitle.textContent : "";
   var readModeBtn = null, themeBtn = null;
   var mainText = document.querySelector("main.text");
-  var pageBar = null, pageLabel = null;
+  var pageBar = null, pageLabel = null, pagePrev = null, pageNext = null;
   var pageIndex = 0, totalPages = 1, pageWidth = 0;
   function isBookMode() { return readMode === "pages" || readMode === "split"; }
   /* Top-bar buttons. The chapter HTML predates them, so they are built here
@@ -1016,6 +1017,7 @@
     if (h) vs = parseInt(h[1], 10) || 1;
     curSectionIdx = useSectionView ? sectionForChapter(curBook, ch, vs) : -1;
     curSection = (curSectionIdx >= 0) ? list[curSectionIdx] : null;
+    if (typeof refreshTocSelect === "function") refreshTocSelect();
   }
   var chapterCache = {};
   function fetchChapterDoc(bookId, ch) {
@@ -1178,6 +1180,7 @@
         requestAnimationFrame(function () {
           layoutPages();
           updateBarTitle();
+          showLowerNav();
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages" && sectionViewActive) { layoutPages(); updateBarTitle(); } });
         });
       } else {
@@ -1294,9 +1297,10 @@
       readModeBtn.setAttribute("aria-label", "Reading mode: " + label + ". Tap to change.");
       readModeBtn.title = "Reading mode: " + label;
     }
-    /* On mobile the lower navigation starts hidden and appears on tap; on
-       desktop it is always visible. Leaving Book Mode clears the state. */
-    if (isBookMode() && isMobileNav()) body.classList.add("nav-hidden");
+    /* On mobile the lower navigation appears when a page appears (first page
+       included) and disappears after a timed interval; on desktop it is
+       always visible. Leaving Book Mode clears the state. */
+    if (isBookMode() && isMobileNav()) showLowerNav();
     else { body.classList.remove("nav-hidden"); if (navTimer) { clearTimeout(navTimer); navTimer = null; } }
     if (isBookMode()) {
       /* Refresh the section state when entering Book Mode from scrolling, and
@@ -1329,18 +1333,39 @@
     else applyReadMode("scroll");
   }
   /* ---- page view: paging ---- */
-  /* The page bar is a page indicator only (Kevin 29 Nov): the previous/next
-     buttons are removed from Book Mode (swipe and arrow keys turn pages). */
   function buildPageBar() {
     pageBar = el("div", "page-bar"); pageBar.hidden = true;
+    pagePrev = el("button", ""); pagePrev.type = "button";
+    pagePrev.setAttribute("aria-label", "Previous page"); pagePrev.textContent = "‹";
     pageLabel = el("span", "page-num", "Page 1 of 1");
-    pageBar.appendChild(pageLabel);
+    pageNext = el("button", ""); pageNext.type = "button";
+    pageNext.setAttribute("aria-label", "Next page"); pageNext.textContent = "›";
+    pageBar.appendChild(pagePrev); pageBar.appendChild(pageLabel); pageBar.appendChild(pageNext);
+    pagePrev.addEventListener("click", prevPage);
+    pageNext.addEventListener("click", nextPage);
     body.appendChild(pageBar);
   }
   function showPageBar(on) { if (pageBar) pageBar.hidden = !on; }
   function updatePageBar() {
     if (!pageBar) return;
     pageLabel.textContent = "Page " + (pageIndex + 1) + " of " + totalPages;
+    /* The buttons stay live at the ends when something follows (or
+       precedes): another section, another chapter in a book without
+       sections, or another book. Tapping past the end moves there. */
+    var hasPrevSection = useSectionView && curSectionIdx > 0;
+    var hasNextSection = false;
+    if (useSectionView) {
+      var list = ms1Entries(curBook);
+      hasNextSection = curSectionIdx >= 0 && curSectionIdx < list.length - 1;
+    }
+    var ch = parseInt(curCh, 10) || 0;
+    var n = bookChapters(curBook);
+    var books = orderedBooks();
+    var bi = books.indexOf(curBook);
+    var hasPrev = hasPrevSection || (!useSectionView && ch > 1) || bi > 0;
+    var hasNext = hasNextSection || (!useSectionView && ch < n) || (bi >= 0 && bi < books.length - 1);
+    pagePrev.disabled = pageIndex <= 0 && !hasPrev;
+    pageNext.disabled = pageIndex >= totalPages - 1 && !hasNext;
   }
   /* Table of Contents button (Kevin 29 Nov): a list icon in the lower right,
      where the next button was, opening the TOC modal for the current book. */
@@ -1352,9 +1377,38 @@
   tocFab.innerHTML = LIST_SVG;
   tocFab.addEventListener("click", function () { openToc(curBook); showLowerNav(); });
   body.appendChild(tocFab);
+  /* Mobile TOC (Kevin 29 Nov): on mobile the TOC button opens the system UI
+     default list (the native select picker) instead of the modal. A
+     transparent <select> sits over the button and captures the tap; on
+     desktop it is hidden and the button opens the modal. When the book has
+     no TOC entries the select is hidden, so the button opens the modal
+     (which shows the empty state). */
+  var tocSelect = el("select", "toc-select");
+  tocSelect.setAttribute("aria-label", "Table of Contents");
+  var tocPlaceholder = el("option", "", "Table of Contents");
+  tocPlaceholder.value = "";
+  tocPlaceholder.disabled = true;
+  tocSelect.appendChild(tocPlaceholder);
+  tocSelect.addEventListener("change", function () {
+    var v = tocSelect.value;
+    if (v) location.href = v;
+    tocSelect.value = "";
+  });
+  body.appendChild(tocSelect);
+  function refreshTocSelect() {
+    var entries = (window.AIV_TOC && window.AIV_TOC[curBook]) || [];
+    while (tocSelect.options.length > 1) tocSelect.remove(1);
+    entries.forEach(function (e) {
+      var o = el("option", "", e[1] + "  (" + e[4] + ")");
+      o.value = href(curBook, e[2]) + "#v" + e[3];
+      tocSelect.appendChild(o);
+    });
+    tocSelect.style.display = entries.length ? "" : "none";
+    tocSelect.value = "";
+  }
   /* Lower navigation auto-hide on mobile (Kevin 29 Nov): the page indicator
-     and the TOC button appear on tap and disappear after a timed interval.
-     Desktop keeps them always visible. */
+     and the TOC button appear on tap and when a new page appears, and
+     disappear after a timed interval. Desktop keeps them always visible. */
   var NAV_HIDE_MS = 3000;
   var navTimer = null;
   function isMobileNav() { return window.matchMedia("(max-width: 63.99rem)").matches; }
@@ -1406,6 +1460,9 @@
     mainText.scrollTo({left: pageIndex * pageWidth, behavior: "smooth"});
     updatePageBar();
     updateBarTitle();
+    /* A new page appears: show the lower navigation (mobile), then let it
+       auto-hide. */
+    showLowerNav();
   }
   /* The books in the order the panel is currently showing (Kevin 29 Nov):
      the OT in the selected order (Tanakh groups expanded to their books),
