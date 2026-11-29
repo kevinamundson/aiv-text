@@ -26,10 +26,10 @@ body{font-family:"Vollkorn",Georgia,"Times New Roman",serif;margin:0;line-height
 body[data-font="georgia"]{font-family:Georgia,"Times New Roman",serif}
 body[data-font="times"]{font-family:"Times New Roman",Georgia,serif}
 /* Reader settings: feature visibility, applied by body class from the Settings modal.
-   Justify is prose only: poetry (q1-q4) stays left-aligned, and the d/qd
-   superscripts/postscripts keep their flush-left ruling, and the cls colophon
-   keeps its right-aligned ruling. */
-body.justify main.text p.scripture:not(.usfm-q1):not(.usfm-q2):not(.usfm-q3):not(.usfm-q4):not(.usfm-d):not(.usfm-qd):not(.usfm-cls){text-align:justify}
+   Justify is prose only: poetry (q1-q4, and qr — right-aligned lines, including
+   the centred Selah) stays out, and the d/qd superscripts/postscripts keep their
+   flush-left ruling, and the cls colophon keeps its right-aligned ruling. */
+body.justify main.text p.scripture:not(.usfm-q1):not(.usfm-q2):not(.usfm-q3):not(.usfm-q4):not(.usfm-qr):not(.usfm-d):not(.usfm-qd):not(.usfm-cls){text-align:justify}
 /* Verse numbers hidden, not display:none: the sup keeps its layout position (zero-size)
    so #vN fragment links (panel search "Go to John 3:16") still scroll to the verse. */
 body.hide-vn .usfm-v{font-size:0;padding:0}
@@ -246,16 +246,55 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 .panel-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}
 .panel-grid.few{display:flex;justify-content:center}
 .panel-grid.few li{width:calc((100% - 4 * .35rem) / 5)}
-.panel-grid a{display:block;text-align:center;padding:.4rem 0;border-radius:.35rem;background:rgba(255,255,255,.08);text-decoration:none;color:#f0e6cf}
+.panel-grid a{display:block;text-align:center;padding:.4rem 0;border-radius:.35rem;background:rgba(255,255,255,.08);text-decoration:none;color:#f0e6cf;position:relative;overflow:hidden}
 .panel-grid a:hover,.panel-grid a:focus-visible{background:rgba(255,255,255,.2)}
 .panel-grid a[aria-current]{background:var(--gold);color:#1f1f1f}
-/* Table of Contents link above the chapter grid (Kevin 28 Nov): opens the
-   book's outline modal; gold on dark like the panel-go button. */
-.panel-toc{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.5rem .65rem;margin-bottom:.55rem;
+/* Psalm chapter corner tags (Kevin 29 Nov): a small tan angled corner tag in
+   the top left of a chapter that has a d (superscript) and in the bottom right
+   of a chapter that has a qd (postscript). overflow:hidden above clips the
+   tags to the cell, so the rounded outside corner is kept. */
+.panel-grid a.has-d::before{content:"";position:absolute;top:0;left:0;width:0;height:0;border-style:solid;border-width:9px 9px 0 0;border-color:var(--tan) transparent transparent transparent}
+.panel-grid a.has-qd::after{content:"";position:absolute;bottom:0;right:0;width:0;height:0;border-style:solid;border-width:0 0 9px 9px;border-color:transparent transparent var(--tan) transparent}
+/* On the selected chapter (gold background) the corner tags use the chapter's
+   own dark text colour (#1f1f1f) instead of tan, for contrast (Kevin 29 Nov). */
+.panel-grid a[aria-current].has-d::before{border-color:#1f1f1f transparent transparent transparent}
+.panel-grid a[aria-current].has-qd::after{border-color:transparent transparent #1f1f1f transparent}
+/* Book view toggle (Kevin 29 Nov): a button whose label spans columns 1-4
+   of the five-column grid, with the bookmark icon over column 5. It switches
+   the book navigation area between Chapters (outline icon) and the ms1
+   headings list (solid icon). Grayed out when the book has no ms1 headings. */
+.panel-view-btn{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;align-items:center;width:100%;padding:.5rem .65rem;margin-bottom:.55rem;
   border:1px solid rgba(255,255,255,.14);border-radius:.45rem;background:rgba(0,0,0,.28);
-  color:var(--gold)!important;text-decoration:none;font-weight:600;font-size:.9rem}
-.panel-toc:hover{background:rgba(255,255,255,.08);color:#fff}
-.panel-toc svg{flex:none;width:1.1rem;height:1.1rem}
+  color:var(--gold);font-weight:600;font-size:.9rem;font-family:inherit;cursor:pointer}
+.panel-view-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.panel-view-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.panel-view-btn.disabled{color:#777;cursor:default}
+.panel-view-btn.disabled:hover{background:rgba(0,0,0,.28);color:#777}
+.panel-view-label{grid-column:1 / span 4;text-align:center}
+.panel-view-icon{grid-column:5;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.panel-view-btn.disabled .panel-view-icon{color:#777}
+.panel-view-icon svg{flex:none;width:1.1rem;height:1.1rem}
+.panel-view-btn.on .panel-view-icon{color:var(--gold)}
+/* "1" / "2" label over each book's chapter grid inside a Tanakh group (Samuel,
+   Kings, Chronicles) — the 1 and 2 appear only in the chapter view. */
+.panel-group-label{margin:.35rem 0 .3rem;color:#a8a8a8;font-size:.8rem;font-weight:600;text-align:center}
+.panel-group-label:first-child{margin-top:0}
+/* ms1/ms2 headings list view: the book's section headings with their ranges.
+   Text is no larger than the book names in the menu (panel base .95rem), and
+   no entry is bold (Kevin 29 Nov). ms2 is slightly indented under ms1. */
+.panel-ms1-list{list-style:none;margin:0;padding:0;font-size:.95rem}
+.panel-ms1-row{display:flex;align-items:baseline;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.panel-ms1-link{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.45rem 0;text-decoration:none;color:#f0e6cf;min-width:0}
+.panel-ms1-link:hover .panel-ms1-label{color:var(--gold)}
+.panel-ms1-label{min-width:0}
+.panel-ms1-ref{flex:none;color:#a8a8a8;font-size:.85rem;white-space:nowrap}
+.panel-ms2-item{padding-left:1.25rem}
+/* Chevron that expands the chapter grid for an ms1's range, directly under it. */
+.panel-ms1-chev{flex:none;background:none;border:0;color:#a8a8a8;font-size:1.15rem;line-height:1;padding:.45rem 0 .45rem .25rem;cursor:pointer}
+.panel-ms1-chev.open{transform:rotate(90deg);color:var(--gold)}
+.panel-ms1-chev:disabled{visibility:hidden}
+.panel-ms1-grid{padding:.35rem 0 .55rem}
+.panel-ms1-empty{color:#a8a8a8;text-align:center;margin:.5rem 0;font-size:.95rem}
 .panel-foot{margin-top:1.6rem;font-size:.8rem;color:#a8a8a8;text-align:center}
 .panel-foot a{color:#cfcfcf}
 /* Settings button in the panel foot: looks like the foot links */
