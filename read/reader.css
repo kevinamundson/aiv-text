@@ -27,8 +27,9 @@ body[data-font="georgia"]{font-family:Georgia,"Times New Roman",serif}
 body[data-font="times"]{font-family:"Times New Roman",Georgia,serif}
 /* Reader settings: feature visibility, applied by body class from the Settings modal.
    Justify is prose only: poetry (q1-q4) stays left-aligned, and the d/qd
-   superscripts/postscripts keep their flush-left ruling. */
-body.justify main.text p.scripture:not(.usfm-q1):not(.usfm-q2):not(.usfm-q3):not(.usfm-q4):not(.usfm-d):not(.usfm-qd){text-align:justify}
+   superscripts/postscripts keep their flush-left ruling, and the cls colophon
+   keeps its right-aligned ruling. */
+body.justify main.text p.scripture:not(.usfm-q1):not(.usfm-q2):not(.usfm-q3):not(.usfm-q4):not(.usfm-d):not(.usfm-qd):not(.usfm-cls){text-align:justify}
 /* Verse numbers hidden, not display:none: the sup keeps its layout position (zero-size)
    so #vN fragment links (panel search "Go to John 3:16") still scroll to the verse. */
 body.hide-vn .usfm-v{font-size:0;padding:0}
@@ -86,6 +87,8 @@ main.text .usfm-p{margin-top:.15em}
    space above the postscript. */
 main.text p.usfm-d{margin-top:calc(2 * .3333em);margin-bottom:calc(2 * .3333em)} /* same before as after (Kevin 14 Nov 8:44 PM) */
 main.text p.usfm-qd{margin-top:0} /* no extra space above the postscript (Kevin 20 Nov) */
+/* Colophon (cls): small caps like d/qd, right-aligned, preceded by a blank line (Kevin 29 Nov). */
+main.text p.usfm-cls{font-family:"Vollkorn SC","Vollkorn",Georgia,serif;font-style:normal;text-transform:lowercase;font-size:1em;line-height:inherit;letter-spacing:-0.015em;color:inherit;text-align:right;margin-top:1em}
 /* Selah (qs) centred (Kevin 20 Nov): Selah sits in a qr paragraph, which the generated
    stylesheet right-aligns; centre only the qr paragraphs that carry a qs (Selah) span.
    The other qr lines (prophetic declarations, Amen responses, refrains) stay right-aligned. */
@@ -303,8 +306,8 @@ body.notfound{max-width:40rem;margin:3rem auto;padding:0 1rem;font-size:1rem}
 .panel button,.panel input{font-family:var(--sans)}
 /* d/qd/qs use Vollkorn SC (Kevin 14 Nov 10:33 PM). Vollkorn SC has no italic, so supplied words (add)
    inside them use Vollkorn italic with matching small caps; note letters keep Vollkorn. */
-main.text .usfm-d .usfm-add,main.text .usfm-qd .usfm-add,main.text .usfm-qs .usfm-add{font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-style:italic;font-variant-caps:all-small-caps}
-main.text .usfm-d .fn-call,main.text .usfm-qd .fn-call{font-family:"Vollkorn",Georgia,"Times New Roman",serif;text-transform:none}
+main.text .usfm-d .usfm-add,main.text .usfm-qd .usfm-add,main.text .usfm-qs .usfm-add,main.text .usfm-cls .usfm-add{font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-style:italic;font-variant-caps:all-small-caps}
+main.text .usfm-d .fn-call,main.text .usfm-qd .fn-call,main.text .usfm-cls .fn-call{font-family:"Vollkorn",Georgia,"Times New Roman",serif;text-transform:none}
 /* Never a highlight on the top-bar title or the panel close button, in any state (Kevin 15 Nov 12:07 AM):
    no focus ring, tap highlight, hover/active background or shadow. */
 .bar .bar-title,.bar .bar-title:hover,.bar .bar-title:focus,.bar .bar-title:focus-visible,.bar .bar-title:active,
