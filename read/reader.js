@@ -1341,16 +1341,23 @@
   function updatePageBar() {
     if (!pageBar) return;
     pageLabel.textContent = "Page " + (pageIndex + 1) + " of " + totalPages;
-    /* The buttons stay live at the ends of a section when another section
-       follows (or precedes) — tapping past the end moves to that section. */
+    /* The buttons stay live at the ends when something follows (or
+       precedes): another section, another chapter in a book without
+       sections, or another book. Tapping past the end moves there. */
     var hasPrevSection = useSectionView && curSectionIdx > 0;
     var hasNextSection = false;
     if (useSectionView) {
       var list = ms1Entries(curBook);
       hasNextSection = curSectionIdx >= 0 && curSectionIdx < list.length - 1;
     }
-    pagePrev.disabled = pageIndex <= 0 && !hasPrevSection;
-    pageNext.disabled = pageIndex >= totalPages - 1 && !hasNextSection;
+    var ch = parseInt(curCh, 10) || 0;
+    var n = bookChapters(curBook);
+    var books = orderedBooks();
+    var bi = books.indexOf(curBook);
+    var hasPrev = hasPrevSection || (!useSectionView && ch > 1) || bi > 0;
+    var hasNext = hasNextSection || (!useSectionView && ch < n) || (bi >= 0 && bi < books.length - 1);
+    pagePrev.disabled = pageIndex <= 0 && !hasPrev;
+    pageNext.disabled = pageIndex >= totalPages - 1 && !hasNext;
   }
   function layoutPages() {
     if (readMode !== "pages" || !mainText) return;
@@ -1370,21 +1377,61 @@
     updatePageBar();
     updateBarTitle();
   }
+  /* The books in the order the panel is currently showing (Kevin 29 Nov):
+     the OT in the selected order (Tanakh groups expanded to their books),
+     then the New Testament in BOOKS order. Used to move from the end of one
+     book to the next, and from the start of one book to the previous. */
+  function orderedBooks() {
+    var out = [];
+    OT_ORDERS[order].forEach(function (sec) {
+      sec.books.forEach(function (id) {
+        var g = TANAKH_GROUPS[id];
+        if (g) g.books.forEach(function (bid) { out.push(bid); });
+        else out.push(id);
+      });
+    });
+    BOOKS.forEach(function (b) { if (b[3] === "NT") out.push(b[0]); });
+    return out;
+  }
+  function goToNextBook() {
+    var books = orderedBooks();
+    var i = books.indexOf(curBook);
+    if (i >= 0 && i < books.length - 1) location.href = "/read/" + books[i + 1] + "/1";
+  }
+  function goToPrevBook() {
+    var books = orderedBooks();
+    var i = books.indexOf(curBook);
+    if (i > 0) {
+      var prev = books[i - 1];
+      location.href = "/read/" + prev + "/" + bookChapters(prev);
+    }
+  }
   function nextPage() {
     if (readMode !== "pages") return;
     if (pageIndex < totalPages - 1) { goToPage(pageIndex + 1); return; }
-    /* At the last page of a section, the next page is the next section. */
+    /* At the last page: the next section, else the next chapter in a book
+       without sections, else the next book. */
     if (useSectionView) {
       var list = ms1Entries(curBook);
       if (curSectionIdx >= 0 && curSectionIdx < list.length - 1) { showSectionView(curSectionIdx + 1, {}); return; }
+      goToNextBook();
+      return;
     }
+    var n = bookChapters(curBook);
+    var ch = parseInt(curCh, 10) || 0;
+    if (ch < n) { location.href = "/read/" + curBook + "/" + (ch + 1); return; }
+    goToNextBook();
   }
   function prevPage() {
     if (readMode !== "pages") return;
     if (pageIndex > 0) { goToPage(pageIndex - 1); return; }
-    /* At the first page of a section, the previous page is the previous
-       section, landing on its last page. */
+    /* At the first page: the previous section, else the previous chapter in
+       a book without sections, else the previous book. */
     if (useSectionView && curSectionIdx > 0) { showSectionView(curSectionIdx - 1, {atEnd: true}); return; }
+    if (useSectionView) { goToPrevBook(); return; }
+    var ch = parseInt(curCh, 10) || 0;
+    if (ch > 1) { location.href = "/read/" + curBook + "/" + (ch - 1); return; }
+    goToPrevBook();
   }
   /* Swipe left/right to turn pages (touch). */
   var touchX = null, touchY = null;
@@ -1431,6 +1478,17 @@
         window.scrollTo(0, 0);
         return;
       }
+      /* Last section: the next book, chapter 1. */
+      goToNextBook();
+      return;
+    }
+    if (nearBottom && !useSectionView) {
+      /* No sections: the next chapter in this book, else the next book. */
+      var n = bookChapters(curBook);
+      var ch = parseInt(curCh, 10) || 0;
+      if (ch < n) { location.href = "/read/" + curBook + "/" + (ch + 1); return; }
+      goToNextBook();
+      return;
     }
     window.scrollBy({top: window.innerHeight, behavior: "smooth"});
   }
@@ -1438,6 +1496,19 @@
     if (window.scrollY <= 20 && useSectionView && curSectionIdx > 0) {
       showSectionView(curSectionIdx - 1, {atEnd: true});
       setTimeout(function () { window.scrollTo(0, document.documentElement.scrollHeight); }, 350);
+      return;
+    }
+    if (window.scrollY <= 20 && useSectionView) {
+      /* First section: the previous book, last chapter. */
+      goToPrevBook();
+      return;
+    }
+    if (window.scrollY <= 20 && !useSectionView) {
+      /* No sections: the previous chapter in this book, else the previous
+         book. */
+      var ch = parseInt(curCh, 10) || 0;
+      if (ch > 1) { location.href = "/read/" + curBook + "/" + (ch - 1); return; }
+      goToPrevBook();
       return;
     }
     window.scrollBy({top: -window.innerHeight, behavior: "smooth"});
