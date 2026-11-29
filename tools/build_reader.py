@@ -167,6 +167,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aivbible.kevinamundson.me/social-preview.png">
 <script src="/read/nav-data.js" defer></script>
+<script src="/read/toc-data.js" defer></script>
 <script src="/read/reader.js" defer></script>
 {extra}</head>
 <body data-book="{book}" data-chapter="{chapter}">
@@ -287,6 +288,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aivbible.kevinamundson.me/social-preview.png">
 <script src="/read/nav-data.js" defer></script>
+<script src="/read/toc-data.js" defer></script>
 <script src="/read/reader.js" defer></script>
 {extra}</head>
 <body data-book="{book}" data-chapter="{chapter}">
@@ -336,6 +338,128 @@ def dropcap(n):
             f'<span class="sr">, verse 1</span></span>')
 
 
+def plain_text(el):
+    """Plain text of a USX element, with footnotes (<note>) removed entirely."""
+    parts = []
+    def walk(node):
+        if node.tag == "note":
+            return
+        if node.text:
+            parts.append(node.text)
+        for child in node:
+            walk(child)
+            if child.tail:
+                parts.append(child.tail)
+    walk(el)
+    return "".join(parts).strip()
+
+
+TOC_STYLES = ("ms1", "ms2", "ms3", "ms4", "d", "qd", "cls")
+
+
+def build_toc():
+    """Table-of-contents data for the panel (read/toc-data.js): for each book,
+    the ms1-ms4 master headings, d superscripts, qd postscripts, and cls
+    colophons, in document order, each with its starting chapter:verse and a
+    display reference (the mr range for ms headings, chapter:verse for
+    d/qd/cls).
+    Format: window.AIV_TOC = {BOOK: [[type, text, chapter, verse, ref], ...]}.
+    Regenerated on every reader rebuild so it tracks the USX."""
+    toc = {}
+    for b in ORDER:
+        root = ET.parse(ROOT / "usx" / f"{b}.usx").getroot()
+        paras = [el for el in root.iter("para")]
+        entries, pending = [], []
+        for i, p in enumerate(paras):
+            st = p.get("style", "")
+            if st in TOC_STYLES:
+                text = plain_text(p)
+                if st in ("ms1", "ms2", "ms3", "ms4"):
+                    ref = None
+                    if i + 1 < len(paras) and paras[i + 1].get("style") == "mr":
+                        ref = plain_text(paras[i + 1]).strip()
+                        if ref.startswith("(") and ref.endswith(")"):
+                            ref = ref[1:-1]
+                    entry = [st, text, None, None, ref]
+                    entries.append(entry)
+                    pending.append(entry)
+                elif st == "d":
+                    sid = None
+                    for v in p.iter("verse"):
+                        if v.get("sid"):
+                            sid = v.get("sid")
+                            break
+                    # d paras with no verse sid are colophons / dialogue
+                    # markers, not headings: leave them out of the TOC.
+                    if sid:
+                        ch, vs = sid.split(" ", 1)[1].split(":")
+                        entries.append(["d", text, int(ch), int(vs), f"{ch}:{vs}"])
+                elif st == "qd":
+                    vid = p.get("vid", "")
+                    # qd paras with no vid are verse-text colophons, not
+                    # postscripts: leave them out of the TOC — except the
+                    # verse-carrying postscript (Ps 72:20), which has no vid
+                    # but carries its verse sid inside it.
+                    if not vid:
+                        for v in p.iter("verse"):
+                            if v.get("sid"):
+                                vid = v.get("sid")
+                                break
+                    if vid:
+                        ch, vs = vid.split(" ", 1)[1].split(":")
+                        entries.append(["qd", text, int(ch), int(vs), f"{ch}:{vs}"])
+                elif st == "cls":
+                    # Colophons (Kevin 29 Nov: cls belongs in the TOC).
+                    # Reference from the vid, else a verse sid inside, else
+                    # the `va` alternate-verse marker (e.g. "5:1a" — the link
+                    # goes to the numeric verse, the ref keeps the suffix).
+                    # The `va` marker is not part of the colophon text, so
+                    # strip it from the display label.
+                    for c in p.iter("char"):
+                        if c.get("style") == "va" and c.text and text.startswith(c.text.strip()):
+                            text = text[len(c.text.strip()):]
+                            break
+                    ref = None
+                    vid = p.get("vid", "")
+                    if vid:
+                        ref = vid.split(" ", 1)[1]
+                    else:
+                        for v in p.iter("verse"):
+                            if v.get("sid"):
+                                ref = v.get("sid").split(" ", 1)[1]
+                                break
+                    if not ref:
+                        for c in p.iter("char"):
+                            if c.get("style") == "va" and c.text:
+                                ref = c.text.strip()
+                                break
+                    if ref:
+                        m = re.match(r"(\d+):(\d+)", ref)
+                        if m:
+                            entries.append(["cls", text, int(m.group(1)), int(m.group(2)), ref])
+            # The first verse sid in this para starts any pending ms heading.
+            if pending:
+                sid = None
+                for v in p.iter("verse"):
+                    if v.get("sid"):
+                        sid = v.get("sid")
+                        break
+                if sid:
+                    ch, vs = sid.split(" ", 1)[1].split(":")
+                    for e in pending:
+                        e[2], e[3] = int(ch), int(vs)
+                        if not e[4]:
+                            e[4] = f"{ch}:{vs}"
+                    pending = []
+        toc[b] = entries
+    (OUT / "toc-data.js").write_text(
+        "/* Generated by tools/build_reader.py: [[type, text, chapter, verse, ref], ...] per book. */\n"
+        "window.AIV_TOC=" + json.dumps(toc, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    total = sum(len(v) for v in toc.values())
+    print(f"wrote {OUT / 'toc-data.js'}: {total} headings across {len(toc)} books")
+
+
 def build():
     books = {b["id"]: b["name"] for b in json.loads((ROOT / "books.json").read_text())}
     assert sorted(books) == sorted(ORDER), "books.json and reader order differ"
@@ -355,10 +479,11 @@ def build():
         "/* Generated by tools/build_reader.py: [id, name, chapters, testament] in reading order. */\n"
         "window.AIV_BOOKS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8")
+    build_toc()
     # Cache-busting: CSS/JS are served with max-age=14400, HTML with max-age=0, so each
     # asset link carries a short hash of its content; a changed file gets a new URL at once.
     global HEAD
-    for asset in ("usfm.css", "reader.css", "nav-data.js", "reader.js"):
+    for asset in ("usfm.css", "reader.css", "nav-data.js", "toc-data.js", "reader.js"):
         v = hashlib.sha256((OUT / asset).read_bytes()).hexdigest()[:10]
         HEAD = HEAD.replace(f'"/read/{asset}"', f'"/read/{asset}?v={v}"')
     pages = 0
