@@ -1401,10 +1401,11 @@
     var entries = ((window.AIV_TOC && window.AIV_TOC[curBook]) || []).filter(function (e) { return e[0] === "ms1" || e[0] === "ms2"; });
     while (tocSelect.options.length > 1) tocSelect.remove(1);
     entries.forEach(function (e) {
-      /* ms2 options are indented in the system picker with non-breaking
-         spaces (Kevin 29 Nov) — the native picker renders option text as-is,
-         so leading nbsp is the only indent available there. */
-      var label = (e[0] === "ms2" ? "\u00A0\u00A0\u00A0\u00A0" : "") + e[1] + "  (" + e[4] + ")";
+      /* ms2 options are indented in the system picker with Braille Pattern
+         Blank characters (Kevin 29 Nov) — the iOS picker trims leading
+         non-breaking spaces, so only the first line kept its indent; U+2800
+         is not whitespace, so it survives the trim and renders as blank. */
+      var label = (e[0] === "ms2" ? "\u2800\u2800\u2800\u2800" : "") + e[1] + "  (" + e[4] + ")";
       var o = el("option", "", label);
       o.value = href(curBook, e[2]) + "#v" + e[3];
       tocSelect.appendChild(o);
