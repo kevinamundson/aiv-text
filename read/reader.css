@@ -178,6 +178,41 @@ section.notes li{margin:.35rem 0;padding-left:1.6em;text-indent:-1.6em}
 @media (min-width:48rem){.fab.prev{left:calc(50% - 38.8889% - 4.5rem)}.fab.next{right:calc(50% - 38.8889% - 4.5rem)}} /* docked beside the 7/9 column */
 @media (min-width:77.5rem) and (max-width:108.3125rem){.fab.prev{left:calc(50% - 30.09375rem - 4.5rem)}.fab.next{right:calc(50% - 30.09375rem - 4.5rem)}} /* docked beside the 963px plateau column */
 @media (min-width:108.375rem){.fab.prev{left:calc(50% - 27.7778% - 4.5rem)}.fab.next{right:calc(50% - 27.7778% - 4.5rem)}} /* docked beside the 5/9 column */
+/* Book Mode (Kevin 29 Nov): the corner previous/next chapter buttons are
+   removed (swipe, arrow keys, and the page indicator's ‹ › turn pages); a
+   Table of Contents button takes the lower-right spot where the next button
+   was. */
+body.read-pages .fab.prev, body.read-pages .fab.next,
+body.read-split .fab.prev, body.read-split .fab.next{display:none}
+.toc-fab{position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));z-index:15;width:3.1rem;height:3.1rem;border-radius:50%;
+  display:none;place-items:center;background:var(--surface);color:var(--ink);border:1px solid var(--rule);
+  box-shadow:0 2px 8px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.1);cursor:pointer;padding:0;
+  right:max(1rem,env(safe-area-inset-right));
+  transition:transform .15s,box-shadow .15s,right .35s ease,opacity .3s}
+.toc-fab:hover{box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.toc-fab:active{transform:scale(.94)}
+.toc-fab svg{width:1.4rem;height:1.4rem}
+body.read-pages .toc-fab, body.read-split .toc-fab{display:grid}
+@media (min-width:48rem){.toc-fab{right:calc(50% - 38.8889% - 4.5rem)}} /* docked beside the 7/9 column */
+@media (min-width:77.5rem) and (max-width:108.3125rem){.toc-fab{right:calc(50% - 30.09375rem - 4.5rem)}} /* docked beside the 963px plateau column */
+@media (min-width:108.375rem){.toc-fab{right:calc(50% - 27.7778% - 4.5rem)}} /* docked beside the 5/9 column */
+/* Lower navigation auto-hide on mobile (Kevin 29 Nov): the page indicator
+   and the TOC button appear on tap and when a new page appears, and disappear
+   after a timed interval. */
+@media (max-width:63.99rem){
+  body.nav-hidden .page-bar, body.nav-hidden .toc-fab, body.nav-hidden .toc-select{opacity:0;pointer-events:none}
+  body.read-pages .page-bar{transition:opacity .3s}
+}
+/* Mobile TOC (Kevin 29 Nov): on mobile the TOC button opens the system UI
+   default list (the native select picker) instead of the modal; a transparent
+   <select> sits over the button and captures the tap. */
+.toc-select{position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));z-index:16;width:3.1rem;height:3.1rem;
+  right:max(1rem,env(safe-area-inset-right));opacity:0;appearance:none;-webkit-appearance:none;
+  border:0;background:none;cursor:pointer;padding:0;margin:0;display:none}
+@media (max-width:63.99rem){
+  body.read-pages .toc-select, body.read-split .toc-select{display:block}
+}
+@media (min-width:48rem) and (max-width:63.99rem){.toc-select{right:calc(50% - 38.8889% - 4.5rem)}} /* docked beside the 7/9 column */
 /* Side panel: neutral gray gradient (dark gray left to darker gray right), tan Old Testament, gold New Testament.
    Width 18rem at all screen sizes (Kevin 17 Nov) — wide enough for the brand line, narrow enough
    not to crowd the pane; capped at the viewport so it never overflows a very small screen. */
@@ -194,7 +229,7 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
    the pane shifts by half the 18rem panel, which centres it in the space beside the panel,
    and the scrim is hidden so the pane stays fully visible. Below 1240px the 7/9 column plus
    the panel cannot both fit on screen, so the overlay behaviour stands. */
-@media (min-width:77.5rem){body.panel-open .page{transform:translateX(9rem)}body.panel-open .scrim{display:none}body.panel-open .fab{transform:translateX(9rem)}} /* the chapter buttons travel with the pane so they never cover its text */
+@media (min-width:77.5rem){body.panel-open .page{transform:translateX(9rem)}body.panel-open .scrim{display:none}body.panel-open .fab{transform:translateX(9rem)}body.panel-open .toc-fab{transform:translateX(9rem)}} /* the chapter buttons travel with the pane so they never cover its text */
 @media (prefers-reduced-motion:reduce){.panel{animation:none}.page{transition:none}}
 .panel a{color:inherit}
 .panel-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:.4rem;height:var(--bar);
@@ -475,14 +510,14 @@ body.toc-open{overflow:hidden}
   font-size:1.6rem;line-height:1;width:2.3rem;height:2.3rem;border-radius:50%;cursor:pointer}
 .toc-close:hover{color:var(--ink)}
 .toc-list{list-style:none;margin:0;padding:0}
-.toc-item a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.45rem 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)}
+.toc-item a{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.45rem 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)} /* reference range as smaller subtext beneath the title (Kevin 29 Nov) */
 .toc-item a:hover .toc-label{color:var(--accent)}
 .toc-l0 .toc-label{font-weight:700}
-.toc-l1{padding-left:1.25rem}
+.toc-l1{padding-left:2rem} /* ms2 indented one clear step under ms1 (Kevin 29 Nov) */
 .toc-l2{padding-left:2.5rem}
 .toc-l3{padding-left:3.75rem}
 .toc-label{min-width:0}
-.toc-ref{flex:none;color:var(--muted);font-size:.85rem;white-space:nowrap}
+.toc-ref{color:var(--muted);font-size:.75rem;white-space:nowrap}
 .toc-empty{color:var(--muted);text-align:center;margin:1rem 0}
 .toc-foot{display:flex;border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
 .toc-foot button{flex:1;appearance:none;font-family:var(--sans);font-size:1rem;font-weight:600;padding:.7rem .5rem;border-radius:.5rem;cursor:pointer}
@@ -525,10 +560,22 @@ body.read-pages main.text{
   margin-bottom:0;
 }
 /* Two-column split reading view (desktop only, Kevin 29 Nov): the chapter
-   flows in two columns in a wider pane; the page still scrolls vertically. */
+   flows in two columns per page in a wider pane, and swiping (or the arrow
+   keys, or the page indicator) turns the page — there is no vertical
+   scrolling, exactly like Page view. JS sets the column width so two
+   columns plus the gap fill the pane; the column count is not fixed in CSS
+   (the content flows into as many columns as it needs, and paging scrolls
+   the text sideways two columns at a time). */
 @media (min-width:64rem){
-  body.read-split .page{max-width:72rem}
-  body.read-split main.text{column-count:2;column-gap:3rem}
+  body.read-split{overflow:hidden}
+  body.read-split .page{max-width:72rem;padding-bottom:0}
+  body.read-split .site{display:none}
+  body.read-split main.text{
+    height:calc(100dvh - var(--bar) - 5rem);
+    column-gap:3rem;
+    overflow:hidden;
+    margin-bottom:0;
+  }
 }
 /* Book-mode typography (Kevin 29 Nov): in the book views the chapter number
    does not display as its own element (reader.js folds it into the first
@@ -550,10 +597,10 @@ body.read-split main.text .usfm-ms4{font-size:1em}
    footnote opens in a pop-up modal when its link is tapped. The list stays
    in the document so the modal can read it; it is only hidden from view. */
 body.read-pages section.notes,body.read-split section.notes{display:none}
-/* Page bar (page view only): prev/next page buttons and the page number,
+/* Page bar (paged views: Page and Split): prev/next page buttons and the page number,
    fixed at the bottom centre between the chapter prev/next buttons. */
 .page-bar{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;
-  display:flex;align-items:center;gap:.4rem;padding:.2rem .35rem;border-radius:2rem;
+  display:flex;align-items:center;gap:.4rem;height:3.1rem;padding:0 .35rem;border-radius:2rem;
   background:var(--surface);color:var(--ink);border:1px solid var(--rule);
   box-shadow:0 2px 8px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.1);font-family:var(--sans)}
 .page-bar button{appearance:none;border:0;background:none;color:var(--ink);width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;font-size:1.2rem;line-height:1}
