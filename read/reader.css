@@ -29,7 +29,7 @@ body[data-font="times"]{font-family:"Times New Roman",Georgia,serif}
    Justify is prose only: poetry (q1-q4, and qr — right-aligned lines, including
    the centred Selah) stays out, and the d/qd superscripts/postscripts keep their
    flush-left ruling, and the cls colophon keeps its right-aligned ruling. */
-body.justify main.text p.scripture:not(.usfm-q1):not(.usfm-q2):not(.usfm-q3):not(.usfm-q4):not(.usfm-qr):not(.usfm-d):not(.usfm-qd):not(.usfm-cls){text-align:justify}
+body.justify main.text p.scripture:not(.usfm-q1):not(.usfm-q2):not(.usfm-q3):not(.usfm-q4):not(.usfm-qr):not(.usfm-qc):not(.usfm-d):not(.usfm-qd):not(.usfm-cls){text-align:justify}
 /* Verse numbers hidden, not display:none: the sup keeps its layout position (zero-size)
    so #vN fragment links (panel search "Go to John 3:16") still scroll to the verse. */
 body.hide-vn .usfm-v{font-size:0;padding:0}
