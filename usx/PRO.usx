@@ -27,7 +27,8 @@
 <para style="b" />
 <para style="ms1">Introduction</para>
 <para style="mr">(1:7–9:18)</para>
-<para style="qc">Proem</para>
+<para style="ms2">Proem<note caller="+" style="f"><char style="fr" closed="false">1.7 </char><char style="ft" closed="false"> Proem (or </char><char style="fq" closed="false">Prooemium</char><char style="ft" closed="false">): A formal, brief preliminary statement or introduction that stands within the main body of the work, immediately preceding a specific chapter, discourse, or primary division. It is distinct from the Preface (or Foreword), which is a single, comprehensive introductory text placed at the front of the entire book. In ancient and classical writing, the proem’s function was primarily rhetorical: to capture the reader’s attention (captatio benevolentiae), state the specific subject or thesis of the immediately following discourse, and smooth the transition between major sections, often by briefly restating the work’s overall purpose as it relates to the new segment.</char></note></para>
+<para style="mr">(1:7)</para>
 <para style="b" />
 <para style="q1"><verse number="7" style="v" sid="PRO 1:7"/>The fear of YHWH <char style="add">is</char> the beginning of knowledge; </para>
 <para style="q2" vid="PRO 1:7">wisdom and instruction fools<note caller="+" style="f"><char style="fr" closed="false">1.7 </char><char style="ft" closed="false"> The Hebrew words rendered as </char><char style="fq" closed="false">fool</char><char style="ft" closed="false"> in Proverbs denote one who is morally deficient.</char></note> have despised. <verse eid="PRO 1:7"/></para>
