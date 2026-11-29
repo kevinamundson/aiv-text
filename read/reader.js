@@ -1156,12 +1156,17 @@
       if (readMode === "pages") {
         pageIndex = opts.atEnd ? 9999 : 0;
         showPageBar(true);
+        /* The bar shows only the Book Title on the first page of a section,
+           so refresh it now that pageIndex is set (applyBookTypography ran
+           above, while pageIndex still held the previous section's value). */
+        updateBarTitle();
         /* Measure after the browser has laid the new content out, and again
            once the webfont is in: measuring with the fallback font (or before
            layout settles) undercounts the pages. */
         requestAnimationFrame(function () {
           layoutPages();
-          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages" && sectionViewActive) layoutPages(); });
+          updateBarTitle();
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages" && sectionViewActive) { layoutPages(); updateBarTitle(); } });
         });
       } else {
         showPageBar(false);
