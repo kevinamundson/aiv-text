@@ -981,12 +981,18 @@
     for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i][0] === bookId) return BOOKS[i][2];
     return 0;
   }
-  function sectionForChapter(bookId, ch) {
+  /* The section governing a chapter and verse: the last ms1 whose start is at
+     or before that verse. The verse matters: a section that starts
+     mid-chapter (e.g. Moses's Colophon at 50:22, Joseph at 37:2) is only
+     reached when the verse is honoured — using the chapter's first verse
+     alone lands on the previous section. */
+  function sectionForChapter(bookId, ch, vs) {
     var list = ms1Entries(bookId);
     var idx = -1;
+    vs = vs || 1;
     for (var i = 0; i < list.length; i++) {
       var s = list[i];
-      if (s.startCh < ch || (s.startCh === ch && s.startV <= 1)) idx = i;
+      if (s.startCh < ch || (s.startCh === ch && s.startV <= vs)) idx = i;
       else break;
     }
     return idx;
@@ -1002,7 +1008,13 @@
     var ch = parseInt(curCh, 10) || 0;
     var m = location.pathname.match(/\/read\/([A-Z0-9]+)\/(\d+)/);
     if (m && m[1] === curBook) ch = parseInt(m[2], 10);
-    curSectionIdx = useSectionView ? sectionForChapter(curBook, ch) : -1;
+    /* A section link carries its start verse in the anchor (e.g. GEN/50#v22
+       for Moses's Colophon); honour it, so a mid-chapter section is reached
+       instead of the one governing the chapter's first verse. */
+    var vs = 1;
+    var h = location.hash.match(/^#v(\d+)/);
+    if (h) vs = parseInt(h[1], 10) || 1;
+    curSectionIdx = useSectionView ? sectionForChapter(curBook, ch, vs) : -1;
     curSection = (curSectionIdx >= 0) ? list[curSectionIdx] : null;
   }
   var chapterCache = {};
@@ -1442,11 +1454,21 @@
   });
   /* Section navigation moves the URL to the section's start chapter, so the
      back button returns to the previous section. */
-  window.addEventListener("popstate", function () {
+  window.addEventListener("popstate", function (e) {
     if (!isBookMode() || !useSectionView) return;
     var m = location.pathname.match(/\/read\/([A-Z0-9]+)\/(\d+)/);
     if (!m || m[1] !== curBook) return;
-    var idx = sectionForChapter(curBook, parseInt(m[2], 10));
+    /* The pushed state carries the section index (a mid-chapter section's
+       start chapter alone does not identify it); fall back to the chapter
+       and anchor verse when there is no state (e.g. a fresh load). */
+    var idx;
+    if (e.state && typeof e.state.section === "number") idx = e.state.section;
+    else {
+      var vs = 1;
+      var h = location.hash.match(/^#v(\d+)/);
+      if (h) vs = parseInt(h[1], 10) || 1;
+      idx = sectionForChapter(curBook, parseInt(m[2], 10), vs);
+    }
     if (idx >= 0 && idx !== curSectionIdx) showSectionView(idx, {});
   });
   /* Re-apply the book typography when the Verse Numbers setting changes: the
