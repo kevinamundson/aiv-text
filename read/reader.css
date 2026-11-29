@@ -269,13 +269,22 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
    Kings, Chronicles) — the 1 and 2 appear only in the chapter view. */
 .panel-group-label{margin:.35rem 0 .3rem;color:#a8a8a8;font-size:.8rem;font-weight:600;text-align:center}
 .panel-group-label:first-child{margin-top:0}
-/* ms1 headings list view: the book's ms1 headings with their ranges. */
-.panel-ms1-list{list-style:none;margin:0;padding:0}
-.panel-ms1-list a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.45rem 0;text-decoration:none;color:#f0e6cf;border-bottom:1px solid rgba(255,255,255,.08)}
-.panel-ms1-list a:hover .panel-ms1-label{color:var(--gold)}
-.panel-ms1-label{font-weight:700;min-width:0}
+/* ms1/ms2 headings list view: the book's section headings with their ranges.
+   Text is no larger than the book names in the menu (panel base .95rem), and
+   no entry is bold (Kevin 29 Nov). ms2 is slightly indented under ms1. */
+.panel-ms1-list{list-style:none;margin:0;padding:0;font-size:.95rem}
+.panel-ms1-row{display:flex;align-items:baseline;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.panel-ms1-link{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.45rem 0;text-decoration:none;color:#f0e6cf;min-width:0}
+.panel-ms1-link:hover .panel-ms1-label{color:var(--gold)}
+.panel-ms1-label{min-width:0}
 .panel-ms1-ref{flex:none;color:#a8a8a8;font-size:.85rem;white-space:nowrap}
-.panel-ms1-empty{color:#a8a8a8;text-align:center;margin:.5rem 0}
+.panel-ms2-item{padding-left:1.25rem}
+/* Chevron that expands the chapter grid for an ms1's range, directly under it. */
+.panel-ms1-chev{flex:none;background:none;border:0;color:#a8a8a8;font-size:1.15rem;line-height:1;padding:.45rem 0 .45rem .25rem;cursor:pointer}
+.panel-ms1-chev.open{transform:rotate(90deg);color:var(--gold)}
+.panel-ms1-chev:disabled{visibility:hidden}
+.panel-ms1-grid{padding:.35rem 0 .55rem}
+.panel-ms1-empty{color:#a8a8a8;text-align:center;margin:.5rem 0;font-size:.95rem}
 .panel-foot{margin-top:1.6rem;font-size:.8rem;color:#a8a8a8;text-align:center}
 .panel-foot a{color:#cfcfcf}
 /* Settings button in the panel foot: looks like the foot links */

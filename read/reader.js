@@ -285,25 +285,50 @@
      headings list is showing. */
   var BOOKMARK_OUTLINE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
   var BOOKMARK_FILLED = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
-  /* ms1 headings for a book, or for both books of a Tanakh group. Each entry
-     carries its own book so the link goes to the right book. */
-  function ms1Entries(id) {
+  /* ms1 and ms2 headings for a book, or for both books of a Tanakh group
+     (Kevin 29 Nov: the list view shows ms1 and ms2, ms2 slightly indented).
+     Each entry carries its own book and type so the link goes to the right
+     book and ms2 can be indented. */
+  function sectionEntries(id) {
     var ids = (order === "tanakh" && TANAKH_GROUPS[id]) ? TANAKH_GROUPS[id].books : [id];
     var out = [];
     ids.forEach(function (bid) {
       var entries = (window.AIV_TOC && window.AIV_TOC[bid]) || [];
       entries.forEach(function (e) {
-        if (e[0] === "ms1") out.push({book: bid, text: e[1], ch: e[2], vs: e[3], ref: e[4]});
+        if (e[0] === "ms1" || e[0] === "ms2") out.push({book: bid, type: e[0], text: e[1], ch: e[2], vs: e[3], ref: e[4]});
       });
     });
     return out;
   }
+  /* Chapter range spanned by an ms1's mr range (e.g. "1:1–2:4" -> [1,2],
+     "50:22b–26" -> [50,50], "1–41" -> [1,41]). Used for the expandable
+     chapter grid under an ms1 entry. */
+  function rangeChapters(ref) {
+    if (!ref) return null;
+    var parts = ref.split(/[–-]/);
+    if (parts.length < 2) return null;
+    function chOf(s) {
+      var m = s.match(/(\d+)\s*:/);
+      return m ? parseInt(m[1], 10) : parseInt(s, 10);
+    }
+    var startCh = chOf(parts[0]);
+    if (isNaN(startCh)) return null;
+    var endPart = parts[1];
+    var endCh;
+    if (/:/.test(endPart)) endCh = chOf(endPart);
+    else if (/:/.test(parts[0])) endCh = startCh; // end is a verse in the start chapter
+    else endCh = parseInt(endPart, 10); // end is a chapter (e.g. Psalms "1–41")
+    if (isNaN(endCh) || endCh < startCh) endCh = startCh;
+    return [startCh, endCh];
+  }
   /* Chapter grid (5 across) for one book. Chapter numbers are retained for
      listing the Psalms within their books (Kevin 29 Nov). */
-  function chapterGrid(gb) {
-    var ul = el("ul", "panel-grid" + (gb[2] < 5 ? " few" : ""));
-    ul.setAttribute("aria-label", "Chapters of " + gb[1]);
-    for (var i = 1; i <= gb[2]; i++) {
+  function chapterGrid(gb) { return chapterRangeGrid(gb, 1, gb[2]); }
+  /* Chapter grid for a chapter range (the expandable grid under an ms1 entry). */
+  function chapterRangeGrid(gb, startCh, endCh) {
+    var ul = el("ul", "panel-grid" + ((endCh - startCh + 1) < 5 ? " few" : ""));
+    ul.setAttribute("aria-label", "Chapters " + startCh + "–" + endCh + " of " + gb[1]);
+    for (var i = startCh; i <= endCh; i++) {
       var li = el("li"), a = el("a", "", String(i)); a.href = href(gb[0], i);
       a.setAttribute("aria-label", (gb[0] === "PSA" ? "Psalm " : gb[1] + " ") + i);
       if (gb[0] === curBook && String(i) === curCh) a.setAttribute("aria-current", "page");
@@ -322,10 +347,10 @@
     /* The view toggle (Kevin 29 Nov): a button whose label spans columns 1-4
        of the five-column grid, with the bookmark icon over column 5. It
        switches the book navigation area between Chapters (outline icon) and
-       the ms1 headings list (solid icon). Grayed out when the book has no
-       ms1 headings. */
-    var ms1 = ms1Entries(id);
-    var hasMs1 = ms1.length > 0;
+       the section headings list (solid icon). Grayed out when the book has
+       no ms1 headings. */
+    var sections = sectionEntries(id);
+    var hasMs1 = sections.some(function (m) { return m.type === "ms1"; });
     var viewBtn = el("button", "panel-view-btn"); viewBtn.type = "button";
     viewBtn.setAttribute("aria-pressed", "false");
     var viewLabel = el("span", "panel-view-label", "Table of Contents");
@@ -333,29 +358,70 @@
     viewIcon.innerHTML = BOOKMARK_OUTLINE;
     viewBtn.appendChild(viewLabel); viewBtn.appendChild(viewIcon);
     /* Chapters view: the chapter grid. For a Tanakh group the 1 and 2 appear
-       inside the selection area, only here: a "1" / "2" label over each
-       book's chapter grid. */
+       inside the selection area, only here: a "Scroll 1" / "Scroll 2" label
+       over each book's chapter grid. */
     var chaptersView = el("div", "panel-view-chapters");
     if (group) {
       group.books.forEach(function (bid, idx) {
-        chaptersView.appendChild(el("div", "panel-group-label", String(idx + 1)));
+        chaptersView.appendChild(el("div", "panel-group-label", "Scroll " + (idx + 1)));
         chaptersView.appendChild(chapterGrid(byId[bid]));
       });
     } else {
       chaptersView.appendChild(chapterGrid(b));
     }
-    /* ms1 headings list view: the book's ms1 headings with their ranges,
-       each linking to its passage. */
+    /* Section headings list view: the book's ms1 and ms2 headings with their
+       ranges, each linking to its passage. ms2 is slightly indented; no entry
+       is bold (Kevin 29 Nov). An ms1 entry has a chevron that expands the
+       chapter grid for its range directly under it; the Psalms grids are
+       shown by default, so the chapter grid is visible under each Book. */
     var ms1View = el("div", "panel-view-ms1"); ms1View.hidden = true;
-    if (hasMs1) {
+    if (sections.length) {
       var mul = el("ul", "panel-ms1-list");
-      ms1.forEach(function (m) {
-        var li = el("li");
-        var a = el("a");
+      sections.forEach(function (m) {
+        if (m.type === "ms2") {
+          var li2 = el("li", "panel-ms2-item");
+          var row2 = el("div", "panel-ms1-row");
+          var a2 = el("a", "panel-ms1-link");
+          a2.href = href(m.book, m.ch) + "#v" + m.vs;
+          a2.appendChild(el("span", "panel-ms1-label", m.text));
+          a2.appendChild(el("span", "panel-ms1-ref", m.ref));
+          row2.appendChild(a2);
+          li2.appendChild(row2);
+          mul.appendChild(li2);
+          return;
+        }
+        var li = el("li", "panel-ms1-item");
+        var row = el("div", "panel-ms1-row");
+        var a = el("a", "panel-ms1-link");
         a.href = href(m.book, m.ch) + "#v" + m.vs;
         a.appendChild(el("span", "panel-ms1-label", m.text));
         a.appendChild(el("span", "panel-ms1-ref", m.ref));
-        li.appendChild(a); mul.appendChild(li);
+        row.appendChild(a);
+        var chev = el("button", "panel-ms1-chev"); chev.type = "button";
+        chev.setAttribute("aria-label", "Show chapters in " + m.text);
+        chev.setAttribute("aria-expanded", "false");
+        chev.textContent = "›";
+        row.appendChild(chev);
+        li.appendChild(row);
+        var rng = rangeChapters(m.ref);
+        if (rng) {
+          var gridWrap = el("div", "panel-ms1-grid");
+          gridWrap.appendChild(chapterRangeGrid(byId[m.book], rng[0], rng[1]));
+          li.appendChild(gridWrap);
+          var expanded = (m.book === "PSA");
+          gridWrap.hidden = !expanded;
+          chev.setAttribute("aria-expanded", String(expanded));
+          chev.classList.toggle("open", expanded);
+          chev.addEventListener("click", function () {
+            var open = gridWrap.hidden;
+            gridWrap.hidden = !open;
+            chev.setAttribute("aria-expanded", String(open));
+            chev.classList.toggle("open", open);
+          });
+        } else {
+          chev.disabled = true;
+        }
+        mul.appendChild(li);
       });
       ms1View.appendChild(mul);
     } else {
