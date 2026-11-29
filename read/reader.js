@@ -1305,25 +1305,39 @@
   buildPageBar();
   ensureHeaderButtons();
   applyReadMode(readMode);
-  /* In Book Mode the chapter fabs move between sections, not chapters. When
-     there is no further section in that direction, the fab keeps its normal
-     chapter link (so the last section's "next" still leaves the book). */
+  /* In Book Mode the chapter fabs are page buttons, not chapter buttons.
+     Page view: turn one page (past the end of a section, the next section).
+     Split view: scroll one viewport (past the end of a section, the next
+     section). Scrolling view: the fabs keep their normal chapter links. */
+  function splitNextPage() {
+    var nearBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 20);
+    if (nearBottom && useSectionView) {
+      var list = ms1Entries(curBook);
+      if (curSectionIdx >= 0 && curSectionIdx < list.length - 1) {
+        showSectionView(curSectionIdx + 1, {});
+        window.scrollTo(0, 0);
+        return;
+      }
+    }
+    window.scrollBy({top: window.innerHeight, behavior: "smooth"});
+  }
+  function splitPrevPage() {
+    if (window.scrollY <= 20 && useSectionView && curSectionIdx > 0) {
+      showSectionView(curSectionIdx - 1, {atEnd: true});
+      setTimeout(function () { window.scrollTo(0, document.documentElement.scrollHeight); }, 350);
+      return;
+    }
+    window.scrollBy({top: -window.innerHeight, behavior: "smooth"});
+  }
   var fabPrev = document.querySelector(".fab.prev");
   var fabNext = document.querySelector(".fab.next");
   if (fabPrev) fabPrev.addEventListener("click", function (e) {
-    if (isBookMode() && useSectionView && curSectionIdx > 0) {
-      e.preventDefault();
-      showSectionView(curSectionIdx - 1, {atEnd: true});
-    }
+    if (readMode === "pages") { e.preventDefault(); prevPage(); }
+    else if (readMode === "split") { e.preventDefault(); splitPrevPage(); }
   });
   if (fabNext) fabNext.addEventListener("click", function (e) {
-    if (isBookMode() && useSectionView) {
-      var list = ms1Entries(curBook);
-      if (curSectionIdx >= 0 && curSectionIdx < list.length - 1) {
-        e.preventDefault();
-        showSectionView(curSectionIdx + 1, {});
-      }
-    }
+    if (readMode === "pages") { e.preventDefault(); nextPage(); }
+    else if (readMode === "split") { e.preventDefault(); splitNextPage(); }
   });
   /* Section navigation moves the URL to the section's start chapter, so the
      back button returns to the previous section. */
