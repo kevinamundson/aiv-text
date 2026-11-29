@@ -1396,7 +1396,9 @@
   });
   body.appendChild(tocSelect);
   function refreshTocSelect() {
-    var entries = (window.AIV_TOC && window.AIV_TOC[curBook]) || [];
+    /* The Table of Contents lists ms1 and ms2 only (Kevin 29 Nov), matching
+       the modal. */
+    var entries = ((window.AIV_TOC && window.AIV_TOC[curBook]) || []).filter(function (e) { return e[0] === "ms1" || e[0] === "ms2"; });
     while (tocSelect.options.length > 1) tocSelect.remove(1);
     entries.forEach(function (e) {
       var o = el("option", "", e[1] + "  (" + e[4] + ")");
@@ -1707,7 +1709,10 @@
   var tocReturnFocus = null;
   function openToc(id) {
     var b = byId[id]; if (!b) return;
-    var entries = (window.AIV_TOC && window.AIV_TOC[id]) || [];
+    /* The Table of Contents lists ms1 and ms2 only (Kevin 29 Nov); the
+       d/qd/cls/ms3/ms4 entries stay in the data for the corner tags and the
+       section flow, but are not listed here. */
+    var entries = ((window.AIV_TOC && window.AIV_TOC[id]) || []).filter(function (e) { return e[0] === "ms1" || e[0] === "ms2"; });
     tocTitle.textContent = "Table of Contents · " + b[1];
     tocBody.innerHTML = "";
     if (!entries.length) {
