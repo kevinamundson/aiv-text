@@ -339,10 +339,10 @@
     return marks;
   }
   /* Chapter grid for a chapter range (the expandable grid under an ms1 entry).
-     For Psalms, a chapter that has a d gets a top-left corner tag and one
-     that has a qd gets a bottom-right corner tag (Kevin 29 Nov). */
+     For Psalms and Habakkuk, a chapter that has a d gets a top-left corner
+     tag and one that has a qd gets a bottom-right corner tag (Kevin 29 Nov). */
   function chapterRangeGrid(gb, startCh, endCh) {
-    var marks = (gb[0] === "PSA") ? chapterMarks("PSA") : null;
+    var marks = (gb[0] === "PSA" || gb[0] === "HAB") ? chapterMarks(gb[0]) : null;
     var ul = el("ul", "panel-grid" + ((endCh - startCh + 1) < 5 ? " few" : ""));
     ul.setAttribute("aria-label", "Chapters " + startCh + "–" + endCh + " of " + gb[1]);
     for (var i = startCh; i <= endCh; i++) {

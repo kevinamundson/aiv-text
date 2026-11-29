@@ -370,8 +370,14 @@ def build_toc():
         root = ET.parse(ROOT / "usx" / f"{b}.usx").getroot()
         paras = [el for el in root.iter("para")]
         entries, pending = [], []
+        last_sid = None  # most recent verse sid, for a bare qd postscript
         for i, p in enumerate(paras):
             st = p.get("style", "")
+            # Track the most recent verse sid (the verse a bare postscript
+            # belongs to). Updated for every para, before the style handling.
+            for v in p.iter("verse"):
+                if v.get("sid"):
+                    last_sid = v.get("sid")
             if st in TOC_STYLES:
                 text = plain_text(p)
                 if st in ("ms1", "ms2", "ms3", "ms4"):
@@ -405,6 +411,11 @@ def build_toc():
                             if v.get("sid"):
                                 vid = v.get("sid")
                                 break
+                    # A bare postscript (no vid, no verse sid inside) belongs
+                    # to the verse it follows. Habakkuk 3:19 is the only one
+                    # in the whole text, so this adds exactly one entry.
+                    if not vid and last_sid:
+                        vid = last_sid
                     if vid:
                         ch, vs = vid.split(" ", 1)[1].split(":")
                         entries.append(["qd", text, int(ch), int(vs), f"{ch}:{vs}"])
