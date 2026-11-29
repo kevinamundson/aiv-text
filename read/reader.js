@@ -148,6 +148,11 @@
   var ORDER_KEY = "aiv-ot-order";
   var order = "tanakh";
   try { var savedOrder = localStorage.getItem(ORDER_KEY); if (savedOrder === "conventional" || savedOrder === "tanakh") order = savedOrder; } catch (e) {}
+  /* Default book view (Kevin 29 Nov): Chapter = the chapter grid, Section = the
+     ms1/ms2 section list when the book has one. Defaults to Section. */
+  var VIEW_KEY = "aiv-book-view";
+  var bookView = "section";
+  try { var savedView = localStorage.getItem(VIEW_KEY); if (savedView === "chapter" || savedView === "section") bookView = savedView; } catch (e) {}
   /* Book list: Old Testament in sections (per the order above), then New Testament.
      Tapping a book opens its chapter grid right under that book (one open at a time). */
   var listView = el("div", "panel-books");
@@ -160,6 +165,17 @@
   btnTan.setAttribute("aria-pressed", String(order === "tanakh"));
   switchEl.appendChild(btnConv); switchEl.appendChild(btnTan);
   listView.appendChild(switchEl);
+  /* Chapter / Section slider (Kevin 29 Nov): the default view when a book is
+     selected. Chapter shows the chapter grid; Section shows the ms1/ms2 list
+     when the book has one. Defaults to Section. */
+  var viewSwitchEl = el("div", "panel-switch");
+  viewSwitchEl.setAttribute("role", "group"); viewSwitchEl.setAttribute("aria-label", "Book view");
+  var btnChapter = el("button", "panel-switch-btn", "Chapter"); btnChapter.type = "button";
+  var btnSection = el("button", "panel-switch-btn", "Section"); btnSection.type = "button";
+  btnChapter.setAttribute("aria-pressed", String(bookView === "chapter"));
+  btnSection.setAttribute("aria-pressed", String(bookView === "section"));
+  viewSwitchEl.appendChild(btnChapter); viewSwitchEl.appendChild(btnSection);
+  listView.appendChild(viewSwitchEl);
   var rowsEl = el("div", "panel-rows");
   var empty = el("p", "panel-empty", "No book matches."); empty.hidden = true;
   var cells = {}, rows = [], sections = [];
@@ -267,17 +283,31 @@
   }
   btnConv.addEventListener("click", function () { setOrder("conventional"); });
   btnTan.addEventListener("click", function () { setOrder("tanakh"); });
+  /* Default book view (Kevin 29 Nov): Chapter shows the chapter grid when a
+     book is selected; Section shows the ms1/ms2 list when the book has one.
+     Changing it also switches the book that is open now, if it has a section
+     view (a book with no section headings stays on Chapters). */
+  function setViewPref(next) {
+    if (next === bookView) return;
+    bookView = next;
+    try { localStorage.setItem(VIEW_KEY, bookView); } catch (e) {}
+    btnChapter.setAttribute("aria-pressed", String(bookView === "chapter"));
+    btnSection.setAttribute("aria-pressed", String(bookView === "section"));
+    if (popSetView) popSetView(bookView === "section");
+  }
+  btnChapter.addEventListener("click", function () { setViewPref("chapter"); });
+  btnSection.addEventListener("click", function () { setViewPref("section"); });
   listView.appendChild(rowsEl); listView.appendChild(empty);
   var foot = el("p", "panel-foot");
   foot.innerHTML = '<a class="raw" href="/#books">Raw USX files</a> · <a href="/">Home</a>';
   panel.appendChild(head); panel.appendChild(form); panel.appendChild(nav); panel.appendChild(listView); panel.appendChild(foot);
   body.appendChild(scrim); body.appendChild(panel);
 
-  var openId = null, pop = null;
+  var openId = null, pop = null, popSetView = null;
   function closeGrid() {
     if (pop) pop.remove();
     if (openId && cells[openId]) { cells[openId].a.setAttribute("aria-expanded", "false"); cells[openId].cell.classList.remove("open"); }
-    pop = null; openId = null;
+    pop = null; openId = null; popSetView = null;
   }
   /* ---- book selection area: chapters grid / ms1 headings list ---- */
   /* Bookmark / section-marker icon for the view toggle (Kevin 29 Nov):
@@ -451,6 +481,8 @@
     }
     var showingMs1 = false;
     function setView(ms1On) {
+      /* A book with no section headings has no section view to show. */
+      if (ms1On && !hasMs1) ms1On = false;
       showingMs1 = ms1On;
       chaptersView.hidden = ms1On;
       ms1View.hidden = !ms1On;
@@ -460,8 +492,12 @@
       viewBtn.setAttribute("aria-pressed", String(ms1On));
       viewBtn.setAttribute("aria-label", ms1On ? "Show chapters" : "Show section headings");
     }
+    popSetView = setView;
     viewBtn.addEventListener("click", function () { if (hasMs1) setView(!showingMs1); });
     if (!hasMs1) { viewBtn.disabled = true; viewBtn.classList.add("disabled"); }
+    /* The default view when a book is selected (Kevin 29 Nov): Section shows
+       the ms1/ms2 list when the book has one, Chapter shows the chapter grid. */
+    setView(bookView === "section");
     pop.appendChild(viewBtn);
     pop.appendChild(chaptersView);
     pop.appendChild(ms1View);
