@@ -1041,6 +1041,9 @@
      chapters cannot collide once stitched together (verse sups, footnote
      calls and back-links are all chapter-scoped in the source HTML). */
   function rescopeIds(root, prefix) {
+    /* querySelectorAll only matches descendants, so rescope the root element's
+       own id too (a footnote definition <li> carries its id on itself). */
+    if (root.nodeType === 1 && root.id) root.id = prefix + root.id;
     var all = root.querySelectorAll("[id]");
     for (var i = 0; i < all.length; i++) all[i].id = prefix + all[i].id;
     var links = root.querySelectorAll('a[href^="#"]');
