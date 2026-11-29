@@ -1208,7 +1208,11 @@
       readModeBtn.title = "Reading mode: " + label;
     }
     if (isBookMode()) {
-      if (!wasBook) refreshSectionState();
+      /* Refresh the section state when entering Book Mode from scrolling, and
+         also on the first call (setup): at setup readMode is already the saved
+         mode, so wasBook is true and the refresh would otherwise be skipped,
+         leaving useSectionView false and the section view never activating. */
+      if (!wasBook || curSectionIdx < 0) refreshSectionState();
       if (useSectionView) {
         if (!wasBook || !sectionViewActive) {
           applyBookTypography(false);
