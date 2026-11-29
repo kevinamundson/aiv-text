@@ -38,6 +38,15 @@
   if (!window.AIV_TOC) {
     var tocScript = document.createElement("script");
     tocScript.src = "/read/toc-data.js";
+    /* Re-apply the book-mode top bar once the TOC data arrives (it carries
+       the ms1 section names). If the book turns out to have sections, switch
+       to the section flow. Only runs on a user load, after the IIFE. */
+    tocScript.onload = function () {
+      if (typeof isBookMode !== "function" || !isBookMode()) return;
+      if (typeof refreshSectionState === "function") refreshSectionState();
+      if (typeof useSectionView !== "undefined" && useSectionView && typeof sectionViewActive !== "undefined" && !sectionViewActive) showSectionView(curSectionIdx, {});
+      else if (typeof applyBookTypography === "function") applyBookTypography(true);
+    };
     document.head.appendChild(tocScript);
   }
   var body = document.body, page = document.querySelector(".page");
@@ -575,15 +584,24 @@
   close.addEventListener("click", function () { setOpen(false); });
   scrim.addEventListener("click", function () { setOpen(false); });
   document.addEventListener("keydown", function (e) {
-    /* Escape closes the about or settings modal first, then the panel.
-       setModal/closeSettings/aboutModal/closeAbout are defined in the sections
-       below; the handler only runs on a user keypress, after the IIFE has finished. */
+    /* Escape closes the footnote modal first, then the about or settings
+       modal, then the table of contents, then the panel. fnModal/closeFootnote
+       are defined in the section below; the handler only runs on a user
+       keypress, after the IIFE has finished. */
+    if (e.key === "Escape" && typeof fnModal !== "undefined" && !fnModal.hidden) { e.preventDefault(); closeFootnote(); return; }
     if (e.key === "Escape" && !aboutModal.hidden) { e.preventDefault(); closeAbout(); return; }
     if (e.key === "Escape" && !setModal.hidden) { e.preventDefault(); closeSettings(); return; }
     if (e.key === "Escape" && !tocModal.hidden) { e.preventDefault(); closeToc(); return; }
     if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); setOpen(false); return; }
     if (!panel.hidden || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    /* In page reading mode the arrow keys turn pages, not chapters
+       (Kevin 29 Nov). readMode/prevPage/nextPage are defined in the reading
+       modes section below; this only runs on a keypress, after the IIFE. */
+    if (readMode === "pages") {
+      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prevPage(); return; }
+      if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); nextPage(); return; }
+    }
     var a = e.key === "ArrowLeft" ? document.querySelector(".fab.prev") : e.key === "ArrowRight" ? document.querySelector(".fab.next") : null;
     if (a) { e.preventDefault(); location.href = a.href; }
   });
@@ -821,13 +839,21 @@
     applySettings(); saveSettings();
   });
   var settingsReturnFocus = null;
-  function openSettings() {
+  /* toBottom (Kevin 29 Nov): the theme controls sit at the bottom of the
+     modal, so the top-bar theme shortcut opens it already scrolled there. */
+  function openSettings(toBottom) {
     settingsReturnFocus = document.activeElement;
     syncControls();
     setScrim.hidden = setModal.hidden = false;
     body.classList.add("settings-open");
     panel.setAttribute("inert", ""); scrim.setAttribute("inert", "");
-    setClose.focus();
+    if (toBottom) {
+      setModal.scrollTop = setModal.scrollHeight;
+      requestAnimationFrame(function () { setModal.scrollTop = setModal.scrollHeight; });
+      setClose.focus({preventScroll: true});
+    } else {
+      setClose.focus();
+    }
   }
   /* Closing keeps the settings as they stand (they already applied live and
      saved); OK, Cancel, X, Escape, and scrim-click all just close. */
@@ -850,6 +876,608 @@
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
+  /* ---- reading modes (Kevin 29 Nov) ---- */
+  /* Top-bar theme shortcut (paint palette, top left by the menu) and the
+     reading-mode cycle (open book, top right, replacing the DRAFT label).
+     The cycle: scrolling down (outline book) -> page view, swiping left/right
+     (solid book) -> on desktop, two-column split view (columns icon) -> back
+     to scrolling. The mode is remembered in localStorage (aiv-read-mode). */
+  var PALETTE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22C6.49 22 2 16.97 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H9c-1.66 0-3 1.34-3 3 0 1.66-1.34 3-3 3z"/><circle cx="13.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor" stroke="none"/></svg>';
+  var BOOK_OUTLINE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+  var BOOK_SOLID_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+  var COLUMNS_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>';
+  var READ_MODE_KEY = "aiv-read-mode";
+  var readMode = "scroll";
+  try { var savedMode = localStorage.getItem(READ_MODE_KEY); if (savedMode === "scroll" || savedMode === "pages" || savedMode === "split") readMode = savedMode; } catch (e) {}
+  /* The split view needs a desktop-width viewport; otherwise it is skipped. */
+  var isDesktop = function () { return window.matchMedia("(min-width: 64rem)").matches; };
+  if (readMode === "split" && !isDesktop()) readMode = "scroll";
+  var headerBar = document.querySelector("header.bar");
+  var barTitle = headerBar ? headerBar.querySelector(".bar-title") : null;
+  var barTitleFull = barTitle ? barTitle.textContent : "";
+  var readModeBtn = null, themeBtn = null;
+  var mainText = document.querySelector("main.text");
+  var pageBar = null, pageLabel = null, pagePrev = null, pageNext = null;
+  var pageIndex = 0, totalPages = 1, pageWidth = 0;
+  function isBookMode() { return readMode === "pages" || readMode === "split"; }
+  /* Top-bar buttons. The chapter HTML predates them, so they are built here
+     at runtime (and the next reader rebuild will carry them in the template,
+     in which case the existing buttons are just wired up). */
+  function ensureHeaderButtons() {
+    if (!headerBar) return;
+    /* Two-line title (Kevin 29 Nov): the bar title carries the Book Title
+       stacked above the Section Title. Restructure the single text node the
+       deployed HTML carries into the two spans (the next rebuild writes them
+       directly in build_reader.py). */
+    if (barTitle && !barTitle.querySelector(".bar-book")) {
+      var bookEl = el("span", "bar-book", barTitle.textContent);
+      var secEl = el("span", "bar-section");
+      barTitle.textContent = "";
+      barTitle.appendChild(bookEl); barTitle.appendChild(secEl);
+    }
+    /* Theme shortcut, top left by the menu: opens Settings scrolled to the
+       bottom, where the theme controls are. */
+    themeBtn = headerBar.querySelector(".bar-btn.theme");
+    if (!themeBtn) {
+      var menuBtn = headerBar.querySelector(".bar-btn.menu");
+      var left = headerBar.querySelector(".bar-left");
+      if (!left) {
+        left = el("span", "bar-left");
+        if (menuBtn) left.appendChild(menuBtn);
+        headerBar.insertBefore(left, headerBar.firstChild);
+      }
+      themeBtn = el("button", "bar-btn theme"); themeBtn.type = "button";
+      themeBtn.setAttribute("aria-label", "Theme settings");
+      themeBtn.title = "Theme settings";
+      themeBtn.innerHTML = PALETTE_SVG;
+      left.appendChild(themeBtn);
+    }
+    themeBtn.addEventListener("click", function () { openSettings(true); });
+    /* Reading-mode cycle, top right: replaces the DRAFT label. */
+    readModeBtn = headerBar.querySelector(".bar-btn.read-mode");
+    if (!readModeBtn) {
+      var barRight = headerBar.querySelector(".bar-right");
+      var draft = barRight ? barRight.querySelector(".status") : null;
+      readModeBtn = el("button", "bar-btn read-mode"); readModeBtn.type = "button";
+      if (draft) draft.replaceWith(readModeBtn);
+      else if (barRight) barRight.insertBefore(readModeBtn, barRight.firstChild);
+      else return;
+    }
+    readModeBtn.addEventListener("click", cycleReadMode);
+  }
+  /* The ms1 section governing a chapter: the last ms1 whose start verse is at
+     or before the chapter's first verse. (The sections run in order, so the
+     most recent one to start is the one the chapter opens under.) Falls back
+     to null when the TOC data is not loaded yet; the caller then shows the
+     book name instead. */
+  function governingMs1(bookId, ch) {
+    var entries = (window.AIV_TOC && window.AIV_TOC[bookId]) || null;
+    if (!entries) return null;
+    var name = null;
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (e[0] !== "ms1") continue;
+      if (e[2] < ch || (e[2] === ch && e[3] <= 1)) name = e[1];
+      else break;
+    }
+    return name;
+  }
+  /* ---- ms1 sections: Book Mode flows by section, not by chapter ---- */
+  /* A section runs from its ms1 heading to just before the next ms1 heading,
+     so it can span chapters ("Record of YHWH God" is GEN 1 + GEN 2:1-4,
+     ending on the colophon; "Record of Adam" begins at GEN 2:5). The section
+     content is stitched together from the chapter pages, which are fetched
+     and parsed. Books without ms1 headings keep the chapter flow. */
+  function ms1Entries(bookId) {
+    var entries = (window.AIV_TOC && window.AIV_TOC[bookId]) || [];
+    var out = [];
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (e[0] === "ms1") out.push({name: e[1], startCh: e[2], startV: e[3], ref: e[4], index: out.length});
+    }
+    return out;
+  }
+  function bookChapters(bookId) {
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i][0] === bookId) return BOOKS[i][2];
+    return 0;
+  }
+  /* The section governing a chapter and verse: the last ms1 whose start is at
+     or before that verse. The verse matters: a section that starts
+     mid-chapter (e.g. Moses's Colophon at 50:22, Joseph at 37:2) is only
+     reached when the verse is honoured — using the chapter's first verse
+     alone lands on the previous section. */
+  function sectionForChapter(bookId, ch, vs) {
+    var list = ms1Entries(bookId);
+    var idx = -1;
+    vs = vs || 1;
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (s.startCh < ch || (s.startCh === ch && s.startV <= vs)) idx = i;
+      else break;
+    }
+    return idx;
+  }
+  var curSection = null;
+  var curSectionIdx = -1;
+  var useSectionView = false;
+  var sectionViewActive = false;
+  var chapterViewFrag = null;
+  function refreshSectionState() {
+    var list = ms1Entries(curBook);
+    useSectionView = list.length > 0;
+    var ch = parseInt(curCh, 10) || 0;
+    var m = location.pathname.match(/\/read\/([A-Z0-9]+)\/(\d+)/);
+    if (m && m[1] === curBook) ch = parseInt(m[2], 10);
+    /* A section link carries its start verse in the anchor (e.g. GEN/50#v22
+       for Moses's Colophon); honour it, so a mid-chapter section is reached
+       instead of the one governing the chapter's first verse. */
+    var vs = 1;
+    var h = location.hash.match(/^#v(\d+)/);
+    if (h) vs = parseInt(h[1], 10) || 1;
+    curSectionIdx = useSectionView ? sectionForChapter(curBook, ch, vs) : -1;
+    curSection = (curSectionIdx >= 0) ? list[curSectionIdx] : null;
+  }
+  var chapterCache = {};
+  function fetchChapterDoc(bookId, ch) {
+    var key = bookId + "/" + ch;
+    if (chapterCache[key]) return chapterCache[key];
+    var p = fetch("/read/" + bookId + "/" + ch + ".html", {credentials: "same-origin"})
+      .then(function (r) { if (!r.ok) throw new Error("chapter " + ch + " failed"); return r.text(); })
+      .then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
+    chapterCache[key] = p;
+    return p;
+  }
+  function isMs1Heading(el, name) {
+    return el && el.classList && el.classList.contains("usfm-ms1") && el.textContent.trim() === name;
+  }
+  /* Extract a slice of a chapter's main.text. fromName: start at the ms1
+     heading with this text (inclusive); null = from the start. toName: stop
+     before the ms1 heading with this text (exclusive); null = to the end.
+     The notes section is skipped here; footnotes are collected separately. */
+  function sliceMainText(mainEl, fromName, toName) {
+    var frag = document.createDocumentFragment();
+    var started = (fromName == null);
+    var foundFrom = started;
+    var kids = mainEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      var child = kids[i];
+      if (child.classList && child.classList.contains("notes")) continue;
+      if (!started) {
+        if (isMs1Heading(child, fromName)) { started = true; foundFrom = true; }
+        else continue;
+      }
+      if (started && toName && isMs1Heading(child, toName)) break;
+      frag.appendChild(child.cloneNode(true));
+    }
+    if (!foundFrom && fromName != null) {
+      frag = document.createDocumentFragment();
+      for (var j = 0; j < kids.length; j++) {
+        var c2 = kids[j];
+        if (c2.classList && c2.classList.contains("notes")) continue;
+        frag.appendChild(c2.cloneNode(true));
+      }
+    }
+    return frag;
+  }
+  /* Prefix every id and every "#..." href in a subtree, so ids from different
+     chapters cannot collide once stitched together (verse sups, footnote
+     calls and back-links are all chapter-scoped in the source HTML). */
+  function rescopeIds(root, prefix) {
+    /* querySelectorAll only matches descendants, so rescope the root element's
+       own id too (a footnote definition <li> carries its id on itself). */
+    if (root.nodeType === 1 && root.id) root.id = prefix + root.id;
+    var all = root.querySelectorAll("[id]");
+    for (var i = 0; i < all.length; i++) all[i].id = prefix + all[i].id;
+    var links = root.querySelectorAll('a[href^="#"]');
+    for (var j = 0; j < links.length; j++) {
+      var h = links[j].getAttribute("href");
+      links[j].setAttribute("href", "#" + prefix + h.slice(1));
+    }
+  }
+  function buildSectionContent(bookId, sectionIdx) {
+    var list = ms1Entries(bookId);
+    var sec = list[sectionIdx];
+    if (!sec) return Promise.reject(new Error("no such section"));
+    var next = (sectionIdx + 1 < list.length) ? list[sectionIdx + 1] : null;
+    var lastCh = bookChapters(bookId);
+    var endCh = next ? next.startCh : lastCh;
+    var frags = {};
+    var notesByCh = {};
+    var jobs = [];
+    for (var ch = sec.startCh; ch <= endCh; ch++) {
+      (function (ch) {
+        jobs.push(fetchChapterDoc(bookId, ch).then(function (doc) {
+          var mainEl = doc.querySelector("main.text");
+          if (!mainEl) { frags[ch] = document.createDocumentFragment(); notesByCh[ch] = []; return; }
+          var fromName = (ch === sec.startCh) ? sec.name : null;
+          var toName = (next && ch === next.startCh) ? next.name : null;
+          var frag = sliceMainText(mainEl, fromName, toName);
+          var prefix = bookId + ch + "-";
+          var calls = frag.querySelectorAll("a.fn-call");
+          var defs = [];
+          var seen = {};
+          for (var k = 0; k < calls.length; k++) {
+            var href = calls[k].getAttribute("href") || "";
+            var fid = href.charAt(0) === "#" ? href.slice(1) : "";
+            if (!fid || seen[fid]) continue;
+            seen[fid] = true;
+            var def = doc.getElementById(fid);
+            if (def) defs.push(def.cloneNode(true));
+          }
+          rescopeIds(frag, prefix);
+          frags[ch] = frag;
+          notesByCh[ch] = defs.map(function (d) { rescopeIds(d, prefix); return d; });
+        }));
+      })(ch);
+    }
+    return Promise.all(jobs).then(function () {
+      var combined = document.createDocumentFragment();
+      var notesOl = null;
+      for (var ch = sec.startCh; ch <= endCh; ch++) {
+        if (frags[ch]) combined.appendChild(frags[ch]);
+        var defs = notesByCh[ch] || [];
+        if (defs.length) {
+          if (!notesOl) notesOl = document.createElement("ol");
+          for (var d = 0; d < defs.length; d++) notesOl.appendChild(defs[d]);
+        }
+      }
+      if (notesOl) {
+        var notesSec = el("section", "notes");
+        notesSec.setAttribute("aria-label", "Notes");
+        notesSec.appendChild(el("h2", "chrome", "Notes"));
+        notesSec.appendChild(notesOl);
+        combined.appendChild(notesSec);
+      }
+      return combined;
+    });
+  }
+  function saveChapterView() {
+    if (chapterViewFrag) return;
+    chapterViewFrag = document.createDocumentFragment();
+    while (mainText.firstChild) chapterViewFrag.appendChild(mainText.firstChild);
+  }
+  function showChapterView() {
+    if (!chapterViewFrag) return;
+    mainText.innerHTML = "";
+    mainText.appendChild(chapterViewFrag);
+    chapterViewFrag = null;
+    sectionViewActive = false;
+    mainText.style.columnWidth = "";
+    mainText.scrollLeft = 0;
+  }
+  function showSectionView(idx, opts) {
+    opts = opts || {};
+    var list = ms1Entries(curBook);
+    if (idx < 0 || idx >= list.length) return Promise.resolve(false);
+    var sec = list[idx];
+    curSectionIdx = idx;
+    curSection = sec;
+    return buildSectionContent(curBook, idx).then(function (frag) {
+      /* Guard against a stale load: only swap the content in if we are still
+         in Book Mode and still on this section. */
+      if (!isBookMode() || curSectionIdx !== idx) return false;
+      saveChapterView();
+      mainText.innerHTML = "";
+      mainText.appendChild(frag);
+      sectionViewActive = true;
+      applyBookTypography(true);
+      try {
+        var url = "/read/" + curBook + "/" + sec.startCh;
+        if (location.pathname !== url) history.pushState({section: idx}, "", url);
+      } catch (e) {}
+      if (readMode === "pages") {
+        pageIndex = opts.atEnd ? 9999 : 0;
+        showPageBar(true);
+        /* The bar shows only the Book Title on the first page of a section,
+           so refresh it now that pageIndex is set (applyBookTypography ran
+           above, while pageIndex still held the previous section's value). */
+        updateBarTitle();
+        /* Measure after the browser has laid the new content out, and again
+           once the webfont is in: measuring with the fallback font (or before
+           layout settles) undercounts the pages. */
+        requestAnimationFrame(function () {
+          layoutPages();
+          updateBarTitle();
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages" && sectionViewActive) { layoutPages(); updateBarTitle(); } });
+        });
+      } else {
+        showPageBar(false);
+        if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; }
+      }
+      return true;
+    }).catch(function () {
+      /* The section could not be built (a chapter failed to load); fall back
+         to the chapter flow for this page load. */
+      useSectionView = false;
+      curSection = null;
+      curSectionIdx = -1;
+      showChapterView();
+      applyBookTypography(true);
+      if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+      return false;
+    });
+  }
+  /* Book-mode typography (Kevin 29 Nov): the chapter number does not display
+     on its own. The top bar shows the ms1 section name, and when verse
+     numbers are shown, the chapter reference is placed before the first verse
+     ("5:1" for a chapter, "2:5" for a section starting at GEN 2:5); later
+     verses keep just their verse number. */
+  /* Two-line title bar (Kevin 29 Nov): in Book Mode the bar shows the Book
+     Title (gray) stacked above the Section Title (smaller, centered), in the
+     same bar height. On the first page of a section the section title is
+     already displayed in the reading pane, so the bar shows only the Book
+     Title; once the page is turned the Book Title shrinks and the Section
+     Title appears below it. In scrolling view the bar keeps its single line
+     ("Book Chapter"). */
+  function updateBarTitle() {
+    if (!barTitle) return;
+    var bookEl = barTitle.querySelector(".bar-book");
+    var secEl = barTitle.querySelector(".bar-section");
+    if (!bookEl || !secEl) {
+      /* Fallback if the title was never restructured into spans: the old
+         single-line behaviour. */
+      if (isBookMode()) {
+        var nm = (useSectionView && curSection) ? curSection.name : governingMs1(curBook, parseInt(curCh, 10) || 0);
+        barTitle.textContent = nm || barTitleFull.replace(/\s+\d+$/, "");
+      } else barTitle.textContent = barTitleFull;
+      return;
+    }
+    if (!isBookMode()) {
+      bookEl.textContent = barTitleFull;
+      secEl.textContent = "";
+      body.classList.remove("bar-show-section");
+      return;
+    }
+    var bookName = (byId[curBook] ? byId[curBook][1] : "") || barTitleFull.replace(/\s+\d+$/, "");
+    var secName = null;
+    if (useSectionView && curSection) secName = curSection.name;
+    else secName = governingMs1(curBook, parseInt(curCh, 10) || 0);
+    bookEl.textContent = bookName;
+    secEl.textContent = secName || "";
+    /* Show the section line only once the section title is no longer visible
+       in the pane: in Page view that is any page after the first; in Split
+       view it is once the heading has scrolled out of view. */
+    var showSec = false;
+    if (secName) {
+      if (readMode === "pages") showSec = pageIndex > 0;
+      else if (readMode === "split") {
+        var h = mainText ? mainText.querySelector(".usfm-ms1") : null;
+        showSec = !h || h.getBoundingClientRect().bottom <= 0;
+      }
+    }
+    body.classList.toggle("bar-show-section", showSec);
+  }
+  function applyBookTypography(on) {
+    var showVn = !body.classList.contains("hide-vn");
+    if (mainText) {
+      var verses = mainText.querySelectorAll(".usfm-v");
+      if (on && showVn) {
+        /* The first verse of the section (or chapter) carries its start ref. */
+        var v1 = verses[0];
+        if (v1) {
+          if (!v1.dataset.orig) v1.dataset.orig = v1.textContent;
+          var label;
+          if (useSectionView && curSection) label = curSection.startCh + ":" + curSection.startV;
+          else label = curCh + ":" + v1.dataset.orig;
+          v1.textContent = label;
+        }
+        /* The first verse of every chapter in the section carries its own
+           ref (e.g. 3:1, 4:1). In the section view the ids are rescoped as
+           GEN3-v1, so a verse whose id ends in "-v1" opens a chapter. */
+        if (useSectionView) {
+          for (var i = 1; i < verses.length; i++) {
+            var v = verses[i];
+            var m = v.id ? v.id.match(/(\d+)-v1$/) : null;
+            if (!m) continue;
+            if (!v.dataset.orig) v.dataset.orig = v.textContent;
+            v.textContent = m[1] + ":1";
+          }
+        }
+      } else {
+        for (var j = 0; j < verses.length; j++) {
+          var w = verses[j];
+          if (w.dataset.orig) { w.textContent = w.dataset.orig; delete w.dataset.orig; }
+        }
+      }
+    }
+    updateBarTitle();
+  }
+  function applyReadMode(mode) {
+    var wasBook = isBookMode();
+    readMode = mode;
+    try { localStorage.setItem(READ_MODE_KEY, readMode); } catch (e) {}
+    body.classList.toggle("read-pages", readMode === "pages");
+    body.classList.toggle("read-split", readMode === "split");
+    if (readModeBtn) {
+      readModeBtn.innerHTML = readMode === "pages" ? BOOK_SOLID_SVG : readMode === "split" ? COLUMNS_SVG : BOOK_OUTLINE_SVG;
+      var label = readMode === "pages" ? "Page view" : readMode === "split" ? "Two-column view" : "Scrolling view";
+      readModeBtn.setAttribute("aria-label", "Reading mode: " + label + ". Tap to change.");
+      readModeBtn.title = "Reading mode: " + label;
+    }
+    if (isBookMode()) {
+      /* Refresh the section state when entering Book Mode from scrolling, and
+         also on the first call (setup): at setup readMode is already the saved
+         mode, so wasBook is true and the refresh would otherwise be skipped,
+         leaving useSectionView false and the section view never activating. */
+      if (!wasBook || curSectionIdx < 0) refreshSectionState();
+      if (useSectionView) {
+        if (!wasBook || !sectionViewActive) {
+          applyBookTypography(false);
+          showSectionView(curSectionIdx, {});
+        } else if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+        else { showPageBar(false); if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; } }
+      } else {
+        if (sectionViewActive) showChapterView();
+        applyBookTypography(true);
+        if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+        else { showPageBar(false); if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; } }
+      }
+    } else {
+      if (sectionViewActive) showChapterView();
+      applyBookTypography(false);
+      showPageBar(false);
+      if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; }
+    }
+  }
+  function cycleReadMode() {
+    if (readMode === "scroll") applyReadMode("pages");
+    else if (readMode === "pages") applyReadMode(isDesktop() ? "split" : "scroll");
+    else applyReadMode("scroll");
+  }
+  /* ---- page view: paging ---- */
+  function buildPageBar() {
+    pageBar = el("div", "page-bar"); pageBar.hidden = true;
+    pagePrev = el("button", ""); pagePrev.type = "button";
+    pagePrev.setAttribute("aria-label", "Previous page"); pagePrev.textContent = "‹";
+    pageLabel = el("span", "page-num", "Page 1 of 1");
+    pageNext = el("button", ""); pageNext.type = "button";
+    pageNext.setAttribute("aria-label", "Next page"); pageNext.textContent = "›";
+    pageBar.appendChild(pagePrev); pageBar.appendChild(pageLabel); pageBar.appendChild(pageNext);
+    pagePrev.addEventListener("click", prevPage);
+    pageNext.addEventListener("click", nextPage);
+    body.appendChild(pageBar);
+  }
+  function showPageBar(on) { if (pageBar) pageBar.hidden = !on; }
+  function updatePageBar() {
+    if (!pageBar) return;
+    pageLabel.textContent = "Page " + (pageIndex + 1) + " of " + totalPages;
+    /* The buttons stay live at the ends of a section when another section
+       follows (or precedes) — tapping past the end moves to that section. */
+    var hasPrevSection = useSectionView && curSectionIdx > 0;
+    var hasNextSection = false;
+    if (useSectionView) {
+      var list = ms1Entries(curBook);
+      hasNextSection = curSectionIdx >= 0 && curSectionIdx < list.length - 1;
+    }
+    pagePrev.disabled = pageIndex <= 0 && !hasPrevSection;
+    pageNext.disabled = pageIndex >= totalPages - 1 && !hasNextSection;
+  }
+  function layoutPages() {
+    if (readMode !== "pages" || !mainText) return;
+    pageWidth = mainText.clientWidth;
+    if (!pageWidth) return;
+    mainText.style.columnWidth = pageWidth + "px";
+    totalPages = Math.max(1, Math.ceil(mainText.scrollWidth / pageWidth));
+    if (pageIndex > totalPages - 1) pageIndex = totalPages - 1;
+    mainText.scrollLeft = pageIndex * pageWidth;
+    updatePageBar();
+  }
+  function goToPage(i) {
+    if (readMode !== "pages" || !mainText) return;
+    layoutPages();
+    pageIndex = Math.max(0, Math.min(totalPages - 1, i));
+    mainText.scrollTo({left: pageIndex * pageWidth, behavior: "smooth"});
+    updatePageBar();
+    updateBarTitle();
+  }
+  function nextPage() {
+    if (readMode !== "pages") return;
+    if (pageIndex < totalPages - 1) { goToPage(pageIndex + 1); return; }
+    /* At the last page of a section, the next page is the next section. */
+    if (useSectionView) {
+      var list = ms1Entries(curBook);
+      if (curSectionIdx >= 0 && curSectionIdx < list.length - 1) { showSectionView(curSectionIdx + 1, {}); return; }
+    }
+  }
+  function prevPage() {
+    if (readMode !== "pages") return;
+    if (pageIndex > 0) { goToPage(pageIndex - 1); return; }
+    /* At the first page of a section, the previous page is the previous
+       section, landing on its last page. */
+    if (useSectionView && curSectionIdx > 0) { showSectionView(curSectionIdx - 1, {atEnd: true}); return; }
+  }
+  /* Swipe left/right to turn pages (touch). */
+  var touchX = null, touchY = null;
+  if (mainText) {
+    mainText.addEventListener("touchstart", function (e) {
+      if (readMode !== "pages" || !e.changedTouches.length) return;
+      touchX = e.changedTouches[0].clientX; touchY = e.changedTouches[0].clientY;
+    }, {passive: true});
+    mainText.addEventListener("touchend", function (e) {
+      if (readMode !== "pages" || touchX == null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      touchX = touchY = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) nextPage(); else prevPage();
+      }
+    }, {passive: true});
+  }
+  /* Re-lay out pages when the viewport changes; a narrow viewport drops out
+     of the split view back to scrolling. */
+  window.addEventListener("resize", function () {
+    if (readMode === "split" && !isDesktop()) { applyReadMode("scroll"); return; }
+    if (readMode === "pages") layoutPages();
+  });
+  /* In Split view the section line appears in the bar once the section title
+     has scrolled out of view (Kevin 29 Nov). */
+  window.addEventListener("scroll", function () {
+    if (readMode === "split") updateBarTitle();
+  }, {passive: true});
+  window.addEventListener("load", function () { if (readMode === "pages") layoutPages(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages") layoutPages(); });
+  buildPageBar();
+  ensureHeaderButtons();
+  applyReadMode(readMode);
+  /* In Book Mode the chapter fabs are page buttons, not chapter buttons.
+     Page view: turn one page (past the end of a section, the next section).
+     Split view: scroll one viewport (past the end of a section, the next
+     section). Scrolling view: the fabs keep their normal chapter links. */
+  function splitNextPage() {
+    var nearBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 20);
+    if (nearBottom && useSectionView) {
+      var list = ms1Entries(curBook);
+      if (curSectionIdx >= 0 && curSectionIdx < list.length - 1) {
+        showSectionView(curSectionIdx + 1, {});
+        window.scrollTo(0, 0);
+        return;
+      }
+    }
+    window.scrollBy({top: window.innerHeight, behavior: "smooth"});
+  }
+  function splitPrevPage() {
+    if (window.scrollY <= 20 && useSectionView && curSectionIdx > 0) {
+      showSectionView(curSectionIdx - 1, {atEnd: true});
+      setTimeout(function () { window.scrollTo(0, document.documentElement.scrollHeight); }, 350);
+      return;
+    }
+    window.scrollBy({top: -window.innerHeight, behavior: "smooth"});
+  }
+  var fabPrev = document.querySelector(".fab.prev");
+  var fabNext = document.querySelector(".fab.next");
+  if (fabPrev) fabPrev.addEventListener("click", function (e) {
+    if (readMode === "pages") { e.preventDefault(); prevPage(); }
+    else if (readMode === "split") { e.preventDefault(); splitPrevPage(); }
+  });
+  if (fabNext) fabNext.addEventListener("click", function (e) {
+    if (readMode === "pages") { e.preventDefault(); nextPage(); }
+    else if (readMode === "split") { e.preventDefault(); splitNextPage(); }
+  });
+  /* Section navigation moves the URL to the section's start chapter, so the
+     back button returns to the previous section. */
+  window.addEventListener("popstate", function (e) {
+    if (!isBookMode() || !useSectionView) return;
+    var m = location.pathname.match(/\/read\/([A-Z0-9]+)\/(\d+)/);
+    if (!m || m[1] !== curBook) return;
+    /* The pushed state carries the section index (a mid-chapter section's
+       start chapter alone does not identify it); fall back to the chapter
+       and anchor verse when there is no state (e.g. a fresh load). */
+    var idx;
+    if (e.state && typeof e.state.section === "number") idx = e.state.section;
+    else {
+      var vs = 1;
+      var h = location.hash.match(/^#v(\d+)/);
+      if (h) vs = parseInt(h[1], 10) || 1;
+      idx = sectionForChapter(curBook, parseInt(m[2], 10), vs);
+    }
+    if (idx >= 0 && idx !== curSectionIdx) showSectionView(idx, {});
+  });
+  /* Re-apply the book typography when the Verse Numbers setting changes: the
+     "5:1" only shows while verse numbers are shown. */
+  if (window.MutationObserver) {
+    var vnObs = new MutationObserver(function () { if (isBookMode()) applyBookTypography(true); });
+    vnObs.observe(body, {attributes: true, attributeFilter: ["class"]});
+  }
+
   /* ---- about (Kevin 27 Nov) ---- */
   /* About modal, opened from the About button under the search bar. The text
      is the home page's own wording (index.html), so nothing here is invented;
@@ -960,5 +1588,66 @@
     if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  /* ---- footnote modal (Kevin 29 Nov) ---- */
+  /* In Book Mode the Notes list is not a page in the flow; a footnote opens
+     in a pop-up modal when its link is tapped. The modal follows the same
+     chrome, scrim, Escape, and focus-trap pattern as the About modal. */
+  var fnScrim = el("div", "fn-scrim"); fnScrim.hidden = true;
+  var fnModal = el("div", "fn-modal"); fnModal.hidden = true;
+  fnModal.setAttribute("role", "dialog"); fnModal.setAttribute("aria-modal", "true"); fnModal.setAttribute("aria-labelledby", "fn-title");
+  var fnHead = el("div", "fn-head");
+  var fnTitle = el("h2", "", "Footnote"); fnTitle.id = "fn-title";
+  var fnClose = el("button", "fn-close"); fnClose.type = "button"; fnClose.setAttribute("aria-label", "Close footnote"); fnClose.textContent = "×";
+  fnHead.appendChild(fnTitle); fnHead.appendChild(fnClose);
+  var fnBody = el("div", "fn-body");
+  var fnFoot = el("div", "fn-foot");
+  var fnOk = el("button", "fn-ok", "Close"); fnOk.type = "button";
+  fnFoot.appendChild(fnOk);
+  fnModal.appendChild(fnHead); fnModal.appendChild(fnBody); fnModal.appendChild(fnFoot);
+  body.appendChild(fnScrim); body.appendChild(fnModal);
+  var fnReturnFocus = null;
+  function openFootnote(call) {
+    var href = call.getAttribute("href") || "";
+    var id = href.charAt(0) === "#" ? href.slice(1) : "";
+    var def = id ? document.getElementById(id) : null;
+    if (!def) return false;
+    var noteBody = def.querySelector(".note-body");
+    fnBody.innerHTML = "";
+    if (noteBody) fnBody.appendChild(noteBody.cloneNode(true));
+    else fnBody.textContent = def.textContent.replace(/^\s*[a-z]\s*/, "");
+    var ref = def.querySelector(".usfm-fr");
+    fnTitle.textContent = ref ? "Note " + ref.textContent.trim() : "Footnote";
+    fnReturnFocus = document.activeElement;
+    fnScrim.hidden = fnModal.hidden = false;
+    body.classList.add("fn-open");
+    panel.setAttribute("inert", ""); scrim.setAttribute("inert", "");
+    fnClose.focus();
+    return true;
+  }
+  function closeFootnote() {
+    fnScrim.hidden = fnModal.hidden = true;
+    body.classList.remove("fn-open");
+    panel.removeAttribute("inert"); scrim.removeAttribute("inert");
+    if (fnReturnFocus && fnReturnFocus.focus) fnReturnFocus.focus({preventScroll: true});
+    fnReturnFocus = null;
+  }
+  fnClose.addEventListener("click", closeFootnote);
+  fnOk.addEventListener("click", closeFootnote);
+  fnScrim.addEventListener("click", closeFootnote);
+  fnModal.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var f = Array.prototype.filter.call(fnModal.querySelectorAll("button"), function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  /* In Book Mode a footnote link opens the modal instead of jumping to the
+     Notes list (which is hidden from the flow there). In scrolling view the
+     link keeps its normal jump to the Notes at the bottom of the chapter. */
+  document.addEventListener("click", function (e) {
+    var call = e.target && e.target.closest ? e.target.closest("a.fn-call") : null;
+    if (!call || !isBookMode()) return;
+    if (openFootnote(call)) e.preventDefault();
   });
 })();
