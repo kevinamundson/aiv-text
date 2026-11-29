@@ -9,7 +9,7 @@
 <para style="rem">id=eng_aiv name=Amundson Interpretive Version (AIV) status=draft spec=USFM-USX 3.1.1 export=2026-11-02 char:add=translator-addition-italic char:wj=words-of-Jesus-as-received-unmapped note:f=footnotes para:r=parallel-passage-references para:d=psalm-superscriptions</para>
 <chapter number="1" style="c" sid="PRO 1"/>
 <para style="ms1">Prologue</para>
-<para style="mr">(1:1–7)</para>
+<para style="mr">(1:1–6)</para>
 <para style="s1">The Beginning of Knowledge</para>
 <para style="r">(Proverbs 9:1–12)</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 1:1"/>The proverbs of Solomon son of David, </para>
@@ -25,10 +25,12 @@
 <para style="q1"><verse number="6" style="v" sid="PRO 1:6"/>to understand a proverb and a parable, </para>
 <para style="q2" vid="PRO 1:6">the words of the wise ones and their riddles. <verse eid="PRO 1:6"/></para>
 <para style="b" />
+<para style="ms1">Introduction</para>
+<para style="mr">(1:7–9:18)</para>
+<para style="qc">Proem</para>
+<para style="b" />
 <para style="q1"><verse number="7" style="v" sid="PRO 1:7"/>The fear of YHWH <char style="add">is</char> the beginning of knowledge; </para>
 <para style="q2" vid="PRO 1:7">wisdom and instruction fools<note caller="+" style="f"><char style="fr" closed="false">1.7 </char><char style="ft" closed="false"> The Hebrew words rendered as </char><char style="fq" closed="false">fool</char><char style="ft" closed="false"> in Proverbs denote one who is morally deficient.</char></note> have despised. <verse eid="PRO 1:7"/></para>
-<para style="ms1">Introduction</para>
-<para style="mr">(1:8–9:18)</para>
 <para style="s1">The Enticement of Sin</para>
 <para style="q1"><verse number="8" style="v" sid="PRO 1:8"/>Hear, my son, the discipline of your father, </para>
 <para style="q2" vid="PRO 1:8">and do not forsake the instruction of your mother. <verse eid="PRO 1:8"/></para>
