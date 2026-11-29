@@ -38,6 +38,9 @@
   if (!window.AIV_TOC) {
     var tocScript = document.createElement("script");
     tocScript.src = "/read/toc-data.js";
+    /* Re-apply the book-mode top bar once the TOC data arrives (it carries
+       the ms1 section names). Only runs on a user load, after the IIFE. */
+    tocScript.onload = function () { if (typeof isBookMode === "function" && isBookMode()) applyBookTypography(true); };
     document.head.appendChild(tocScript);
   }
   var body = document.body, page = document.querySelector(".page");
@@ -584,6 +587,13 @@
     if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); setOpen(false); return; }
     if (!panel.hidden || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    /* In page reading mode the arrow keys turn pages, not chapters
+       (Kevin 29 Nov). readMode/prevPage/nextPage are defined in the reading
+       modes section below; this only runs on a keypress, after the IIFE. */
+    if (readMode === "pages") {
+      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prevPage(); return; }
+      if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); nextPage(); return; }
+    }
     var a = e.key === "ArrowLeft" ? document.querySelector(".fab.prev") : e.key === "ArrowRight" ? document.querySelector(".fab.next") : null;
     if (a) { e.preventDefault(); location.href = a.href; }
   });
@@ -821,13 +831,21 @@
     applySettings(); saveSettings();
   });
   var settingsReturnFocus = null;
-  function openSettings() {
+  /* toBottom (Kevin 29 Nov): the theme controls sit at the bottom of the
+     modal, so the top-bar theme shortcut opens it already scrolled there. */
+  function openSettings(toBottom) {
     settingsReturnFocus = document.activeElement;
     syncControls();
     setScrim.hidden = setModal.hidden = false;
     body.classList.add("settings-open");
     panel.setAttribute("inert", ""); scrim.setAttribute("inert", "");
-    setClose.focus();
+    if (toBottom) {
+      setModal.scrollTop = setModal.scrollHeight;
+      requestAnimationFrame(function () { setModal.scrollTop = setModal.scrollHeight; });
+      setClose.focus({preventScroll: true});
+    } else {
+      setClose.focus();
+    }
   }
   /* Closing keeps the settings as they stand (they already applied live and
      saved); OK, Cancel, X, Escape, and scrim-click all just close. */
@@ -850,6 +868,197 @@
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
+  /* ---- reading modes (Kevin 29 Nov) ---- */
+  /* Top-bar theme shortcut (paint palette, top left by the menu) and the
+     reading-mode cycle (open book, top right, replacing the DRAFT label).
+     The cycle: scrolling down (outline book) -> page view, swiping left/right
+     (solid book) -> on desktop, two-column split view (columns icon) -> back
+     to scrolling. The mode is remembered in localStorage (aiv-read-mode). */
+  var PALETTE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22C6.49 22 2 16.97 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H9c-1.66 0-3 1.34-3 3 0 1.66-1.34 3-3 3z"/><circle cx="13.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor" stroke="none"/></svg>';
+  var BOOK_OUTLINE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+  var BOOK_SOLID_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+  var COLUMNS_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>';
+  var READ_MODE_KEY = "aiv-read-mode";
+  var readMode = "scroll";
+  try { var savedMode = localStorage.getItem(READ_MODE_KEY); if (savedMode === "scroll" || savedMode === "pages" || savedMode === "split") readMode = savedMode; } catch (e) {}
+  /* The split view needs a desktop-width viewport; otherwise it is skipped. */
+  var isDesktop = function () { return window.matchMedia("(min-width: 64rem)").matches; };
+  if (readMode === "split" && !isDesktop()) readMode = "scroll";
+  var headerBar = document.querySelector("header.bar");
+  var barTitle = headerBar ? headerBar.querySelector(".bar-title") : null;
+  var barTitleFull = barTitle ? barTitle.textContent : "";
+  var readModeBtn = null, themeBtn = null;
+  var mainText = document.querySelector("main.text");
+  var pageBar = null, pageLabel = null, pagePrev = null, pageNext = null;
+  var pageIndex = 0, totalPages = 1, pageWidth = 0;
+  function isBookMode() { return readMode === "pages" || readMode === "split"; }
+  /* Top-bar buttons. The chapter HTML predates them, so they are built here
+     at runtime (and the next reader rebuild will carry them in the template,
+     in which case the existing buttons are just wired up). */
+  function ensureHeaderButtons() {
+    if (!headerBar) return;
+    /* Theme shortcut, top left by the menu: opens Settings scrolled to the
+       bottom, where the theme controls are. */
+    themeBtn = headerBar.querySelector(".bar-btn.theme");
+    if (!themeBtn) {
+      var menuBtn = headerBar.querySelector(".bar-btn.menu");
+      var left = headerBar.querySelector(".bar-left");
+      if (!left) {
+        left = el("span", "bar-left");
+        if (menuBtn) left.appendChild(menuBtn);
+        headerBar.insertBefore(left, headerBar.firstChild);
+      }
+      themeBtn = el("button", "bar-btn theme"); themeBtn.type = "button";
+      themeBtn.setAttribute("aria-label", "Theme settings");
+      themeBtn.title = "Theme settings";
+      themeBtn.innerHTML = PALETTE_SVG;
+      left.appendChild(themeBtn);
+    }
+    themeBtn.addEventListener("click", function () { openSettings(true); });
+    /* Reading-mode cycle, top right: replaces the DRAFT label. */
+    readModeBtn = headerBar.querySelector(".bar-btn.read-mode");
+    if (!readModeBtn) {
+      var barRight = headerBar.querySelector(".bar-right");
+      var draft = barRight ? barRight.querySelector(".status") : null;
+      readModeBtn = el("button", "bar-btn read-mode"); readModeBtn.type = "button";
+      if (draft) draft.replaceWith(readModeBtn);
+      else if (barRight) barRight.insertBefore(readModeBtn, barRight.firstChild);
+      else return;
+    }
+    readModeBtn.addEventListener("click", cycleReadMode);
+  }
+  /* The ms1 section governing a chapter: the last ms1 whose start verse is at
+     or before the chapter's first verse. (The sections run in order, so the
+     most recent one to start is the one the chapter opens under.) Falls back
+     to null when the TOC data is not loaded yet; the caller then shows the
+     book name instead. */
+  function governingMs1(bookId, ch) {
+    var entries = (window.AIV_TOC && window.AIV_TOC[bookId]) || null;
+    if (!entries) return null;
+    var name = null;
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (e[0] !== "ms1") continue;
+      if (e[2] < ch || (e[2] === ch && e[3] <= 1)) name = e[1];
+      else break;
+    }
+    return name;
+  }
+  /* Book-mode typography (Kevin 29 Nov): the chapter number does not display
+     on its own. The top bar shows the ms1 section name for the chapter, and
+     when verse numbers are shown, the chapter reference is placed before the
+     first verse ("5:1"); later verses keep just their verse number. */
+  function applyBookTypography(on) {
+    var showVn = !body.classList.contains("hide-vn");
+    var v1 = document.getElementById("v1");
+    if (v1) {
+      if (on && showVn) {
+        if (!v1.dataset.orig) v1.dataset.orig = v1.textContent;
+        v1.textContent = curCh + ":" + v1.dataset.orig;
+      } else if (v1.dataset.orig) {
+        v1.textContent = v1.dataset.orig; delete v1.dataset.orig;
+      }
+    }
+    if (barTitle) {
+      if (on) {
+        var ms1 = governingMs1(curBook, parseInt(curCh, 10) || 0);
+        barTitle.textContent = ms1 || barTitleFull.replace(/\s+\d+$/, "");
+      } else barTitle.textContent = barTitleFull;
+    }
+  }
+  function applyReadMode(mode) {
+    readMode = mode;
+    try { localStorage.setItem(READ_MODE_KEY, readMode); } catch (e) {}
+    body.classList.toggle("read-pages", readMode === "pages");
+    body.classList.toggle("read-split", readMode === "split");
+    if (readModeBtn) {
+      readModeBtn.innerHTML = readMode === "pages" ? BOOK_SOLID_SVG : readMode === "split" ? COLUMNS_SVG : BOOK_OUTLINE_SVG;
+      var label = readMode === "pages" ? "Page view" : readMode === "split" ? "Two-column view" : "Scrolling view";
+      readModeBtn.setAttribute("aria-label", "Reading mode: " + label + ". Tap to change.");
+      readModeBtn.title = "Reading mode: " + label;
+    }
+    applyBookTypography(isBookMode());
+    if (readMode === "pages") { pageIndex = 0; layoutPages(); showPageBar(true); }
+    else { showPageBar(false); if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; } }
+  }
+  function cycleReadMode() {
+    if (readMode === "scroll") applyReadMode("pages");
+    else if (readMode === "pages") applyReadMode(isDesktop() ? "split" : "scroll");
+    else applyReadMode("scroll");
+  }
+  /* ---- page view: paging ---- */
+  function buildPageBar() {
+    pageBar = el("div", "page-bar"); pageBar.hidden = true;
+    pagePrev = el("button", ""); pagePrev.type = "button";
+    pagePrev.setAttribute("aria-label", "Previous page"); pagePrev.textContent = "‹";
+    pageLabel = el("span", "page-num", "Page 1 of 1");
+    pageNext = el("button", ""); pageNext.type = "button";
+    pageNext.setAttribute("aria-label", "Next page"); pageNext.textContent = "›";
+    pageBar.appendChild(pagePrev); pageBar.appendChild(pageLabel); pageBar.appendChild(pageNext);
+    pagePrev.addEventListener("click", prevPage);
+    pageNext.addEventListener("click", nextPage);
+    body.appendChild(pageBar);
+  }
+  function showPageBar(on) { if (pageBar) pageBar.hidden = !on; }
+  function updatePageBar() {
+    if (!pageBar) return;
+    pageLabel.textContent = "Page " + (pageIndex + 1) + " of " + totalPages;
+    pagePrev.disabled = pageIndex <= 0;
+    pageNext.disabled = pageIndex >= totalPages - 1;
+  }
+  function layoutPages() {
+    if (readMode !== "pages" || !mainText) return;
+    pageWidth = mainText.clientWidth;
+    if (!pageWidth) return;
+    mainText.style.columnWidth = pageWidth + "px";
+    totalPages = Math.max(1, Math.ceil(mainText.scrollWidth / pageWidth));
+    if (pageIndex > totalPages - 1) pageIndex = totalPages - 1;
+    mainText.scrollLeft = pageIndex * pageWidth;
+    updatePageBar();
+  }
+  function goToPage(i) {
+    if (readMode !== "pages" || !mainText) return;
+    layoutPages();
+    pageIndex = Math.max(0, Math.min(totalPages - 1, i));
+    mainText.scrollTo({left: pageIndex * pageWidth, behavior: "smooth"});
+    updatePageBar();
+  }
+  function nextPage() { goToPage(pageIndex + 1); }
+  function prevPage() { goToPage(pageIndex - 1); }
+  /* Swipe left/right to turn pages (touch). */
+  var touchX = null, touchY = null;
+  if (mainText) {
+    mainText.addEventListener("touchstart", function (e) {
+      if (readMode !== "pages" || !e.changedTouches.length) return;
+      touchX = e.changedTouches[0].clientX; touchY = e.changedTouches[0].clientY;
+    }, {passive: true});
+    mainText.addEventListener("touchend", function (e) {
+      if (readMode !== "pages" || touchX == null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      touchX = touchY = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) nextPage(); else prevPage();
+      }
+    }, {passive: true});
+  }
+  /* Re-lay out pages when the viewport changes; a narrow viewport drops out
+     of the split view back to scrolling. */
+  window.addEventListener("resize", function () {
+    if (readMode === "split" && !isDesktop()) { applyReadMode("scroll"); return; }
+    if (readMode === "pages") layoutPages();
+  });
+  window.addEventListener("load", function () { if (readMode === "pages") layoutPages(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages") layoutPages(); });
+  buildPageBar();
+  ensureHeaderButtons();
+  applyReadMode(readMode);
+  /* Re-apply the book typography when the Verse Numbers setting changes: the
+     "5:1" only shows while verse numbers are shown. */
+  if (window.MutationObserver) {
+    var vnObs = new MutationObserver(function () { if (isBookMode()) applyBookTypography(true); });
+    vnObs.observe(body, {attributes: true, attributeFilter: ["class"]});
+  }
+
   /* ---- about (Kevin 27 Nov) ---- */
   /* About modal, opened from the About button under the search bar. The text
      is the home page's own wording (index.html), so nothing here is invented;

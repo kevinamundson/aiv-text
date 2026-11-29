@@ -59,10 +59,12 @@ a{color:var(--accent)}
 @media (min-width:77.5rem) and (max-width:108.3125rem){.page{max-width:60.1875rem}} /* 1240-1733px: holds the 1239px width (963px) */
 @media (min-width:108.375rem){.page{max-width:55.5556%}} /* 1734px+: 5/9 */
 /* Top bar: full width of the page (Kevin 15 Nov) — menu top-left, search top-right; centred book + chapter opens the panel, draft tag and search at right */
-header.bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:3rem 1fr auto;align-items:center;height:var(--bar);
+header.bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto;align-items:center;height:var(--bar);
   margin:0;padding:0 .4rem;background:var(--bg);border-bottom:1px solid var(--rule);font-family:var(--sans)} /* bar type in system-ui sans (Kevin 15 Nov rev 5); the bar title shows book + chapter, and the AIV name in the panel and footer stays Vollkorn */
 .bar-btn{appearance:none;border:0;background:none;color:var(--ink);width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}
 .bar-btn:hover,.bar-btn:focus-visible{background:rgba(0,0,0,.06)}
+/* Left cluster: menu + theme shortcut (Kevin 29 Nov). */
+.bar-left{display:flex;align-items:center;gap:.15rem}
 .bar-title{justify-self:center;color:var(--ink);text-decoration:none;font-weight:600;
   font-size:1.12rem;padding:.3rem .7rem;border-radius:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .bar-right{display:flex;align-items:center;gap:.15rem}
@@ -475,3 +477,54 @@ body.toc-open{overflow:hidden}
 .toc-foot{display:flex;border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
 .toc-foot button{flex:1;appearance:none;font-family:var(--sans);font-size:1rem;font-weight:600;padding:.7rem .5rem;border-radius:.5rem;cursor:pointer}
 .toc-ok{border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
+
+/* ---- Reading modes (Kevin 29 Nov) ---- */
+/* The top-bar button cycles: scrolling down (outline open book) -> page view,
+   swiping left/right (solid open book) -> on desktop, two-column split view
+   (columns icon) -> back to scrolling. The mode is stored in localStorage
+   (aiv-read-mode) and applied by reader.js. */
+/* Page reading view: the chapter flows into columns one pane wide, filling the
+   viewport below the bar; JS turns pages by scrolling the text sideways. The
+   footer is hidden and the page does not scroll vertically in this mode. */
+body.read-pages{overflow:hidden}
+body.read-pages .page{padding-bottom:0}
+body.read-pages .site{display:none}
+body.read-pages main.text{
+  height:calc(100dvh - var(--bar) - 5rem);
+  column-gap:0;
+  overflow:hidden;
+  margin-bottom:0;
+}
+/* Two-column split reading view (desktop only, Kevin 29 Nov): the chapter
+   flows in two columns in a wider pane; the page still scrolls vertically. */
+@media (min-width:64rem){
+  body.read-split .page{max-width:72rem}
+  body.read-split main.text{column-count:2;column-gap:3rem}
+}
+/* Book-mode typography (Kevin 29 Nov): in the book views the chapter number
+   does not display as its own element (reader.js folds it into the first
+   verse as "5:1" and shows only the book name in the top bar), and the ms
+   headings read like traditional book chapter and subsection titles: serif,
+   ink, and larger at the top of the hierarchy. */
+body.read-pages main.text :is(.usfm-ms,.usfm-ms1,.usfm-ms2,.usfm-ms3,.usfm-ms4),
+body.read-split main.text :is(.usfm-ms,.usfm-ms1,.usfm-ms2,.usfm-ms3,.usfm-ms4){
+  font-family:"Vollkorn",Georgia,"Times New Roman",serif;color:var(--ink)}
+body.read-pages main.text .usfm-ms1,
+body.read-split main.text .usfm-ms1{font-size:1.6em;margin-top:1.2em}
+body.read-pages main.text .usfm-ms2,
+body.read-split main.text .usfm-ms2{font-size:1.3em}
+body.read-pages main.text .usfm-ms3,
+body.read-split main.text .usfm-ms3{font-size:1.15em}
+body.read-pages main.text .usfm-ms4,
+body.read-split main.text .usfm-ms4{font-size:1em}
+/* Page bar (page view only): prev/next page buttons and the page number,
+   fixed at the bottom centre between the chapter prev/next buttons. */
+.page-bar{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;
+  display:flex;align-items:center;gap:.4rem;padding:.2rem .35rem;border-radius:2rem;
+  background:var(--surface);color:var(--ink);border:1px solid var(--rule);
+  box-shadow:0 2px 8px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.1);font-family:var(--sans)}
+.page-bar button{appearance:none;border:0;background:none;color:var(--ink);width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;font-size:1.2rem;line-height:1}
+.page-bar button:hover,.page-bar button:focus-visible{background:rgba(0,0,0,.06)}
+.page-bar button:disabled{opacity:.35;cursor:default}
+.page-bar button:disabled:hover{background:none}
+.page-bar .page-num{font-size:.85rem;font-weight:600;white-space:nowrap;padding:0 .25rem;min-width:4.5rem;text-align:center}
