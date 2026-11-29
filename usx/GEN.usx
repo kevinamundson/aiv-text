@@ -8,7 +8,7 @@
 <para style="mt1">Genesis</para>
 <para style="rem">id=eng_aiv name=Amundson Interpretive Version (AIV) status=draft spec=USFM-USX 3.1.1 export=2026-11-02 char:add=translator-addition-italic char:wj=words-of-Jesus-as-received-unmapped note:f=footnotes para:r=parallel-passage-references para:d=psalm-superscriptions</para>
 <chapter number="1" style="c" sid="GEN 1" />
-<para style="ms1">Record of God</para>
+<para style="ms1">Record of YHWH God</para>
 <para style="mr">(1:1–2:4)</para>
 <para style="s1">The Creation</para>
 <para style="r">(John 1:1–5; Hebrews 11:1–3)</para>
@@ -344,7 +344,7 @@
 <para style="p"><verse number="26" style="v" sid="GEN 11:26" />And Terah lived seventy years, and he begat Abram, Nahor, and Haran. <verse eid="GEN 11:26" /></para>
 <para style="s1">Terah’s Descendants</para>
 <para style="cls"><verse number="27a" style="v" sid="GEN 11:27" />And these <char style="add">are</char> the generations of Terah.<verse eid="GEN 11:27" /></para>
-<para style="ms1">Record of Isaac, Abraham’s Son</para>
+<para style="ms1">Record of Isaac, the Son of Abraham</para>
 <para style="mr">(11:27b–25:19a)</para>
 <para style="p"><verse number="27b" style="v" sid="GEN 11:27" />Terah begat Abram, Nahor, and Haran. And Haran begat Lot. <verse eid="GEN 11:27" /><verse number="28" style="v" sid="GEN 11:28" />And Haran died before the face of Terah his father, in the land of his birth, in Ur of the Chaldeans. <verse eid="GEN 11:28" /></para>
 <para style="p"><verse number="29" style="v" sid="GEN 11:29" />And Abram and Nahor took for themselves wives; the name <char style="add">of</char> the wife of Abram <char style="add">was</char> Sarai; and the name <char style="add">of</char> the wife of Nahor <char style="add">was</char> Milcah daughter of Haran, the father of Milcah and the father of Iscah. <verse eid="GEN 11:29" /><verse number="30" style="v" sid="GEN 11:30" />And Sarai was barren; she had no child. <verse eid="GEN 11:30" /></para>
@@ -1474,7 +1474,7 @@
 <para style="p"><verse number="19" style="v" sid="GEN 50:19" />And Joseph said to them, “Fear not, for <char style="add">am</char> I in the place of God? <verse eid="GEN 50:19" /><verse number="20" style="v" sid="GEN 50:20" />And you⁺—you⁺ intended evil against me, God intended it for good, in order to bring about a day like this, to keep alive many people. <verse eid="GEN 50:20" /><verse number="21" style="v" sid="GEN 50:21" />And now, fear not; I will provide for you⁺ and your⁺ little ones.” And he comforted them, and he spoke to their heart. <verse eid="GEN 50:21" /></para>
 <para style="s1">The Death of Joseph</para>
 <para style="p"><verse number="22a" style="v" sid="GEN 50:22" />And Joseph dwelt in Egypt, he and the house of his father.<verse eid="GEN 50:22" /></para>
-<para style="ms1">Colophon</para>
+<para style="ms1">Moses’s Colophon</para>
 <para style="mr">(50:22b–26)</para>
 <para style="p"><verse number="22b" style="v" sid="GEN 50:22" />And Joseph lived a hundred and ten years. <verse eid="GEN 50:22" /><verse number="23" style="v" sid="GEN 50:23" />And Joseph saw the third <char style="add">generation</char> of Ephraim’s sons. Also, the sons of Machir, son of Manasseh, were born<note caller="+" style="f"><char style="fr" closed="false">50.23 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">brought up</char><char style="ft" closed="false"> or </char><char style="fq" closed="false">placed at birth</char></note> on the knees of Joseph. <verse eid="GEN 50:23" /></para>
 <para style="p"><verse number="24" style="v" sid="GEN 50:24" />And Joseph said to his brothers, “I am dying. And God will surely attend to you⁺ and bring you⁺ out of this land, to the land of which He swore to Abraham, to Isaac, and to Jacob.” <verse eid="GEN 50:24" /><verse number="25" style="v" sid="GEN 50:25" />And Joseph made the sons of Israel swear, saying, “God will surely attend to you⁺, and you⁺ shall carry up my bones from this <char style="add">place</char>.” <verse eid="GEN 50:25" /></para>
