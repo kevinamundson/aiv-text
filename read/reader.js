@@ -1140,8 +1140,14 @@
       } catch (e) {}
       if (readMode === "pages") {
         pageIndex = opts.atEnd ? 9999 : 0;
-        layoutPages();
         showPageBar(true);
+        /* Measure after the browser has laid the new content out, and again
+           once the webfont is in: measuring with the fallback font (or before
+           layout settles) undercounts the pages. */
+        requestAnimationFrame(function () {
+          layoutPages();
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (readMode === "pages" && sectionViewActive) layoutPages(); });
+        });
       } else {
         showPageBar(false);
         if (mainText) { mainText.style.columnWidth = ""; mainText.scrollLeft = 0; }
