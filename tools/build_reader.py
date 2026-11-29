@@ -354,14 +354,15 @@ def plain_text(el):
     return "".join(parts).strip()
 
 
-TOC_STYLES = ("ms1", "ms2", "ms3", "ms4", "d", "qd")
+TOC_STYLES = ("ms1", "ms2", "ms3", "ms4", "d", "qd", "cls")
 
 
 def build_toc():
     """Table-of-contents data for the panel (read/toc-data.js): for each book,
-    the ms1-ms4 master headings, d superscripts, and qd postscripts, in
-    document order, each with its starting chapter:verse and a display
-    reference (the mr range for ms headings, chapter:verse for d/qd).
+    the ms1-ms4 master headings, d superscripts, qd postscripts, and cls
+    colophons, in document order, each with its starting chapter:verse and a
+    display reference (the mr range for ms headings, chapter:verse for
+    d/qd/cls).
     Format: window.AIV_TOC = {BOOK: [[type, text, chapter, verse, ref], ...]}.
     Regenerated on every reader rebuild so it tracks the USX."""
     toc = {}
@@ -407,6 +408,35 @@ def build_toc():
                     if vid:
                         ch, vs = vid.split(" ", 1)[1].split(":")
                         entries.append(["qd", text, int(ch), int(vs), f"{ch}:{vs}"])
+                elif st == "cls":
+                    # Colophons (Kevin 29 Nov: cls belongs in the TOC).
+                    # Reference from the vid, else a verse sid inside, else
+                    # the `va` alternate-verse marker (e.g. "5:1a" — the link
+                    # goes to the numeric verse, the ref keeps the suffix).
+                    # The `va` marker is not part of the colophon text, so
+                    # strip it from the display label.
+                    for c in p.iter("char"):
+                        if c.get("style") == "va" and c.text and text.startswith(c.text.strip()):
+                            text = text[len(c.text.strip()):]
+                            break
+                    ref = None
+                    vid = p.get("vid", "")
+                    if vid:
+                        ref = vid.split(" ", 1)[1]
+                    else:
+                        for v in p.iter("verse"):
+                            if v.get("sid"):
+                                ref = v.get("sid").split(" ", 1)[1]
+                                break
+                    if not ref:
+                        for c in p.iter("char"):
+                            if c.get("style") == "va" and c.text:
+                                ref = c.text.strip()
+                                break
+                    if ref:
+                        m = re.match(r"(\d+):(\d+)", ref)
+                        if m:
+                            entries.append(["cls", text, int(m.group(1)), int(m.group(2)), ref])
             # The first verse sid in this para starts any pending ms heading.
             if pending:
                 sid = None

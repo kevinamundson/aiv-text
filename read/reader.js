@@ -654,7 +654,7 @@
      and qd postscripts, each with its reference, linking to the passage.
      Data is window.AIV_TOC (read/toc-data.js); the modal follows the same
      chrome, scrim, Escape, and focus-trap pattern as the About modal. */
-  var TOC_LEVEL = {ms1: 0, ms2: 1, ms3: 2, ms4: 3, d: 1, qd: 1};
+  var TOC_LEVEL = {ms1: 0, ms2: 1, ms3: 2, ms4: 3, d: 1, qd: 1, cls: 1};
   var tocScrim = el("div", "toc-scrim"); tocScrim.hidden = true;
   var tocModal = el("div", "toc-modal"); tocModal.hidden = true;
   tocModal.setAttribute("role", "dialog"); tocModal.setAttribute("aria-modal", "true"); tocModal.setAttribute("aria-labelledby", "toc-title");
