@@ -5,6 +5,7 @@
 const CACHE = "aiv-v1";
 const SHELL = [
   "/",
+  "/read/GEN/1",
   "/manifest.webmanifest",
   "/read/reader.css",
   "/read/reader.js",
