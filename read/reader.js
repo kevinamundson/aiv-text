@@ -897,7 +897,7 @@
   var barTitleFull = barTitle ? barTitle.textContent : "";
   var readModeBtn = null, themeBtn = null;
   var mainText = document.querySelector("main.text");
-  var pageBar = null, pageLabel = null, pagePrev = null, pageNext = null;
+  var pageBar = null, pageLabel = null;
   var pageIndex = 0, totalPages = 1, pageWidth = 0;
   function isBookMode() { return readMode === "pages" || readMode === "split"; }
   /* Top-bar buttons. The chapter HTML predates them, so they are built here
@@ -1294,6 +1294,10 @@
       readModeBtn.setAttribute("aria-label", "Reading mode: " + label + ". Tap to change.");
       readModeBtn.title = "Reading mode: " + label;
     }
+    /* On mobile the lower navigation starts hidden and appears on tap; on
+       desktop it is always visible. Leaving Book Mode clears the state. */
+    if (isBookMode() && isMobileNav()) body.classList.add("nav-hidden");
+    else { body.classList.remove("nav-hidden"); if (navTimer) { clearTimeout(navTimer); navTimer = null; } }
     if (isBookMode()) {
       /* Refresh the section state when entering Book Mode from scrolling, and
          also on the first call (setup): at setup readMode is already the saved
@@ -1325,39 +1329,65 @@
     else applyReadMode("scroll");
   }
   /* ---- page view: paging ---- */
+  /* The page bar is a page indicator only (Kevin 29 Nov): the previous/next
+     buttons are removed from Book Mode (swipe and arrow keys turn pages). */
   function buildPageBar() {
     pageBar = el("div", "page-bar"); pageBar.hidden = true;
-    pagePrev = el("button", ""); pagePrev.type = "button";
-    pagePrev.setAttribute("aria-label", "Previous page"); pagePrev.textContent = "‹";
     pageLabel = el("span", "page-num", "Page 1 of 1");
-    pageNext = el("button", ""); pageNext.type = "button";
-    pageNext.setAttribute("aria-label", "Next page"); pageNext.textContent = "›";
-    pageBar.appendChild(pagePrev); pageBar.appendChild(pageLabel); pageBar.appendChild(pageNext);
-    pagePrev.addEventListener("click", prevPage);
-    pageNext.addEventListener("click", nextPage);
+    pageBar.appendChild(pageLabel);
     body.appendChild(pageBar);
   }
   function showPageBar(on) { if (pageBar) pageBar.hidden = !on; }
   function updatePageBar() {
     if (!pageBar) return;
     pageLabel.textContent = "Page " + (pageIndex + 1) + " of " + totalPages;
-    /* The buttons stay live at the ends when something follows (or
-       precedes): another section, another chapter in a book without
-       sections, or another book. Tapping past the end moves there. */
-    var hasPrevSection = useSectionView && curSectionIdx > 0;
-    var hasNextSection = false;
-    if (useSectionView) {
-      var list = ms1Entries(curBook);
-      hasNextSection = curSectionIdx >= 0 && curSectionIdx < list.length - 1;
+  }
+  /* Table of Contents button (Kevin 29 Nov): a list icon in the lower right,
+     where the next button was, opening the TOC modal for the current book. */
+  var LIST_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
+  var tocFab = el("button", "toc-fab");
+  tocFab.type = "button";
+  tocFab.setAttribute("aria-label", "Table of Contents");
+  tocFab.title = "Table of Contents";
+  tocFab.innerHTML = LIST_SVG;
+  tocFab.addEventListener("click", function () { openToc(curBook); showLowerNav(); });
+  body.appendChild(tocFab);
+  /* Lower navigation auto-hide on mobile (Kevin 29 Nov): the page indicator
+     and the TOC button appear on tap and disappear after a timed interval.
+     Desktop keeps them always visible. */
+  var NAV_HIDE_MS = 3000;
+  var navTimer = null;
+  function isMobileNav() { return window.matchMedia("(max-width: 63.99rem)").matches; }
+  function showLowerNav() {
+    body.classList.remove("nav-hidden");
+    if (navTimer) clearTimeout(navTimer);
+    if (isMobileNav() && isBookMode()) {
+      navTimer = setTimeout(function () { body.classList.add("nav-hidden"); }, NAV_HIDE_MS);
     }
-    var ch = parseInt(curCh, 10) || 0;
-    var n = bookChapters(curBook);
-    var books = orderedBooks();
-    var bi = books.indexOf(curBook);
-    var hasPrev = hasPrevSection || (!useSectionView && ch > 1) || bi > 0;
-    var hasNext = hasNextSection || (!useSectionView && ch < n) || (bi >= 0 && bi < books.length - 1);
-    pagePrev.disabled = pageIndex <= 0 && !hasPrev;
-    pageNext.disabled = pageIndex >= totalPages - 1 && !hasNext;
+  }
+  function hideLowerNav() {
+    body.classList.add("nav-hidden");
+    if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+  }
+  /* A tap on the reading area shows or hides the lower navigation. A tap is
+     a press that barely moves; a swipe (Page view) or a scroll (Split view)
+     leaves the navigation alone, and taps on links and buttons keep their
+     own behaviour. Pointer events cover both touch and mouse. */
+  var tapX = null, tapY = null;
+  if (mainText) {
+    mainText.addEventListener("pointerdown", function (e) {
+      if (!isBookMode() || !isMobileNav()) return;
+      tapX = e.clientX; tapY = e.clientY;
+    });
+    mainText.addEventListener("pointerup", function (e) {
+      if (tapX == null) return;
+      var dx = e.clientX - tapX, dy = e.clientY - tapY;
+      tapX = tapY = null;
+      if (Math.abs(dx) > 12 || Math.abs(dy) > 12) return;
+      if (e.target.closest && e.target.closest("a, button")) return;
+      if (body.classList.contains("nav-hidden")) showLowerNav();
+      else hideLowerNav();
+    });
   }
   function layoutPages() {
     if (readMode !== "pages" || !mainText) return;
@@ -1454,6 +1484,8 @@
   window.addEventListener("resize", function () {
     if (readMode === "split" && !isDesktop()) { applyReadMode("scroll"); return; }
     if (readMode === "pages") layoutPages();
+    /* A viewport grown to desktop size shows the lower navigation again. */
+    if (!isMobileNav()) body.classList.remove("nav-hidden");
   });
   /* In Split view the section line appears in the bar once the section title
      has scrolled out of view (Kevin 29 Nov). */
