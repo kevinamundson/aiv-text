@@ -584,9 +584,11 @@
   close.addEventListener("click", function () { setOpen(false); });
   scrim.addEventListener("click", function () { setOpen(false); });
   document.addEventListener("keydown", function (e) {
-    /* Escape closes the about or settings modal first, then the panel.
-       setModal/closeSettings/aboutModal/closeAbout are defined in the sections
-       below; the handler only runs on a user keypress, after the IIFE has finished. */
+    /* Escape closes the footnote modal first, then the about or settings
+       modal, then the table of contents, then the panel. fnModal/closeFootnote
+       are defined in the section below; the handler only runs on a user
+       keypress, after the IIFE has finished. */
+    if (e.key === "Escape" && typeof fnModal !== "undefined" && !fnModal.hidden) { e.preventDefault(); closeFootnote(); return; }
     if (e.key === "Escape" && !aboutModal.hidden) { e.preventDefault(); closeAbout(); return; }
     if (e.key === "Escape" && !setModal.hidden) { e.preventDefault(); closeSettings(); return; }
     if (e.key === "Escape" && !tocModal.hidden) { e.preventDefault(); closeToc(); return; }
@@ -1248,8 +1250,16 @@
   function updatePageBar() {
     if (!pageBar) return;
     pageLabel.textContent = "Page " + (pageIndex + 1) + " of " + totalPages;
-    pagePrev.disabled = pageIndex <= 0;
-    pageNext.disabled = pageIndex >= totalPages - 1;
+    /* The buttons stay live at the ends of a section when another section
+       follows (or precedes) — tapping past the end moves to that section. */
+    var hasPrevSection = useSectionView && curSectionIdx > 0;
+    var hasNextSection = false;
+    if (useSectionView) {
+      var list = ms1Entries(curBook);
+      hasNextSection = curSectionIdx >= 0 && curSectionIdx < list.length - 1;
+    }
+    pagePrev.disabled = pageIndex <= 0 && !hasPrevSection;
+    pageNext.disabled = pageIndex >= totalPages - 1 && !hasNextSection;
   }
   function layoutPages() {
     if (readMode !== "pages" || !mainText) return;
@@ -1471,5 +1481,66 @@
     if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  /* ---- footnote modal (Kevin 29 Nov) ---- */
+  /* In Book Mode the Notes list is not a page in the flow; a footnote opens
+     in a pop-up modal when its link is tapped. The modal follows the same
+     chrome, scrim, Escape, and focus-trap pattern as the About modal. */
+  var fnScrim = el("div", "fn-scrim"); fnScrim.hidden = true;
+  var fnModal = el("div", "fn-modal"); fnModal.hidden = true;
+  fnModal.setAttribute("role", "dialog"); fnModal.setAttribute("aria-modal", "true"); fnModal.setAttribute("aria-labelledby", "fn-title");
+  var fnHead = el("div", "fn-head");
+  var fnTitle = el("h2", "", "Footnote"); fnTitle.id = "fn-title";
+  var fnClose = el("button", "fn-close"); fnClose.type = "button"; fnClose.setAttribute("aria-label", "Close footnote"); fnClose.textContent = "×";
+  fnHead.appendChild(fnTitle); fnHead.appendChild(fnClose);
+  var fnBody = el("div", "fn-body");
+  var fnFoot = el("div", "fn-foot");
+  var fnOk = el("button", "fn-ok", "Close"); fnOk.type = "button";
+  fnFoot.appendChild(fnOk);
+  fnModal.appendChild(fnHead); fnModal.appendChild(fnBody); fnModal.appendChild(fnFoot);
+  body.appendChild(fnScrim); body.appendChild(fnModal);
+  var fnReturnFocus = null;
+  function openFootnote(call) {
+    var href = call.getAttribute("href") || "";
+    var id = href.charAt(0) === "#" ? href.slice(1) : "";
+    var def = id ? document.getElementById(id) : null;
+    if (!def) return false;
+    var noteBody = def.querySelector(".note-body");
+    fnBody.innerHTML = "";
+    if (noteBody) fnBody.appendChild(noteBody.cloneNode(true));
+    else fnBody.textContent = def.textContent.replace(/^\s*[a-z]\s*/, "");
+    var ref = def.querySelector(".usfm-fr");
+    fnTitle.textContent = ref ? "Note " + ref.textContent.trim() : "Footnote";
+    fnReturnFocus = document.activeElement;
+    fnScrim.hidden = fnModal.hidden = false;
+    body.classList.add("fn-open");
+    panel.setAttribute("inert", ""); scrim.setAttribute("inert", "");
+    fnClose.focus();
+    return true;
+  }
+  function closeFootnote() {
+    fnScrim.hidden = fnModal.hidden = true;
+    body.classList.remove("fn-open");
+    panel.removeAttribute("inert"); scrim.removeAttribute("inert");
+    if (fnReturnFocus && fnReturnFocus.focus) fnReturnFocus.focus({preventScroll: true});
+    fnReturnFocus = null;
+  }
+  fnClose.addEventListener("click", closeFootnote);
+  fnOk.addEventListener("click", closeFootnote);
+  fnScrim.addEventListener("click", closeFootnote);
+  fnModal.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var f = Array.prototype.filter.call(fnModal.querySelectorAll("button"), function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  /* In Book Mode a footnote link opens the modal instead of jumping to the
+     Notes list (which is hidden from the flow there). In scrolling view the
+     link keeps its normal jump to the Notes at the bottom of the chapter. */
+  document.addEventListener("click", function (e) {
+    var call = e.target && e.target.closest ? e.target.closest("a.fn-call") : null;
+    if (!call || !isBookMode()) return;
+    if (openFootnote(call)) e.preventDefault();
   });
 })();
