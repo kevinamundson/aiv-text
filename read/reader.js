@@ -3,6 +3,13 @@
    Without JavaScript the title links to the book's chapter list and the round buttons are plain links. */
 (function () {
   "use strict";
+  /* Material Symbols (Kevin 30 Nov): every site icon is a Google Fonts
+     Material Symbols Outlined glyph. ms(name) returns the icon span HTML;
+     ms(name, true) returns the filled variant (solid states: Book reading
+     mode, section-list bookmark). */
+  function ms(name, filled) {
+    return '<span class="material-symbols-outlined' + (filled ? ' filled' : '') + '" aria-hidden="true">' + name + '</span>';
+  }
   /* Register the service worker (PWA install + offline shell). */
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
   /* Site icon + PWA manifest links. Chapter pages are generated, so the
@@ -29,6 +36,17 @@
       var m = document.createElement("meta");
       m.name = "theme-color"; m.content = "#840000";
       head.appendChild(m);
+    }
+  })();
+  /* Material Symbols stylesheet (Kevin 30 Nov): one Google Fonts link carrying
+     all fourteen site icons, so every icon below renders from the font. */
+  (function () {
+    var head = document.head;
+    if (!head.querySelector('link[href*="Material+Symbols+Outlined"]')) {
+      var sym = document.createElement("link");
+      sym.rel = "stylesheet";
+      sym.href = "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=bookmark,chevron_left,chevron_right,chrome_reader_mode,close,download,info,menu_book,palette,search,settings,toc,two_pager,wysiwyg";
+      head.appendChild(sym);
     }
   })();
   var BOOKS = window.AIV_BOOKS || [];
@@ -90,7 +108,7 @@
   var brand = el("a", "panel-brand"); brand.href = "/";
   brand.appendChild(el("span", "brand-name", "Amundson Interpretive Version"));
   brand.appendChild(el("span", "status", "DRAFT"));
-  var close = el("button", "panel-close"); close.type = "button"; close.setAttribute("aria-label", "Close"); close.textContent = "×";
+  var close = el("button", "panel-close"); close.type = "button"; close.setAttribute("aria-label", "Close"); close.innerHTML = ms('close');
   head.appendChild(brand); head.appendChild(close);
   var form = el("form", "panel-search"); form.setAttribute("role", "search");
   var input = el("input"); input.type = "search"; input.placeholder = "Book or chapter, e.g. jn 3, Psalm 23";
@@ -100,8 +118,8 @@
   /* Panel nav (Kevin 27 Nov): About and Settings buttons under the search bar,
      icon on the left of each label. Panel order: search, About, Settings,
      book order switch, book list, footer links. */
-  var INFO_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-  var GEAR_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+  var INFO_SVG = ms('info');
+  var GEAR_SVG = ms('settings');
   function navBtn(icon, label) {
     var b = el("button", "panel-nav-btn"); b.type = "button";
     b.innerHTML = icon + "<span>" + label + "</span>";
@@ -323,8 +341,8 @@
   /* Bookmark / section-marker icon for the view toggle (Kevin 29 Nov):
      outline when the Chapters view is showing, filled gold when the ms1
      headings list is showing. */
-  var BOOKMARK_OUTLINE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
-  var BOOKMARK_FILLED = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+  var BOOKMARK_OUTLINE = ms('bookmark');
+  var BOOKMARK_FILLED = ms('bookmark', true);
   /* ms1 and ms2 headings for a book, or for both books of a Tanakh group
      (Kevin 29 Nov: the list view shows ms1 and ms2, ms2 slightly indented).
      Each entry carries its own book and type so the link goes to the right
@@ -462,7 +480,7 @@
         var chev = el("button", "panel-ms1-chev"); chev.type = "button";
         chev.setAttribute("aria-label", "Show chapters in " + m.text);
         chev.setAttribute("aria-expanded", "false");
-        chev.textContent = "›";
+        chev.innerHTML = ms('chevron_right');
         row.appendChild(chev);
         li.appendChild(row);
         var rng = rangeChapters(m.ref);
@@ -556,7 +574,7 @@
     if (p && p.hits.length) {
       var b = p.hits[0], ch = Math.min(Math.max(p.ch || 1, 1), b[2]);
       go.href = href(b[0], ch) + (p.v && p.ch ? "#v" + p.v : "");
-      go.textContent = "Go to " + (b[0] === "PSA" ? "Psalm" : b[1]) + " " + ch + (p.v && p.ch ? ":" + p.v : "") + " ›";
+      go.innerHTML = "Go to " + (b[0] === "PSA" ? "Psalm" : b[1]) + " " + ch + (p.v && p.ch ? ":" + p.v : "") + " " + ms('chevron_right');
       go.hidden = false;
     } else go.hidden = true;
   }
@@ -706,7 +724,7 @@
   setModal.setAttribute("role", "dialog"); setModal.setAttribute("aria-modal", "true"); setModal.setAttribute("aria-labelledby", "set-title");
   var setHead = el("div", "set-head");
   var setTitle = el("h2", "", "Settings"); setTitle.id = "set-title";
-  var setClose = el("button", "set-close"); setClose.type = "button"; setClose.setAttribute("aria-label", "Close settings"); setClose.textContent = "×";
+  var setClose = el("button", "set-close"); setClose.type = "button"; setClose.setAttribute("aria-label", "Close settings"); setClose.innerHTML = ms('close');
   setHead.appendChild(setTitle); setHead.appendChild(setClose);
   var setBody = el("div", "set-body");
   /* Font size: label + (−, slider, +) */
@@ -883,10 +901,10 @@
      The cycle: scrolling down (outline book) -> page view, swiping left/right
      (solid book) -> on desktop, two-column split view (columns icon) -> back
      to scrolling. The mode is remembered in localStorage (aiv-read-mode). */
-  var PALETTE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22C6.49 22 2 16.97 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H9c-1.66 0-3 1.34-3 3 0 1.66-1.34 3-3 3z"/><circle cx="13.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor" stroke="none"/></svg>';
-  var BOOK_OUTLINE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
-  var BOOK_SOLID_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
-  var COLUMNS_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>';
+  var PALETTE_SVG = ms('palette');
+  var BOOK_OUTLINE_SVG = ms('wysiwyg');
+  var BOOK_SOLID_SVG = ms('chrome_reader_mode', true);
+  var COLUMNS_SVG = ms('two_pager');
   var READ_MODE_KEY = "aiv-read-mode";
   var readMode = "scroll";
   try { var savedMode = localStorage.getItem(READ_MODE_KEY); if (savedMode === "scroll" || savedMode === "pages" || savedMode === "split") readMode = savedMode; } catch (e) {}
@@ -1331,10 +1349,10 @@
   function buildPageBar() {
     pageBar = el("div", "page-bar"); pageBar.hidden = true;
     pagePrev = el("button", ""); pagePrev.type = "button";
-    pagePrev.setAttribute("aria-label", "Previous page"); pagePrev.textContent = "‹";
+    pagePrev.setAttribute("aria-label", "Previous page"); pagePrev.innerHTML = ms('chevron_left');
     pageLabel = el("span", "page-num", "Page 1 of 1");
     pageNext = el("button", ""); pageNext.type = "button";
-    pageNext.setAttribute("aria-label", "Next page"); pageNext.textContent = "›";
+    pageNext.setAttribute("aria-label", "Next page"); pageNext.innerHTML = ms('chevron_right');
     pageBar.appendChild(pagePrev); pageBar.appendChild(pageLabel); pageBar.appendChild(pageNext);
     pagePrev.addEventListener("click", prevPage);
     pageNext.addEventListener("click", nextPage);
@@ -1364,7 +1382,7 @@
   }
   /* Table of Contents button (Kevin 29 Nov): a list icon in the lower right,
      where the next button was, opening the TOC modal for the current book. */
-  var LIST_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
+  var LIST_SVG = ms('toc');
   var tocFab = el("button", "toc-fab");
   tocFab.type = "button";
   tocFab.setAttribute("aria-label", "Table of Contents");
@@ -1571,6 +1589,10 @@
      indicator turn pages. Scrolling view keeps the normal chapter links. */
   var fabPrev = document.querySelector(".fab.prev");
   var fabNext = document.querySelector(".fab.next");
+  /* Material Symbols (Kevin 30 Nov): the chapter fabs carry SVG chevrons in
+     the generated HTML; swap them for Material Symbols on stale pages. */
+  if (fabPrev) fabPrev.innerHTML = ms('chevron_left');
+  if (fabNext) fabNext.innerHTML = ms('chevron_right');
   if (fabPrev) fabPrev.addEventListener("click", function (e) {
     if (isBookMode()) { e.preventDefault(); prevPage(); }
   });
@@ -1612,7 +1634,7 @@
   aboutModal.setAttribute("role", "dialog"); aboutModal.setAttribute("aria-modal", "true"); aboutModal.setAttribute("aria-labelledby", "about-title");
   var aboutHead = el("div", "about-head");
   var aboutTitle = el("h2", "", "About"); aboutTitle.id = "about-title";
-  var aboutClose = el("button", "about-close"); aboutClose.type = "button"; aboutClose.setAttribute("aria-label", "Close about"); aboutClose.textContent = "×";
+  var aboutClose = el("button", "about-close"); aboutClose.type = "button"; aboutClose.setAttribute("aria-label", "Close about"); aboutClose.innerHTML = ms('close');
   aboutHead.appendChild(aboutTitle); aboutHead.appendChild(aboutClose);
   var aboutBody = el("div", "about-body");
   aboutBody.innerHTML = "<p><strong>Amundson Interpretive Version (AIV)</strong></p>"
@@ -1661,7 +1683,7 @@
   tocModal.setAttribute("role", "dialog"); tocModal.setAttribute("aria-modal", "true"); tocModal.setAttribute("aria-labelledby", "toc-title");
   var tocHead = el("div", "toc-head");
   var tocTitle = el("h2", "", "Table of Contents"); tocTitle.id = "toc-title";
-  var tocClose = el("button", "toc-close"); tocClose.type = "button"; tocClose.setAttribute("aria-label", "Close table of contents"); tocClose.textContent = "×";
+  var tocClose = el("button", "toc-close"); tocClose.type = "button"; tocClose.setAttribute("aria-label", "Close table of contents"); tocClose.innerHTML = ms('close');
   tocHead.appendChild(tocTitle); tocHead.appendChild(tocClose);
   var tocBody = el("div", "toc-body");
   var tocFoot = el("div", "toc-foot");
@@ -1726,7 +1748,7 @@
   fnModal.setAttribute("role", "dialog"); fnModal.setAttribute("aria-modal", "true"); fnModal.setAttribute("aria-labelledby", "fn-title");
   var fnHead = el("div", "fn-head");
   var fnTitle = el("h2", "", "Footnote"); fnTitle.id = "fn-title";
-  var fnClose = el("button", "fn-close"); fnClose.type = "button"; fnClose.setAttribute("aria-label", "Close footnote"); fnClose.textContent = "×";
+  var fnClose = el("button", "fn-close"); fnClose.type = "button"; fnClose.setAttribute("aria-label", "Close footnote"); fnClose.innerHTML = ms('close');
   fnHead.appendChild(fnTitle); fnHead.appendChild(fnClose);
   var fnBody = el("div", "fn-body");
   var fnFoot = el("div", "fn-foot");

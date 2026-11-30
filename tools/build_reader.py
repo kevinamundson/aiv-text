@@ -149,6 +149,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..900;1,400..900&family=Vollkorn+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;icon_names=bookmark,chevron_left,chevron_right,chrome_reader_mode,close,download,info,menu_book,palette,search,settings,toc,two_pager,wysiwyg">
 <link rel="stylesheet" href="/read/usfm.css">
 <link rel="stylesheet" href="/read/reader.css">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -173,9 +174,9 @@ HEAD = """<!doctype html>
 <body data-book="{book}" data-chapter="{chapter}">
 <div class="page">
 <header class="bar">
-<span class="bar-left"><button class="bar-btn menu" type="button" aria-label="Open the book list" aria-controls="panel" aria-expanded="false" data-open="panel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="bar-btn theme" type="button" aria-label="Theme settings" title="Theme settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22C6.49 22 2 16.97 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H9c-1.66 0-3 1.34-3 3 0 1.66-1.34 3-3 3z"/><circle cx="13.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor" stroke="none"/></svg></button></span>
+<span class="bar-left"><button class="bar-btn menu" type="button" aria-label="Open the book list" aria-controls="panel" aria-expanded="false" data-open="panel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="bar-btn theme" type="button" aria-label="Theme settings" title="Theme settings"><span class="material-symbols-outlined" aria-hidden="true">palette</span></button></span>
 <a class="bar-title" href="{barhref}" aria-controls="panel" aria-expanded="false" data-open="panel" title="Choose a book and chapter"><span class="bar-book">{bartitle}</span><span class="bar-section"></span></a>
-<span class="bar-right"><button class="bar-btn read-mode" type="button" aria-label="Reading mode: Scrolling view. Tap to change." title="Reading mode: Scrolling view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button><button class="bar-btn search" type="button" aria-label="Search for a book or chapter" aria-controls="panel" aria-expanded="false" data-open="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>
+<span class="bar-right"><button class="bar-btn read-mode" type="button" aria-label="Reading mode: Scrolling view. Tap to change." title="Reading mode: Scrolling view"><span class="material-symbols-outlined" aria-hidden="true">wysiwyg</span></button><button class="bar-btn search" type="button" aria-label="Search for a book or chapter" aria-controls="panel" aria-expanded="false" data-open="search"><span class="material-symbols-outlined" aria-hidden="true">search</span></button></span>
 </header>
 """
 
@@ -198,13 +199,11 @@ def fabs(prev, nxt):
     if prev:
         out.append(f'<a class="fab prev" rel="prev" href="/read/{prev[0]}/{prev[1]}" '
                    f'aria-label="Previous chapter: {attr(prev[2])}" title="{attr(prev[2])}">'
-                   '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" '
-                   'stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>\n')
+                   '<span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></a>\n')
     if nxt:
         out.append(f'<a class="fab next" rel="next" href="/read/{nxt[0]}/{nxt[1]}" '
                    f'aria-label="Next chapter: {attr(nxt[2])}" title="{attr(nxt[2])}">'
-                   '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" '
-                   'stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>\n')
+                   '<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a>\n')
     return "".join(out)
 
 
@@ -270,6 +269,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..900;1,400..900&family=Vollkorn+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;icon_names=bookmark,chevron_left,chevron_right,chrome_reader_mode,close,download,info,menu_book,palette,search,settings,toc,two_pager,wysiwyg">
 <link rel="stylesheet" href="/read/usfm.css">
 <link rel="stylesheet" href="/read/reader.css">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -293,9 +293,9 @@ HEAD = """<!doctype html>
 {extra}</head>
 <body data-book="{book}" data-chapter="{chapter}">
 <header class="bar">
-<span class="bar-left"><button class="bar-btn menu" type="button" aria-label="Open the book list" aria-controls="panel" aria-expanded="false" data-open="panel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="bar-btn theme" type="button" aria-label="Theme settings" title="Theme settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22C6.49 22 2 16.97 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H9c-1.66 0-3 1.34-3 3 0 1.66-1.34 3-3 3z"/><circle cx="13.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor" stroke="none"/></svg></button></span>
+<span class="bar-left"><button class="bar-btn menu" type="button" aria-label="Open the book list" aria-controls="panel" aria-expanded="false" data-open="panel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="bar-btn theme" type="button" aria-label="Theme settings" title="Theme settings"><span class="material-symbols-outlined" aria-hidden="true">palette</span></button></span>
 <a class="bar-title" href="{barhref}" aria-controls="panel" aria-expanded="false" data-open="panel" title="Choose a book and chapter"><span class="bar-book">{bartitle}</span><span class="bar-section"></span></a>
-<span class="bar-right"><button class="bar-btn read-mode" type="button" aria-label="Reading mode: Scrolling view. Tap to change." title="Reading mode: Scrolling view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button><button class="bar-btn search" type="button" aria-label="Search for a book or chapter" aria-controls="panel" aria-expanded="false" data-open="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>
+<span class="bar-right"><button class="bar-btn read-mode" type="button" aria-label="Reading mode: Scrolling view. Tap to change." title="Reading mode: Scrolling view"><span class="material-symbols-outlined" aria-hidden="true">wysiwyg</span></button><button class="bar-btn search" type="button" aria-label="Search for a book or chapter" aria-controls="panel" aria-expanded="false" data-open="search"><span class="material-symbols-outlined" aria-hidden="true">search</span></button></span>
 </header>
 <div class="page">
 """
@@ -319,13 +319,11 @@ def fabs(prev, nxt):
     if prev:
         out.append(f'<a class="fab prev" rel="prev" href="/read/{prev[0]}/{prev[1]}" '
                    f'aria-label="Previous chapter: {attr(prev[2])}" title="{attr(prev[2])}">'
-                   '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" '
-                   'stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>\n')
+                   '<span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></a>\n')
     if nxt:
         out.append(f'<a class="fab next" rel="next" href="/read/{nxt[0]}/{nxt[1]}" '
                    f'aria-label="Next chapter: {attr(nxt[2])}" title="{attr(nxt[2])}">'
-                   '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" '
-                   'stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>\n')
+                   '<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a>\n')
     return "".join(out)
 
 
