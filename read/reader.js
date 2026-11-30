@@ -946,6 +946,21 @@
       barTitle.textContent = "";
       barTitle.appendChild(bookEl); barTitle.appendChild(secEl);
     }
+    /* Title-bar chapter arrows (Kevin 30 Nov): arrow_left / arrow_right
+       flanking the Book Title. Built here at runtime for stale pages; the
+       next rebuild writes them in build_reader.py. */
+    var barNav = headerBar.querySelector(".bar-nav");
+    if (!barNav && barTitle) {
+      barNav = el("span", "bar-nav");
+      var aPrev = el("button", "bar-arrow prev"); aPrev.type = "button";
+      aPrev.setAttribute("aria-label", "Previous chapter"); aPrev.title = "Previous chapter";
+      aPrev.innerHTML = ms("arrow_left");
+      var aNext = el("button", "bar-arrow next"); aNext.type = "button";
+      aNext.setAttribute("aria-label", "Next chapter"); aNext.title = "Next chapter";
+      aNext.innerHTML = ms("arrow_right");
+      headerBar.insertBefore(barNav, barTitle);
+      barNav.appendChild(aPrev); barNav.appendChild(barTitle); barNav.appendChild(aNext);
+    }
     /* Theme shortcut, top left by the menu: opens Settings scrolled to the
        bottom, where the theme controls are. */
     themeBtn = headerBar.querySelector(".bar-btn.theme");
@@ -981,30 +996,45 @@
      most recent one to start is the one the chapter opens under.) Falls back
      to null when the TOC data is not loaded yet; the caller then shows the
      book name instead. */
-  function governingMs1(bookId, ch) {
+  function governingSection(bookId, ch) {
     var entries = (window.AIV_TOC && window.AIV_TOC[bookId]) || null;
     if (!entries) return null;
     var name = null;
     for (var i = 0; i < entries.length; i++) {
       var e = entries[i];
-      if (e[0] !== "ms1") continue;
+      if (e[0] !== "ms1" && e[0] !== "ms2") continue;
       if (e[2] < ch || (e[2] === ch && e[3] <= 1)) name = e[1];
       else break;
     }
     return name;
   }
-  /* ---- ms1 sections: Book Mode flows by section, not by chapter ---- */
-  /* A section runs from its ms1 heading to just before the next ms1 heading,
-     so it can span chapters ("Record of YHWH God" is GEN 1 + GEN 2:1-4,
-     ending on the colophon; "Record of Adam" begins at GEN 2:5). The section
-     content is stitched together from the chapter pages, which are fetched
-     and parsed. Books without ms1 headings keep the chapter flow. */
-  function ms1Entries(bookId) {
+  /* ---- ms1/ms2 sections: Book Mode flows by section, not by chapter ---- */
+  /* A section runs from its ms1 or ms2 heading to just before the next ms1
+     or ms2 heading, so it can span chapters ("Record of YHWH God" is GEN 1
+     + GEN 2:1-4, ending on the colophon; "Record of Adam" begins at GEN
+     2:5). The ms2 headings are start and stop points too (Kevin 30 Nov):
+     each Psalm ("Psalm 1" ... "Psalm 150") is its own section. When an ms1
+     and an ms2 start at the same verse (a Book and its first Psalm both
+     open at 1:1), only the finer ms2 is kept, so the section is the Psalm,
+     not a zero-length Book. The section content is stitched together from
+     the chapter pages, which are fetched and parsed. Books without ms1 or
+     ms2 headings keep the chapter flow. */
+  function flowEntries(bookId) {
     var entries = (window.AIV_TOC && window.AIV_TOC[bookId]) || [];
     var out = [];
     for (var i = 0; i < entries.length; i++) {
       var e = entries[i];
-      if (e[0] === "ms1") out.push({name: e[1], startCh: e[2], startV: e[3], ref: e[4], index: out.length});
+      if (e[0] !== "ms1" && e[0] !== "ms2") continue;
+      var ent = {name: e[1], type: e[0], startCh: e[2], startV: e[3], ref: e[4], index: out.length};
+      /* An ms1 and an ms2 starting at the same verse: the finer ms2 wins,
+         so drop the ms1 just added (the ms2 follows it in TOC order). */
+      var prev = out.length ? out[out.length - 1] : null;
+      if (prev && prev.type === "ms1" && ent.type === "ms2" && prev.startCh === ent.startCh && prev.startV === ent.startV) {
+        out[out.length - 1] = ent;
+        ent.index = out.length - 1;
+      } else {
+        out.push(ent);
+      }
     }
     return out;
   }
@@ -1012,13 +1042,13 @@
     for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i][0] === bookId) return BOOKS[i][2];
     return 0;
   }
-  /* The section governing a chapter and verse: the last ms1 whose start is at
-     or before that verse. The verse matters: a section that starts
-     mid-chapter (e.g. Moses's Colophon at 50:22, Joseph at 37:2) is only
-     reached when the verse is honoured — using the chapter's first verse
-     alone lands on the previous section. */
+  /* The section governing a chapter and verse: the last ms1 or ms2 whose
+     start is at or before that verse. The verse matters: a section that
+     starts mid-chapter (e.g. Moses's Colophon at 50:22, Joseph at 37:2) is
+     only reached when the verse is honoured — using the chapter's first
+     verse alone lands on the previous section. */
   function sectionForChapter(bookId, ch, vs) {
-    var list = ms1Entries(bookId);
+    var list = flowEntries(bookId);
     var idx = -1;
     vs = vs || 1;
     for (var i = 0; i < list.length; i++) {
@@ -1034,7 +1064,7 @@
   var sectionViewActive = false;
   var chapterViewFrag = null;
   function refreshSectionState() {
-    var list = ms1Entries(curBook);
+    var list = flowEntries(curBook);
     useSectionView = list.length > 0;
     var ch = parseInt(curCh, 10) || 0;
     var m = location.pathname.match(/\/read\/([A-Z0-9]+)\/(\d+)/);
@@ -1059,29 +1089,30 @@
     chapterCache[key] = p;
     return p;
   }
-  function isMs1Heading(el, name) {
-    return el && el.classList && el.classList.contains("usfm-ms1") && el.textContent.trim() === name;
+  function isSectionHeading(el, type, name) {
+    return el && el.classList && el.classList.contains("usfm-" + type) && el.textContent.trim() === name;
   }
-  /* Extract a slice of a chapter's main.text. fromName: start at the ms1
-     heading with this text (inclusive); null = from the start. toName: stop
-     before the ms1 heading with this text (exclusive); null = to the end.
-     The notes section is skipped here; footnotes are collected separately. */
-  function sliceMainText(mainEl, fromName, toName) {
+  /* Extract a slice of a chapter's main.text. fromSec: start at the section
+     heading with this type and text (inclusive); null = from the start.
+     toSec: stop before the section heading with this type and text
+     (exclusive); null = to the end. The notes section is skipped here;
+     footnotes are collected separately. */
+  function sliceMainText(mainEl, fromSec, toSec) {
     var frag = document.createDocumentFragment();
-    var started = (fromName == null);
+    var started = (fromSec == null);
     var foundFrom = started;
     var kids = mainEl.children;
     for (var i = 0; i < kids.length; i++) {
       var child = kids[i];
       if (child.classList && child.classList.contains("notes")) continue;
       if (!started) {
-        if (isMs1Heading(child, fromName)) { started = true; foundFrom = true; }
+        if (isSectionHeading(child, fromSec.type, fromSec.name)) { started = true; foundFrom = true; }
         else continue;
       }
-      if (started && toName && isMs1Heading(child, toName)) break;
+      if (started && toSec && isSectionHeading(child, toSec.type, toSec.name)) break;
       frag.appendChild(child.cloneNode(true));
     }
-    if (!foundFrom && fromName != null) {
+    if (!foundFrom && fromSec != null) {
       frag = document.createDocumentFragment();
       for (var j = 0; j < kids.length; j++) {
         var c2 = kids[j];
@@ -1107,7 +1138,7 @@
     }
   }
   function buildSectionContent(bookId, sectionIdx) {
-    var list = ms1Entries(bookId);
+    var list = flowEntries(bookId);
     var sec = list[sectionIdx];
     if (!sec) return Promise.reject(new Error("no such section"));
     var next = (sectionIdx + 1 < list.length) ? list[sectionIdx + 1] : null;
@@ -1121,9 +1152,9 @@
         jobs.push(fetchChapterDoc(bookId, ch).then(function (doc) {
           var mainEl = doc.querySelector("main.text");
           if (!mainEl) { frags[ch] = document.createDocumentFragment(); notesByCh[ch] = []; return; }
-          var fromName = (ch === sec.startCh) ? sec.name : null;
-          var toName = (next && ch === next.startCh) ? next.name : null;
-          var frag = sliceMainText(mainEl, fromName, toName);
+          var fromSec = (ch === sec.startCh) ? sec : null;
+          var toSec = (next && ch === next.startCh) ? next : null;
+          var frag = sliceMainText(mainEl, fromSec, toSec);
           var prefix = bookId + ch + "-";
           var calls = frag.querySelectorAll("a.fn-call");
           var defs = [];
@@ -1179,7 +1210,7 @@
   }
   function showSectionView(idx, opts) {
     opts = opts || {};
-    var list = ms1Entries(curBook);
+    var list = flowEntries(curBook);
     if (idx < 0 || idx >= list.length) return Promise.resolve(false);
     var sec = list[idx];
     curSectionIdx = idx;
@@ -1250,7 +1281,7 @@
       /* Fallback if the title was never restructured into spans: the old
          single-line behaviour. */
       if (isBookMode()) {
-        var nm = (useSectionView && curSection) ? curSection.name : governingMs1(curBook, parseInt(curCh, 10) || 0);
+        var nm = (useSectionView && curSection) ? curSection.name : governingSection(curBook, parseInt(curCh, 10) || 0);
         barTitle.textContent = nm || barTitleFull.replace(/\s+\d+$/, "");
       } else barTitle.textContent = barTitleFull;
       return;
@@ -1264,7 +1295,7 @@
     var bookName = (byId[curBook] ? byId[curBook][1] : "") || barTitleFull.replace(/\s+\d+$/, "");
     var secName = null;
     if (useSectionView && curSection) secName = curSection.name;
-    else secName = governingMs1(curBook, parseInt(curCh, 10) || 0);
+    else secName = governingSection(curBook, parseInt(curCh, 10) || 0);
     bookEl.textContent = bookName;
     secEl.textContent = secName || "";
     /* Show the section line only once the section title is no longer visible
@@ -1380,7 +1411,7 @@
     var hasPrevSection = useSectionView && curSectionIdx > 0;
     var hasNextSection = false;
     if (useSectionView) {
-      var list = ms1Entries(curBook);
+      var list = flowEntries(curBook);
       hasNextSection = curSectionIdx >= 0 && curSectionIdx < list.length - 1;
     }
     var ch = parseInt(curCh, 10) || 0;
@@ -1391,6 +1422,12 @@
     var hasNext = hasNextSection || (!useSectionView && ch < n) || (bi >= 0 && bi < books.length - 1);
     pagePrev.disabled = pageIndex <= 0 && !hasPrev;
     pageNext.disabled = pageIndex >= totalPages - 1 && !hasNext;
+    /* Title-bar arrows (Kevin 30 Nov) follow the same rule as the pill
+       buttons in Book Mode. */
+    var bPrev = headerBar ? headerBar.querySelector(".bar-arrow.prev") : null;
+    var bNext = headerBar ? headerBar.querySelector(".bar-arrow.next") : null;
+    if (bPrev) bPrev.disabled = pageIndex <= 0 && !hasPrev;
+    if (bNext) bNext.disabled = pageIndex >= totalPages - 1 && !hasNext;
   }
   /* Table of Contents button (Kevin 29 Nov): a list icon in the lower right,
      where the next button was, opening the TOC modal for the current book. */
@@ -1544,7 +1581,7 @@
     /* At the last page: the next section, else the next chapter in a book
        without sections, else the next book. */
     if (useSectionView) {
-      var list = ms1Entries(curBook);
+      var list = flowEntries(curBook);
       if (curSectionIdx >= 0 && curSectionIdx < list.length - 1) { showSectionView(curSectionIdx + 1, {}); return; }
       goToNextBook();
       return;
@@ -1611,6 +1648,26 @@
   if (fabNext) fabNext.addEventListener("click", function (e) {
     if (isBookMode()) { e.preventDefault(); nextPage(); }
   });
+  /* Title-bar chapter arrows (Kevin 30 Nov): same navigation as the corner
+     fabs — previous/next chapter in scrolling view, previous/next page
+     (crossing chapters/sections/books) in Book Mode. In scrolling view an
+     arrow is live only when a chapter follows (the corner fab's href is
+     the source of truth); in Book Mode updatePageBar keeps them in step
+     with the page indicator. */
+  var barArrowPrev = headerBar ? headerBar.querySelector(".bar-arrow.prev") : null;
+  var barArrowNext = headerBar ? headerBar.querySelector(".bar-arrow.next") : null;
+  if (barArrowPrev) barArrowPrev.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (isBookMode()) prevPage();
+    else { var f = document.querySelector(".fab.prev"); if (f) location.href = f.href; }
+  });
+  if (barArrowNext) barArrowNext.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (isBookMode()) nextPage();
+    else { var f = document.querySelector(".fab.next"); if (f) location.href = f.href; }
+  });
+  if (barArrowPrev) barArrowPrev.disabled = !document.querySelector(".fab.prev");
+  if (barArrowNext) barArrowNext.disabled = !document.querySelector(".fab.next");
   /* Section navigation moves the URL to the section's start chapter, so the
      back button returns to the previous section. */
   window.addEventListener("popstate", function (e) {
