@@ -1400,10 +1400,12 @@
     /* Show the section line only once the section title is no longer visible
        in the pane: in either paged view that is any page after the first.
        An ms2 section (e.g. a Psalm) shows its title from the first page
-       (Kevin 30 Nov), so the bar always names the Psalm. */
+       (Kevin 30 Nov), so the bar always names the Psalm. A resumed ms1 tail
+       shows it too: its heading lives in an earlier chapter, so the bar is
+       the only place the section is named. */
     var showSec = false;
     if (secName) {
-      if (isBookMode()) showSec = pageIndex > 0 || (useSectionView && curSection && curSection.type === "ms2");
+      if (isBookMode()) showSec = pageIndex > 0 || (useSectionView && curSection && (curSection.type === "ms2" || curSection.resumed));
     }
     body.classList.toggle("bar-show-section", showSec);
   }
