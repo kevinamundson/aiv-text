@@ -45,7 +45,7 @@
     if (!head.querySelector('link[href*="Material+Symbols+Outlined"]')) {
       var sym = document.createElement("link");
       sym.rel = "stylesheet";
-      sym.href = "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=bookmark,chevron_left,chevron_right,chrome_reader_mode,close,download,info,menu_book,palette,search,settings,toc,two_pager,wysiwyg";
+      sym.href = "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200";
       head.appendChild(sym);
     }
   })();
