@@ -997,13 +997,11 @@
      to null when the TOC data is not loaded yet; the caller then shows the
      book name instead. */
   function governingSection(bookId, ch) {
-    var entries = (window.AIV_TOC && window.AIV_TOC[bookId]) || null;
-    if (!entries) return null;
+    var list = flowEntries(bookId);
     var name = null;
-    for (var i = 0; i < entries.length; i++) {
-      var e = entries[i];
-      if (e[0] !== "ms1" && e[0] !== "ms2") continue;
-      if (e[2] < ch || (e[2] === ch && e[3] <= 1)) name = e[1];
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (s.startCh < ch || (s.startCh === ch && s.startV <= 1)) name = s.name;
       else break;
     }
     return name;
@@ -1013,28 +1011,74 @@
      or ms2 heading, so it can span chapters ("Record of YHWH God" is GEN 1
      + GEN 2:1-4, ending on the colophon; "Record of Adam" begins at GEN
      2:5). The ms2 headings are start and stop points too (Kevin 30 Nov):
-     each Psalm ("Psalm 1" ... "Psalm 150") is its own section. When an ms1
-     and an ms2 start at the same verse (a Book and its first Psalm both
-     open at 1:1), only the finer ms2 is kept, so the section is the Psalm,
-     not a zero-length Book. The section content is stitched together from
-     the chapter pages, which are fetched and parsed. Books without ms1 or
-     ms2 headings keep the chapter flow. */
+     each Psalm ("Psalm 1" ... "Psalm 150") is its own section. An ms1 that
+     opens at the same verse as its first ms2 (a Book and its first Psalm
+     both open at 1:1) is kept as its own section, so the Book heading is a
+     standalone page before the first Psalm (Kevin 30 Nov). When an ms2 with
+     a range sits inside an ms1, the part of the ms1 after the ms2 is its own
+     section resuming that ms1 (Kevin 30 Nov: Genesis 11:1-10 resumes the
+     Record of Shem after the Appended Record). The section content is
+     stitched together from the chapter pages, which are fetched and parsed.
+     Books without ms1 or ms2 headings keep the chapter flow. */
+  /* Parse the end of an mr range ref ("10:1-32" -> {ch:10, v:32};
+     "1:1-2:4" -> {ch:2, v:4}; "36:9-43b" -> {ch:36, v:43}). Returns null
+     when the ref carries no range (a single "23:1" or "150"). */
+  function parseRefEnd(ref, startCh) {
+    if (!ref) return null;
+    var parts = ref.split(/[\u2013-]/);
+    if (parts.length < 2) return null;
+    var end = parts[1].trim();
+    var m = end.match(/^(\d+):(\d+)/);
+    if (m) return {ch: parseInt(m[1], 10), v: parseInt(m[2], 10)};
+    var v = parseInt(end.replace(/[^0-9]/g, ""), 10);
+    if (isNaN(v)) return null;
+    return {ch: startCh, v: v};
+  }
   function flowEntries(bookId) {
     var entries = (window.AIV_TOC && window.AIV_TOC[bookId]) || [];
     var out = [];
+    var openMs1 = null, openMs1End = null;
     for (var i = 0; i < entries.length; i++) {
       var e = entries[i];
       if (e[0] !== "ms1" && e[0] !== "ms2") continue;
       var ent = {name: e[1], type: e[0], startCh: e[2], startV: e[3], ref: e[4], index: out.length};
-      /* An ms1 and an ms2 starting at the same verse: the finer ms2 wins,
-         so drop the ms1 just added (the ms2 follows it in TOC order). */
-      var prev = out.length ? out[out.length - 1] : null;
-      if (prev && prev.type === "ms1" && ent.type === "ms2" && prev.startCh === ent.startCh && prev.startV === ent.startV) {
-        out[out.length - 1] = ent;
-        ent.index = out.length - 1;
-      } else {
-        out.push(ent);
+      out.push(ent);
+      if (e[0] === "ms1") {
+        openMs1 = ent;
+        openMs1End = parseRefEnd(ent.ref, ent.startCh);
+        continue;
       }
+      /* An ms2 is nested in the open ms1 only while that ms1's range still
+         runs: a range that ended before this ms2 (e.g. "Words of the Wise
+         Vol. II" after "Collection of Solomon I" closed at 22:16) encloses
+         nothing, so no tail is owed for it. */
+      if (openMs1End && (ent.startCh > openMs1End.ch || (ent.startCh === openMs1End.ch && ent.startV > openMs1End.v))) {
+        openMs1 = null;
+        openMs1End = null;
+      }
+      /* An ms2 inside an ms1: when the next section after it is an ms1 (not
+         another ms2) and the ms2 ends before that ms1 starts, the remainder
+         of the enclosing ms1 is its own section resuming it. The ms2's end
+         comes from its range ref; an ms2 with no range that starts at verse
+         1 runs to the next section (a Psalm spans its whole chapter), while
+         one starting mid-chapter ends at its start verse. */
+      var next = null;
+      for (var j = i + 1; j < entries.length; j++) {
+        if (entries[j][0] === "ms1" || entries[j][0] === "ms2") { next = entries[j]; break; }
+      }
+      if (!next || next[0] !== "ms1" || !openMs1) continue;
+      var end = parseRefEnd(ent.ref, ent.startCh);
+      if (!end && ent.startV === 1) continue;
+      if (!end) end = {ch: ent.startCh, v: ent.startV};
+      var nextCh = next[2], nextV = next[3];
+      if (end.ch > nextCh || (end.ch === nextCh && end.v >= nextV)) continue;
+      /* The ms2 must end before its enclosing ms1 ends, or there is no
+         remainder to resume: an ms2 that closes its ms1 (the Historical
+         Appendix ending Collection I at 39:8, Samson ending Histories at
+         16:31) leaves no tail. */
+      if (openMs1End && (end.ch > openMs1End.ch || (end.ch === openMs1End.ch && end.v >= openMs1End.v))) continue;
+      var tail = {name: openMs1.name, type: "ms1", startCh: end.ch, startV: end.v + 1, ref: "", resumed: true, index: out.length};
+      out.push(tail);
     }
     return out;
   }
@@ -1076,6 +1120,17 @@
     var h = location.hash.match(/^#v(\d+)/);
     if (h) vs = parseInt(h[1], 10) || 1;
     curSectionIdx = useSectionView ? sectionForChapter(curBook, ch, vs) : -1;
+    /* A bare chapter URL (no #vN anchor) lands on the earliest section that
+       opens at that chapter and verse, so entering a book shows its title
+       page (e.g. "Book I") before the first Psalm (Kevin 30 Nov). A link
+       carrying #vN lands on the last section there (the Psalm itself). */
+    if (useSectionView && !location.hash && curSectionIdx > 0) {
+      while (curSectionIdx > 0) {
+        var prev = list[curSectionIdx - 1];
+        if (prev.startCh === ch && prev.startV === vs) curSectionIdx--;
+        else break;
+      }
+    }
     curSection = (curSectionIdx >= 0) ? list[curSectionIdx] : null;
     if (typeof refreshTocSelect === "function") refreshTocSelect();
   }
@@ -1137,6 +1192,32 @@
       links[j].setAttribute("href", "#" + prefix + h.slice(1));
     }
   }
+  /* Extract the content of a chapter's main.text from the paragraph that
+     contains verse startV onward. Used for a resumed ms1 tail, which has no
+     heading to slice from. If no verse >= startV exists in the chapter
+     (startV is past its last verse), the fragment is empty and the section
+     effectively starts at the next chapter. */
+  function sliceFromVerse(mainEl, startV) {
+    var frag = document.createDocumentFragment();
+    var started = false;
+    var kids = mainEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      var child = kids[i];
+      if (child.classList && child.classList.contains("notes")) continue;
+      if (!started) {
+        var sup = child.querySelector ? child.querySelector(".usfm-v.vn") : null;
+        var num = NaN;
+        if (sup) {
+          var idm = (sup.id || "").match(/^v(\d+)$/);
+          if (idm) num = parseInt(idm[1], 10);
+        }
+        if (!isNaN(num) && num >= startV) started = true;
+        if (!started) continue;
+      }
+      frag.appendChild(child.cloneNode(true));
+    }
+    return frag;
+  }
   function buildSectionContent(bookId, sectionIdx) {
     var list = flowEntries(bookId);
     var sec = list[sectionIdx];
@@ -1152,9 +1233,27 @@
         jobs.push(fetchChapterDoc(bookId, ch).then(function (doc) {
           var mainEl = doc.querySelector("main.text");
           if (!mainEl) { frags[ch] = document.createDocumentFragment(); notesByCh[ch] = []; return; }
-          var fromSec = (ch === sec.startCh) ? sec : null;
-          var toSec = (next && ch === next.startCh) ? next : null;
-          var frag = sliceMainText(mainEl, fromSec, toSec);
+          var frag;
+          if (ch === sec.startCh && sec.resumed) {
+            /* A resumed ms1 tail starts at a verse, not a heading; the
+               heading it resumes lives in an earlier chapter. */
+            frag = sliceFromVerse(mainEl, sec.startV);
+          } else {
+            var fromSec = (ch === sec.startCh) ? sec : null;
+            var toSec = (next && ch === next.startCh) ? next : null;
+            frag = sliceMainText(mainEl, fromSec, toSec);
+          }
+          /* A resumed tail shares its end chapter with the next section, so
+             the next section's heading still caps it there. */
+          if (ch === sec.startCh && sec.resumed && next && ch === next.startCh) {
+            var capped = document.createDocumentFragment();
+            var kids = frag.children;
+            for (var ci = 0; ci < kids.length; ci++) {
+              if (isSectionHeading(kids[ci], next.type, next.name)) break;
+              capped.appendChild(kids[ci].cloneNode(true));
+            }
+            frag = capped;
+          }
           var prefix = bookId + ch + "-";
           var calls = frag.querySelectorAll("a.fn-call");
           var defs = [];
@@ -1299,10 +1398,12 @@
     bookEl.textContent = bookName;
     secEl.textContent = secName || "";
     /* Show the section line only once the section title is no longer visible
-       in the pane: in either paged view that is any page after the first. */
+       in the pane: in either paged view that is any page after the first.
+       An ms2 section (e.g. a Psalm) shows its title from the first page
+       (Kevin 30 Nov), so the bar always names the Psalm. */
     var showSec = false;
     if (secName) {
-      if (isBookMode()) showSec = pageIndex > 0;
+      if (isBookMode()) showSec = pageIndex > 0 || (useSectionView && curSection && curSection.type === "ms2");
     }
     body.classList.toggle("bar-show-section", showSec);
   }
