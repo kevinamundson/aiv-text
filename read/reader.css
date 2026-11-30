@@ -30,6 +30,27 @@ body[data-font="times"]{font-family:"Times New Roman",Georgia,serif}
    the centred Selah) stays out, and the d/qd superscripts/postscripts keep their
    flush-left ruling, and the cls colophon keeps its right-aligned ruling. */
 body.justify main.text p.scripture:not(.usfm-q1):not(.usfm-q2):not(.usfm-q3):not(.usfm-q4):not(.usfm-qr):not(.usfm-qc):not(.usfm-d):not(.usfm-qd):not(.usfm-cls){text-align:justify}
+/* Material Symbols (Kevin 30 Nov): every site icon is a Google Fonts
+   Material Symbols Outlined glyph. The font stylesheet supplies the base
+   class (24px); these rules size each icon to match the SVG or character
+   it replaces. .filled is the solid variant (Book reading mode, the
+   section-list bookmark).
+   Hide the glyphs until the font is ready (html.ms-loaded, set by
+   reader.js once the font loads), so a cold load never flashes the
+   literal ligature words (palette, search, ...) as text. */
+.material-symbols-outlined{visibility:hidden}
+html.ms-loaded .material-symbols-outlined{visibility:visible}
+.material-symbols-outlined.filled{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.bar-btn .material-symbols-outlined{font-size:1.25rem}
+.panel-nav-btn .material-symbols-outlined{font-size:1.15rem}
+.panel-view-icon .material-symbols-outlined{font-size:1.1rem}
+.toc-fab .material-symbols-outlined{font-size:1.4rem}
+.fab .material-symbols-outlined{font-size:1.625rem}
+.panel-ms1-chev .material-symbols-outlined{font-size:1.15rem}
+.page-bar button .material-symbols-outlined{font-size:1.2rem}
+.panel-go .material-symbols-outlined{font-size:1rem}
+.panel-close .material-symbols-outlined,.set-close .material-symbols-outlined,.about-close .material-symbols-outlined,.toc-close .material-symbols-outlined,.fn-close .material-symbols-outlined{font-size:1.6rem}
+body.index .readlink a .material-symbols-outlined,body.index .installlink a .material-symbols-outlined{font-size:1.15em}
 /* Verse numbers hidden, not display:none: the sup keeps its layout position (zero-size)
    so #vN fragment links (panel search "Go to John 3:16") still scroll to the verse. */
 body.hide-vn .usfm-v{font-size:0;padding:0}
