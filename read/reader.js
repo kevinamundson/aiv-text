@@ -1290,6 +1290,28 @@
         notesSec.appendChild(notesOl);
         combined.appendChild(notesSec);
       }
+      /* A Psalm ends with a Continue button to the next Psalm (Kevin 30 Nov),
+         on mobile and desktop alike. The button is the last element of the
+         stitched section, so in the paged views it lands on the last page.
+         The icon is a Material Symbols chevron, from the assigned set. */
+      if (bookId === "PSA" && sec.type === "ms2") {
+        var nextName = null;
+        if (next) nextName = next.name;
+        else {
+          var books = orderedBooks();
+          var bi = books.indexOf(bookId);
+          var nb = (bi >= 0 && bi + 1 < books.length) ? books[bi + 1] : null;
+          if (nb && byId[nb]) nextName = byId[nb][1] + " 1";
+        }
+        if (nextName) {
+          var cbtn = el("button", "continue-btn");
+          cbtn.type = "button";
+          cbtn.appendChild(document.createTextNode("Continue to " + nextName + " "));
+          cbtn.appendChild(ms("chevron_right"));
+          cbtn.addEventListener("click", function () { nextPage(); });
+          combined.appendChild(cbtn);
+        }
+      }
       return combined;
     });
   }
