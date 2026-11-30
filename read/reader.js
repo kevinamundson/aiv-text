@@ -946,6 +946,21 @@
       barTitle.textContent = "";
       barTitle.appendChild(bookEl); barTitle.appendChild(secEl);
     }
+    /* Title-bar chapter arrows (Kevin 30 Nov): arrow_left / arrow_right
+       flanking the Book Title. Built here at runtime for stale pages; the
+       next rebuild writes them in build_reader.py. */
+    var barNav = headerBar.querySelector(".bar-nav");
+    if (!barNav && barTitle) {
+      barNav = el("span", "bar-nav");
+      var aPrev = el("button", "bar-arrow prev"); aPrev.type = "button";
+      aPrev.setAttribute("aria-label", "Previous chapter"); aPrev.title = "Previous chapter";
+      aPrev.innerHTML = ms("arrow_left");
+      var aNext = el("button", "bar-arrow next"); aNext.type = "button";
+      aNext.setAttribute("aria-label", "Next chapter"); aNext.title = "Next chapter";
+      aNext.innerHTML = ms("arrow_right");
+      headerBar.insertBefore(barNav, barTitle);
+      barNav.appendChild(aPrev); barNav.appendChild(barTitle); barNav.appendChild(aNext);
+    }
     /* Theme shortcut, top left by the menu: opens Settings scrolled to the
        bottom, where the theme controls are. */
     themeBtn = headerBar.querySelector(".bar-btn.theme");
@@ -1391,6 +1406,12 @@
     var hasNext = hasNextSection || (!useSectionView && ch < n) || (bi >= 0 && bi < books.length - 1);
     pagePrev.disabled = pageIndex <= 0 && !hasPrev;
     pageNext.disabled = pageIndex >= totalPages - 1 && !hasNext;
+    /* Title-bar arrows (Kevin 30 Nov) follow the same rule as the pill
+       buttons in Book Mode. */
+    var bPrev = headerBar ? headerBar.querySelector(".bar-arrow.prev") : null;
+    var bNext = headerBar ? headerBar.querySelector(".bar-arrow.next") : null;
+    if (bPrev) bPrev.disabled = pageIndex <= 0 && !hasPrev;
+    if (bNext) bNext.disabled = pageIndex >= totalPages - 1 && !hasNext;
   }
   /* Table of Contents button (Kevin 29 Nov): a list icon in the lower right,
      where the next button was, opening the TOC modal for the current book. */
@@ -1611,6 +1632,26 @@
   if (fabNext) fabNext.addEventListener("click", function (e) {
     if (isBookMode()) { e.preventDefault(); nextPage(); }
   });
+  /* Title-bar chapter arrows (Kevin 30 Nov): same navigation as the corner
+     fabs — previous/next chapter in scrolling view, previous/next page
+     (crossing chapters/sections/books) in Book Mode. In scrolling view an
+     arrow is live only when a chapter follows (the corner fab's href is
+     the source of truth); in Book Mode updatePageBar keeps them in step
+     with the page indicator. */
+  var barArrowPrev = headerBar ? headerBar.querySelector(".bar-arrow.prev") : null;
+  var barArrowNext = headerBar ? headerBar.querySelector(".bar-arrow.next") : null;
+  if (barArrowPrev) barArrowPrev.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (isBookMode()) prevPage();
+    else { var f = document.querySelector(".fab.prev"); if (f) location.href = f.href; }
+  });
+  if (barArrowNext) barArrowNext.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (isBookMode()) nextPage();
+    else { var f = document.querySelector(".fab.next"); if (f) location.href = f.href; }
+  });
+  if (barArrowPrev) barArrowPrev.disabled = !document.querySelector(".fab.prev");
+  if (barArrowNext) barArrowNext.disabled = !document.querySelector(".fab.next");
   /* Section navigation moves the URL to the section's start chapter, so the
      back button returns to the previous section. */
   window.addEventListener("popstate", function (e) {
