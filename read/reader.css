@@ -98,6 +98,17 @@ header.bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:a
 .bar-title .bar-section{display:none;color:var(--ink);font-weight:600;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 body.bar-show-section .bar-title .bar-book{font-size:.82rem}
 body.bar-show-section .bar-title .bar-section{display:block}
+/* Title-bar chapter arrows (Kevin 30 Nov): arrow_left / arrow_right flanking
+   the Book Title. Same navigation as the corner fabs: previous/next chapter
+   in scrolling view, previous/next page (crossing chapters/sections/books)
+   in Book Mode. */
+.bar-nav{display:flex;align-items:center;justify-self:center;gap:.1rem;min-width:0}
+.bar-nav .bar-title{min-width:0}
+.bar-arrow{appearance:none;border:0;background:none;color:var(--muted);width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.bar-arrow:hover,.bar-arrow:focus-visible{background:rgba(0,0,0,.06)}
+.bar-arrow:disabled{opacity:.3;cursor:default}
+.bar-arrow:disabled:hover{background:none}
+.bar-arrow .material-symbols-outlined{font-size:1.5rem}
 .bar-right{display:flex;align-items:center;gap:.15rem}
 .status{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;padding:.1rem .45rem;border-radius:3px;letter-spacing:.06em;text-decoration:none}
 /* Scripture text */
