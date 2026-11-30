@@ -365,6 +365,10 @@
     ids.forEach(function (bid) {
       var entries = (window.AIV_TOC && window.AIV_TOC[bid]) || [];
       entries.forEach(function (e) {
+        /* The Psalms' ms2 titles ("Psalm 1" ... "Psalm 150") are not listed
+           in the sidebar: each Psalm is already a chapter in the grid, so
+           the list is redundant (Kevin 30 Nov). The Book headings stay. */
+        if (e[0] === "ms2" && bid === "PSA") return;
         if (e[0] === "ms1" || e[0] === "ms2") out.push({book: bid, type: e[0], text: e[1], ch: e[2], vs: e[3], ref: e[4]});
       });
     });
