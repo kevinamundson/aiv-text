@@ -119,6 +119,18 @@
 </footer>
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+/* Material Symbols font gate (Kevin 30 Nov): the two button icons stay hidden
+   (reader.css) until the font is ready, so a cold load never flashes the
+   literal ligature words. The homepage does not load reader.js, so this
+   inline copy adds html.ms-loaded here. */
+(function () {
+  var done = function () { document.documentElement.classList.add("ms-loaded"); };
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('24px "Material Symbols Outlined"').then(done, done);
+  } else {
+    done();
+  }
+})();
 /* "Install the AIV Bible" link: uses the browser install prompt when
    available (Chrome/Edge/Android/desktop); on iOS Safari shows the
    Share > Add to Home Screen steps; hidden when already installed. */
