@@ -1107,6 +1107,7 @@
     return idx;
   }
   var curSection = null;
+  var curSecShowsTitle = false; /* ms2 or resumed tail: bar names it from page 1 */
   var curSectionIdx = -1;
   var useSectionView = false;
   var sectionViewActive = false;
@@ -1136,6 +1137,7 @@
       }
     }
     curSection = (curSectionIdx >= 0) ? list[curSectionIdx] : null;
+    curSecShowsTitle = !!(curSection && (curSection.type === "ms2" || curSection.resumed));
     if (typeof refreshTocSelect === "function") refreshTocSelect();
   }
   var chapterCache = {};
@@ -1343,6 +1345,7 @@
     var sec = list[idx];
     curSectionIdx = idx;
     curSection = sec;
+    curSecShowsTitle = !!(sec && (sec.type === "ms2" || sec.resumed));
     return buildSectionContent(curBook, idx).then(function (frag) {
       /* Guard against a stale load: only swap the content in if we are still
          in Book Mode and still on this section. */
@@ -1382,6 +1385,7 @@
          to the chapter flow for this page load. */
       useSectionView = false;
       curSection = null;
+      curSecShowsTitle = false;
       curSectionIdx = -1;
       showChapterView();
       applyBookTypography(true);
@@ -1434,7 +1438,7 @@
        the only place the section is named. */
     var showSec = false;
     if (secName) {
-      if (isBookMode()) showSec = pageIndex > 0;
+      if (isBookMode()) showSec = pageIndex > 0 || (useSectionView && curSecShowsTitle);
     }
     body.classList.toggle("bar-show-section", showSec);
   }
