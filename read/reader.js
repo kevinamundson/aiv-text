@@ -950,6 +950,21 @@
       barTitle.textContent = "";
       barTitle.appendChild(bookEl); barTitle.appendChild(secEl);
     }
+    /* Title-bar chapter arrows (Kevin 30 Nov): arrow_left / arrow_right
+       flanking the Book Title. Built here at runtime for stale pages; the
+       next rebuild writes them in build_reader.py. */
+    var barNav = headerBar.querySelector(".bar-nav");
+    if (!barNav && barTitle) {
+      barNav = el("span", "bar-nav");
+      var aPrev = el("button", "bar-arrow prev"); aPrev.type = "button";
+      aPrev.setAttribute("aria-label", "Previous chapter"); aPrev.title = "Previous chapter";
+      aPrev.innerHTML = ms("arrow_left");
+      var aNext = el("button", "bar-arrow next"); aNext.type = "button";
+      aNext.setAttribute("aria-label", "Next chapter"); aNext.title = "Next chapter";
+      aNext.innerHTML = ms("arrow_right");
+      headerBar.insertBefore(barNav, barTitle);
+      barNav.appendChild(aPrev); barNav.appendChild(barTitle); barNav.appendChild(aNext);
+    }
     /* Theme shortcut, top left by the menu: opens Settings scrolled to the
        bottom, where the theme controls are. */
     themeBtn = headerBar.querySelector(".bar-btn.theme");
