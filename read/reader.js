@@ -950,21 +950,6 @@
       barTitle.textContent = "";
       barTitle.appendChild(bookEl); barTitle.appendChild(secEl);
     }
-    /* Title-bar chapter arrows (Kevin 30 Nov): arrow_left / arrow_right
-       flanking the Book Title. Built here at runtime for stale pages; the
-       next rebuild writes them in build_reader.py. */
-    var barNav = headerBar.querySelector(".bar-nav");
-    if (!barNav && barTitle) {
-      barNav = el("span", "bar-nav");
-      var aPrev = el("button", "bar-arrow prev"); aPrev.type = "button";
-      aPrev.setAttribute("aria-label", "Previous chapter"); aPrev.title = "Previous chapter";
-      aPrev.innerHTML = ms("arrow_left");
-      var aNext = el("button", "bar-arrow next"); aNext.type = "button";
-      aNext.setAttribute("aria-label", "Next chapter"); aNext.title = "Next chapter";
-      aNext.innerHTML = ms("arrow_right");
-      headerBar.insertBefore(barNav, barTitle);
-      barNav.appendChild(aPrev); barNav.appendChild(barTitle); barNav.appendChild(aNext);
-    }
     /* Theme shortcut, top left by the menu: opens Settings scrolled to the
        bottom, where the theme controls are. */
     themeBtn = headerBar.querySelector(".bar-btn.theme");
@@ -1124,6 +1109,17 @@
     var h = location.hash.match(/^#v(\d+)/);
     if (h) vs = parseInt(h[1], 10) || 1;
     curSectionIdx = useSectionView ? sectionForChapter(curBook, ch, vs) : -1;
+    /* A bare chapter URL (no #vN anchor) lands on the earliest section that
+       opens at that chapter and verse, so entering a book shows its title
+       page (e.g. "Book I") before the first Psalm (Kevin 30 Nov). A link
+       carrying #vN lands on the last section there (the Psalm itself). */
+    if (useSectionView && !location.hash && curSectionIdx > 0) {
+      while (curSectionIdx > 0) {
+        var prev = list[curSectionIdx - 1];
+        if (prev.startCh === ch && prev.startV === vs) curSectionIdx--;
+        else break;
+      }
+    }
     curSection = (curSectionIdx >= 0) ? list[curSectionIdx] : null;
     if (typeof refreshTocSelect === "function") refreshTocSelect();
   }
@@ -1423,7 +1419,7 @@
        the only place the section is named. */
     var showSec = false;
     if (secName) {
-      if (isBookMode()) showSec = pageIndex > 0 || (useSectionView && curSection && (curSection.type === "ms2" || curSection.resumed));
+      if (isBookMode()) showSec = pageIndex > 0;
     }
     body.classList.toggle("bar-show-section", showSec);
   }
