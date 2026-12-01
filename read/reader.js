@@ -1310,8 +1310,11 @@
         if (nextName) {
           var cbtn = el("button", "continue-btn");
           cbtn.type = "button";
-          cbtn.appendChild(document.createTextNode("Continue to " + nextName + " "));
-          cbtn.appendChild(ms("chevron_right"));
+          /* ms() returns an HTML string, not a node: set it via innerHTML
+             (as every other icon in this file does). appendChild(ms(...))
+             throws, which rejects this whole section build and drops the
+             reader back to the raw chapter view. */
+          cbtn.innerHTML = "Continue to " + nextName + " " + ms("chevron_right");
           cbtn.addEventListener("click", function () { nextPage(); });
           combined.appendChild(cbtn);
         }
