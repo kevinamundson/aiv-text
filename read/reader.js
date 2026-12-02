@@ -1429,6 +1429,14 @@
     var secName = null;
     if (useSectionView && curSection) secName = curSection.name;
     else secName = governingSection(curBook, parseInt(curCh, 10) || 0);
+    /* A Psalm page's bar reads just "Psalm N" (Kevin 1 Dec): the section
+       name is the bar title, and the "Psalms" book line is not shown. */
+    if (curBook === "PSA" && useSectionView && curSection && curSection.type === "ms2") {
+      bookEl.textContent = secName || bookName;
+      secEl.textContent = "";
+      body.classList.remove("bar-show-section");
+      return;
+    }
     bookEl.textContent = bookName;
     secEl.textContent = secName || "";
     /* Show the section line only once the section title is no longer visible
