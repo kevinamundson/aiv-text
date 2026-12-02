@@ -1296,11 +1296,12 @@
         notesSec.appendChild(notesOl);
         combined.appendChild(notesSec);
       }
-      /* A Psalm ends with a Continue button to the next Psalm (Kevin 30 Nov),
-         on mobile and desktop alike. The button is the last element of the
-         stitched section, so in the paged views it lands on the last page.
-         The icon is a Material Symbols chevron, from the assigned set. */
-      if (bookId === "PSA" && sec.type === "ms2") {
+      /* A Psalm Book page ends with a Continue button to its first Psalm
+         (Kevin 1 Dec). The button belongs ONLY on the Book pages, not on
+         the Psalms themselves. It is the last element of the stitched
+         section, so in the paged views it lands on the last page. The icon
+         is a Material Symbols chevron, from the assigned set. */
+      if (bookId === "PSA" && sec.type === "ms1") {
         var nextName = null;
         if (next) nextName = next.name;
         else {
