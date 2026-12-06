@@ -5,7 +5,8 @@ Source for https://aivbible.kevinamundson.me/, served by Cloudflare Pages.
 - `usx/{BOOK}.usx`: one USX file per book, served as `application/xml` with `Access-Control-Allow-Origin: *`
 - `metadata.json`: translation metadata
 - `books.json`: list of the 66 books
-- `manifest.json`: export manifest with a sha256 per USX file
+- `manifest.json`: export manifest with a sha256, chapter count and verse count per USX file
+- `tools/build_manifest.py`: refresh `manifest.json` hashes and counts from the current `usx/` files
 - `scripts/sync_from_ezra.sh`: copy a new USX export in byte-for-byte and check sha256
 - `scripts/verify_live.py`: fetch every live USX file and check sha256 and headers
 - `_headers`: Cloudflare Pages response headers
@@ -14,7 +15,7 @@ Source for https://aivbible.kevinamundson.me/, served by Cloudflare Pages.
 - `tools/build_reader.py`: builds `read/` from `usx/*.usx` (text rendered exactly as in the USX)
 - `tools/verify_reader.py`: checks every chapter page against the USX text and notes
 
-After any USX change, run `python3 tools/sty2css.py && python3 tools/build_reader.py && python3 tools/verify_reader.py` and commit `read/` with the USX.
+After any USX change, run `python3 tools/sty2css.py && python3 tools/build_reader.py && python3 tools/build_manifest.py && python3 tools/verify_reader.py` and commit `read/` and `manifest.json` with the USX. `verify_reader.py` also fails if chapter-page `?v=` hashes do not match the current CSS/JS assets, or if `manifest.json` hashes or counts do not match the USX.
 
 The AIV is a work in progress and is not finished.
 
