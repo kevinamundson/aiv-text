@@ -270,7 +270,7 @@
     OT_ORDERS[order].forEach(function (sec) {
       var hrow = el("div", "panel-row panel-sec-row");
       var hc = el("div", "panel-cell ot");
-      hc.appendChild(el("h3", "panel-sec", sec.title + " |"));
+      hc.appendChild(el("h3", "panel-sec", sec.title));
       hrow.appendChild(hc);
       var nt = ntCell(hrow);
       hrow.appendChild(nt.cell);
@@ -599,22 +599,41 @@
 
   /* ---- open / close ---- */
   var openers = document.querySelectorAll("[data-open]"), lastFocus = null;
-  function setOpen(open, focusSearch) {
-    panel.hidden = scrim.hidden = !open;
+  /* Desktop (1240px+): the panel docks beside the pane (Kevin 17 Nov) and
+     must not block the text, top bar, or chapter buttons (Kevin 6 Dec). */
+  var PANEL_DOCK_MQ = window.matchMedia("(min-width: 77.5rem)");
+  function panelIsDocked() { return PANEL_DOCK_MQ.matches; }
+  function setPageInert(on) {
+    document.querySelectorAll(".page, .fab").forEach(function (n) {
+      if (on) n.setAttribute("inert", ""); else n.removeAttribute("inert");
+    });
+  }
+  function syncPanelChrome() {
+    var open = body.classList.contains("panel-open");
+    var docked = panelIsDocked();
+    var modal = open && !docked;
+    if (open && docked) { scrim.hidden = true; } else { scrim.hidden = !open; }
+    setPageInert(modal);
+    panel.setAttribute("aria-modal", modal ? "true" : "false");
+  }
+  function setOpen(open) {
+    panel.hidden = !open;
     body.classList.toggle("panel-open", open);
     openers.forEach(function (o) { o.setAttribute("aria-expanded", String(open)); });
-    document.querySelectorAll(".page, .fab").forEach(function (n) { if (open) n.setAttribute("inert", ""); else n.removeAttribute("inert"); });
+    syncPanelChrome();
     if (open) {
-      /* Open the current book's grid; in Tanakh order a grouped book opens
-         its single-book row (Samuel / Kings / Chronicles). */
-      var openBook = (order === "tanakh" && groupOf(curBook)) || curBook;
-      if (openBook && (byId[openBook] || TANAKH_GROUPS[openBook]) && openId !== openBook && !input.value.trim()) showGrid(openBook, false);
-      if (focusSearch || !curBook) input.focus();
-      else (pop && pop.querySelector('[aria-current="page"]') || close).focus();
+      /* First visit / no stored panel expansion: leave every book collapsed.
+         The current book used to auto-expand on every open. There is still
+         no stored record of which book is open; if the user expands a book
+         during this page load, closeGrid/showGrid keep that in-memory state
+         when the panel is hidden and shown again. */
+      input.focus({ preventScroll: true });
     } else if (lastFocus) lastFocus.focus({ preventScroll: true }); // keyboard position kept; no visible ring (reader.css)
   }
+  if (PANEL_DOCK_MQ.addEventListener) PANEL_DOCK_MQ.addEventListener("change", syncPanelChrome);
+  else if (PANEL_DOCK_MQ.addListener) PANEL_DOCK_MQ.addListener(syncPanelChrome);
   openers.forEach(function (o) {
-    o.addEventListener("click", function (e) { e.preventDefault(); lastFocus = o; setOpen(true, o.dataset.open === "search"); });
+    o.addEventListener("click", function (e) { e.preventDefault(); lastFocus = o; setOpen(true); });
   });
   close.addEventListener("click", function () { setOpen(false); });
   scrim.addEventListener("click", function () { setOpen(false); });
@@ -640,9 +659,11 @@
     var a = e.key === "ArrowLeft" ? document.querySelector(".fab.prev") : e.key === "ArrowRight" ? document.querySelector(".fab.next") : null;
     if (a) { e.preventDefault(); location.href = a.href; }
   });
-  /* keep keyboard focus inside the open panel */
+  /* keep keyboard focus inside the open panel on mobile / overlay widths;
+     on desktop the panel is not modal, so Tab can leave it for the page. */
   panel.addEventListener("keydown", function (e) {
     if (e.key !== "Tab") return;
+    if (panelIsDocked()) return;
     var f = Array.prototype.filter.call(panel.querySelectorAll("a[href],button,input"), function (x) { return x.offsetParent !== null; });
     if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
