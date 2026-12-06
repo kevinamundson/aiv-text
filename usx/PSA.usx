@@ -10,6 +10,7 @@
 <chapter number="1" style="c" sid="PSA 1"/>
 <para style="ms1">Book I</para>
 <para style="mr">(1-41)</para>
+<para style="ms2">Psalm 1</para>
 <para style="s1">The Two Paths</para>
 <para style="r">(Matthew 5:3–12; Luke 6:20–23)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 1:1"/>Blessed <char style="add">is</char> the man </para>
@@ -32,6 +33,7 @@
 <para style="q2" vid="PSA 1:6">and the way of the wicked shall perish. <verse eid="PSA 1:6"/></para>
 <chapter eid="PSA 1"/>
 <chapter number="2" style="c" sid="PSA 2"/>
+<para style="ms2">Psalm 2</para>
 <para style="s1">The Triumphant Messiah</para>
 <para style="r">(Acts 4:23–31)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 2:1"/>Why do the nations rage,<note caller="+" style="f"><char style="fr" closed="false">2.1 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">noisily assemble</char><char style="ft" closed="false">; see Revelation 11:18.</char></note> </para>
@@ -70,6 +72,7 @@
 <para style="q1" vid="PSA 2:12">Blessed <char style="add">are</char> all those taking refuge in Him. <verse eid="PSA 2:12"/></para>
 <chapter eid="PSA 2"/>
 <chapter number="3" style="c" sid="PSA 3"/>
+<para style="ms2">Psalm 3</para>
 <para style="s1">Deliver Me, O LORD!</para>
 <para style="r">(2 Samuel 15:13–29)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 3:1"/>A Psalm of David, in his fleeing from the face of Absalom his son.</para>
@@ -100,6 +103,7 @@
 <para style="qd" vid="PSA 3:8">For the one directing. With stringed instruments. <verse eid="PSA 3:8"/></para>
 <chapter eid="PSA 3"/>
 <chapter number="4" style="c" sid="PSA 4"/>
+<para style="ms2">Psalm 4</para>
 <para style="s1">Answer Me When I Call!</para>
 <para style="d"><verse number="1" style="v" sid="PSA 4:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -130,6 +134,7 @@
 <para style="qd" vid="PSA 4:8">For the one directing. With the Nehiloth. <verse eid="PSA 4:8"/></para>
 <chapter eid="PSA 4"/>
 <chapter number="5" style="c" sid="PSA 5"/>
+<para style="ms2">Psalm 5</para>
 <para style="s1">Give Ear to My Words</para>
 <para style="d"><verse number="1" style="v" sid="PSA 5:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -178,6 +183,7 @@
 <para style="qd" vid="PSA 5:12">For the one directing. With stringed instruments according to Sheminith.<note caller="+" style="f"><char style="fr" closed="false">5.12 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Sheminith</char><char style="ft" closed="false"> is probably a musical term; here and in 1 Chronicles 15:21 and Psalm 12:1.</char></note> <verse eid="PSA 5:12"/></para>
 <chapter eid="PSA 5"/>
 <chapter number="6" style="c" sid="PSA 6"/>
+<para style="ms2">Psalm 6</para>
 <para style="s1">Do Not Rebuke Me in Your Anger</para>
 <para style="r">(Psalm 38:1–22)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 6:1"/>A Psalm of David.</para>
@@ -208,6 +214,7 @@
 <para style="q2" vid="PSA 6:10">let them turn back <char style="add">and</char> be ashamed in an instant. <verse eid="PSA 6:10"/></para>
 <chapter eid="PSA 6"/>
 <chapter number="7" style="c" sid="PSA 7"/>
+<para style="ms2">Psalm 7</para>
 <para style="s1">I Take Refuge in You</para>
 <para style="d"><verse number="1" style="v" sid="PSA 7:1"/>A Shiggaion<note caller="+" style="f"><char style="fr" closed="false">7.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Shiggaion</char><char style="ft" closed="false"> is probably a musical or liturgical term.</char></note> of David, which he sang to YHWH, concerning the words of Cush, the Benjamite.</para>
 <para style="b" />
@@ -259,6 +266,7 @@
 <para style="qd" vid="PSA 7:17">For the one directing. According to Gittith.<note caller="+" style="f"><char style="fr" closed="false">7.17 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Gittith</char><char style="ft" closed="false"> is probably a musical or liturgical term; here and in Psalms 81 and 84.</char></note> <verse eid="PSA 7:17"/></para>
 <chapter eid="PSA 7"/>
 <chapter number="8" style="c" sid="PSA 8"/>
+<para style="ms2">Psalm 8</para>
 <para style="s1">How Majestic Is Your Name!</para>
 <para style="d"><verse number="1" style="v" sid="PSA 8:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -294,6 +302,7 @@
 <para style="qd" vid="PSA 8:9">For the one directing. According to Muth-Labben. <verse eid="PSA 8:9"/></para>
 <chapter eid="PSA 8"/>
 <chapter number="9" style="c" sid="PSA 9"/>
+<para style="ms2">Psalm 9</para>
 <para style="s1">I Will Give Thanks to Yahweh</para>
 <para style="d"><verse number="1" style="v" sid="PSA 9:1"/>A Psalm of David.<note caller="+" style="f"><char style="fr" closed="false">9.1 </char><char style="ft" closed="false"> Psalms 9 and 10 together follow an acrostic pattern, each stanza beginning with the successive letters of the Hebrew alphabet. In the LXX they form one psalm.</char></note></para>
 <para style="b" />
@@ -351,6 +360,7 @@
 <para style="qr" vid="PSA 9:20"><char style="qs">Selah</char> <verse eid="PSA 9:20"/></para>
 <chapter eid="PSA 9"/>
 <chapter number="10" style="c" sid="PSA 10"/>
+<para style="ms2">Psalm 10</para>
 <para style="s1">The Perils of the Pilgrim</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 10:1"/>Why, O YHWH, do You stand far off? </para>
 <para style="q2" vid="PSA 10:1">Do You hide in times of distress? <verse eid="PSA 10:1"/></para>
@@ -404,6 +414,7 @@
 <para style="qd" vid="PSA 10:18">For the one directing. <verse eid="PSA 10:18"/></para>
 <chapter eid="PSA 10"/>
 <chapter number="11" style="c" sid="PSA 11"/>
+<para style="ms2">Psalm 11</para>
 <para style="s1">In Yahweh I Take Refuge</para>
 <para style="r">(Habakkuk 1:12–17)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 11:1"/>Of David.</para>
@@ -433,6 +444,7 @@
 <para style="qd" vid="PSA 11:7">For the one directing. According to Sheminith.<note caller="+" style="f"><char style="fr" closed="false">11.7 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Sheminith</char><char style="ft" closed="false"> is probably a musical term; here and in 1 Chronicles 15:21 and Psalm 6:1.</char></note> <verse eid="PSA 11:7"/></para>
 <chapter eid="PSA 11"/>
 <chapter number="12" style="c" sid="PSA 12"/>
+<para style="ms2">Psalm 12</para>
 <para style="s1">The Godly Are No More</para>
 <para style="d"><verse number="1" style="v" sid="PSA 12:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -461,6 +473,7 @@
 <para style="qd" vid="PSA 12:8">For the one directing. <verse eid="PSA 12:8"/></para>
 <chapter eid="PSA 12"/>
 <chapter number="13" style="c" sid="PSA 13"/>
+<para style="ms2">Psalm 13</para>
 <para style="s1">How Long, O LORD?</para>
 <para style="d"><verse number="1" style="v" sid="PSA 13:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -484,6 +497,7 @@
 <para style="qd" vid="PSA 13:6">For the one directing. <verse eid="PSA 13:6"/></para>
 <chapter eid="PSA 13"/>
 <chapter number="14" style="c" sid="PSA 14"/>
+<para style="ms2">Psalm 14</para>
 <para style="s1">The Fool Says There Is No God</para>
 <para style="r">(Psalm 53:1–6; Isaiah 59:1–17; Romans 3:9–20)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 14:1"/>Of David.</para>
@@ -518,6 +532,7 @@
 <para style="q2" vid="PSA 14:7">let Jacob rejoice; let Israel be glad! <verse eid="PSA 14:7"/></para>
 <chapter eid="PSA 14"/>
 <chapter number="15" style="c" sid="PSA 15"/>
+<para style="ms2">Psalm 15</para>
 <para style="s1">Who may Dwell on Your Holy Mountain?</para>
 <para style="d"><verse number="1" style="v" sid="PSA 15:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -540,6 +555,7 @@
 <para style="q2" vid="PSA 15:5">is not shaken forever. <verse eid="PSA 15:5"/></para>
 <chapter eid="PSA 15"/>
 <chapter number="16" style="c" sid="PSA 16"/>
+<para style="ms2">Psalm 16</para>
 <para style="s1">The Presence of Yahweh</para>
 <para style="r">(Acts 2:14–36)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 16:1"/>A Miktam<note caller="+" style="f"><char style="fr" closed="false">16.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Miktam</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalm 16 and Psalms 56–60.</char></note> of David.</para>
@@ -575,6 +591,7 @@
 <para style="q2" vid="PSA 16:11">pleasant <char style="add">things</char> <char style="add">are</char> at Your right hand forever. <verse eid="PSA 16:11"/></para>
 <chapter eid="PSA 16"/>
 <chapter number="17" style="c" sid="PSA 17"/>
+<para style="ms2">Psalm 17</para>
 <para style="s1">Hear My Righteous Plea</para>
 <para style="d"><verse number="1" style="v" sid="PSA 17:1"/>A Prayer of David.</para>
 <para style="b" />
@@ -629,6 +646,7 @@
 <para style="qd" vid="PSA 17:15">For the one directing. <verse eid="PSA 17:15"/></para>
 <chapter eid="PSA 17"/>
 <chapter number="18" style="c" sid="PSA 18"/>
+<para style="ms2">Psalm 18</para>
 <para style="s1">Yahweh Is My Rock</para>
 <para style="r">(2 Samuel 22:1–51)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 18:1"/>Of the servant of YHWH, David, who spoke to YHWH the words of this song on the day that YHWH snatched him from the hand of all his enemies, from the hand of Saul.</para>
@@ -767,6 +785,7 @@
 <para style="qd" vid="PSA 18:50">For the one directing. <verse eid="PSA 18:50"/></para>
 <chapter eid="PSA 18"/>
 <chapter number="19" style="c" sid="PSA 19"/>
+<para style="ms2">Psalm 19</para>
 <para style="s1">The Heavens Declare the Glory of God</para>
 <para style="d"><verse number="1" style="v" sid="PSA 19:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -820,6 +839,7 @@
 <para style="qd" vid="PSA 19:14">For the one directing. <verse eid="PSA 19:14"/></para>
 <chapter eid="PSA 19"/>
 <chapter number="20" style="c" sid="PSA 20"/>
+<para style="ms2">Psalm 20</para>
 <para style="s1">The Day of Trouble</para>
 <para style="d"><verse number="1" style="v" sid="PSA 20:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -849,6 +869,7 @@
 <para style="qd" vid="PSA 20:9">For the one directing. <verse eid="PSA 20:9"/></para>
 <chapter eid="PSA 20"/>
 <chapter number="21" style="c" sid="PSA 21"/>
+<para style="ms2">Psalm 21</para>
 <para style="s1">After the Battle</para>
 <para style="r">(Proverbs 21:1–31)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 21:1"/>A Psalm of David.</para>
@@ -892,6 +913,7 @@
 <para style="qd" vid="PSA 21:13">For the one directing. According to “The Doe of the Dawn.” <verse eid="PSA 21:13"/></para>
 <chapter eid="PSA 21"/>
 <chapter number="22" style="c" sid="PSA 22"/>
+<para style="ms2">Psalm 22</para>
 <para style="s1">The Psalm of the Cross</para>
 <para style="r">(Matthew 27:32–56; Mark 15:21–41; Luke 23:26–43; John 19:16–30)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 22:1"/>A Psalm of David.</para>
@@ -988,6 +1010,7 @@
 <para style="q2" vid="PSA 22:31">that which He has done! <verse eid="PSA 22:31"/></para>
 <chapter eid="PSA 22"/>
 <chapter number="23" style="c" sid="PSA 23"/>
+<para style="ms2">Psalm 23</para>
 <para style="s1">Yahweh Is My Shepherd</para>
 <para style="r">(Ezekiel 34:11–24; John 10:1–21)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 23:1"/>A Psalm of David.</para>
@@ -1013,6 +1036,7 @@
 <para style="q2" vid="PSA 23:6">for the length of days. <verse eid="PSA 23:6"/></para>
 <chapter eid="PSA 23"/>
 <chapter number="24" style="c" sid="PSA 24"/>
+<para style="ms2">Psalm 24</para>
 <para style="s1">The Earth Is Yahweh’s</para>
 <para style="d"><verse number="1" style="v" sid="PSA 24:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -1046,6 +1070,7 @@
 <para style="qr" vid="PSA 24:10"><char style="qs">Selah</char> <verse eid="PSA 24:10"/></para>
 <chapter eid="PSA 24"/>
 <chapter number="25" style="c" sid="PSA 25"/>
+<para style="ms2">Psalm 25</para>
 <para style="s1">To You I lift Up My Soul</para>
 <para style="d"><verse number="1" style="v" sid="PSA 25:1"/>of David.<note caller="+" style="f"><char style="fr" closed="false">25.1 </char><char style="ft" closed="false"> This psalm is an acrostic poem, each verse beginning with the successive letters of the Hebrew alphabet.</char></note></para>
 <para style="b" />
@@ -1105,6 +1130,7 @@
 <para style="q2" vid="PSA 25:22">from all his distress. <verse eid="PSA 25:22"/></para>
 <chapter eid="PSA 25"/>
 <chapter number="26" style="c" sid="PSA 26"/>
+<para style="ms2">Psalm 26</para>
 <para style="s1">Vindicate Me, O LORD</para>
 <para style="d"><verse number="1" style="v" sid="PSA 26:1"/>Of David.</para>
 <para style="b" />
@@ -1139,6 +1165,7 @@
 <para style="q2" vid="PSA 26:12">in the assemblies I will bless YHWH. <verse eid="PSA 26:12"/></para>
 <chapter eid="PSA 26"/>
 <chapter number="27" style="c" sid="PSA 27"/>
+<para style="ms2">Psalm 27</para>
 <para style="s1">Yahweh Is My Salvation</para>
 <para style="d"><verse number="1" style="v" sid="PSA 27:1"/>Of David.</para>
 <para style="b" />
@@ -1195,6 +1222,7 @@
 <para style="q1" vid="PSA 27:14">And wait for YHWH! <verse eid="PSA 27:14"/></para>
 <chapter eid="PSA 27"/>
 <chapter number="28" style="c" sid="PSA 28"/>
+<para style="ms2">Psalm 28</para>
 <para style="s1">Yahweh Is My Strength</para>
 <para style="d"><verse number="1" style="v" sid="PSA 28:1"/>Of David.</para>
 <para style="b" />
@@ -1232,6 +1260,7 @@
 <para style="q2" vid="PSA 28:9">and shepherd them and carry them, even to forever. <verse eid="PSA 28:9"/></para>
 <chapter eid="PSA 28"/>
 <chapter number="29" style="c" sid="PSA 29"/>
+<para style="ms2">Psalm 29</para>
 <para style="s1">Ascribe Glory to Yahweh</para>
 <para style="d"><verse number="1" style="v" sid="PSA 29:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -1264,6 +1293,7 @@
 <para style="q2" vid="PSA 29:11">YHWH blesses His people with peace. <verse eid="PSA 29:11"/></para>
 <chapter eid="PSA 29"/>
 <chapter number="30" style="c" sid="PSA 30"/>
+<para style="ms2">Psalm 30</para>
 <para style="s1">You Turned My Mourning into Dancing</para>
 <para style="d"><verse number="1" style="v" sid="PSA 30:1"/>A Psalm. A song for the dedication of the house of David.</para>
 <para style="b" />
@@ -1307,6 +1337,7 @@
 <para style="qd" vid="PSA 30:12">For the one directing. <verse eid="PSA 30:12"/></para>
 <chapter eid="PSA 30"/>
 <chapter number="31" style="c" sid="PSA 31"/>
+<para style="ms2">Psalm 31</para>
 <para style="s1">Into Your Hands I Commit My Spirit</para>
 <para style="r">(Luke 23:44–49)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 31:1"/>A Psalm of David.</para>
@@ -1393,6 +1424,7 @@
 <para style="q2" vid="PSA 31:24">all those waiting for YHWH. <verse eid="PSA 31:24"/></para>
 <chapter eid="PSA 31"/>
 <chapter number="32" style="c" sid="PSA 32"/>
+<para style="ms2">Psalm 32</para>
 <para style="s1">The Joy of Forgiveness</para>
 <para style="r">(Romans 4:1–12)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 32:1"/>Of David. A Maskil.<note caller="+" style="f"><char style="fr" closed="false">32.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note></para>
@@ -1436,6 +1468,7 @@
 <para style="q2" vid="PSA 32:11">and shout for joy, all upright of heart! <verse eid="PSA 32:11"/></para>
 <chapter eid="PSA 32"/>
 <chapter number="33" style="c" sid="PSA 33"/>
+<para style="ms2">Psalm 33</para>
 <para style="s1">Praise to the Creator</para>
 <para style="r">(Psalm 148:1–14)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 33:1"/>Give a ringing cry, O righteous ones, in YHWH! </para>
@@ -1490,6 +1523,7 @@
 <para style="q2" vid="PSA 33:22">as we do wait for You. <verse eid="PSA 33:22"/></para>
 <chapter eid="PSA 33"/>
 <chapter number="34" style="c" sid="PSA 34"/>
+<para style="ms2">Psalm 34</para>
 <para style="s1">Taste and See That Yahweh Is Good</para>
 <para style="r">(1 Samuel 21:8–15)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 34:1"/>Of David, in his changing his behavior before Abimelech,<note caller="+" style="f"><char style="fr" closed="false">34.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Abimelech</char><char style="ft" closed="false"> is another name for </char><char style="fq" closed="false">Achish</char><char style="ft" closed="false">; see 1 Samuel 21–29 and 1 Kings 2:39.</char></note> and he drove him off, and he went.<note caller="+" style="f"><char style="fr" closed="false">34.1 </char><char style="ft" closed="false"> This psalm is an acrostic poem, each verse beginning with the successive letters of the Hebrew alphabet.</char></note></para>
@@ -1546,6 +1580,7 @@
 <para style="q2" vid="PSA 34:22">and not any of those taking refuge in Him will be condemned. <verse eid="PSA 34:22"/></para>
 <chapter eid="PSA 34"/>
 <chapter number="35" style="c" sid="PSA 35"/>
+<para style="ms2">Psalm 35</para>
 <para style="s1">Contend with My Opponents, O LORD</para>
 <para style="d"><verse number="1" style="v" sid="PSA 35:1"/>Of David.</para>
 <para style="b" />
@@ -1635,6 +1670,7 @@
 <para style="qd" vid="PSA 35:28">For the one directing. <verse eid="PSA 35:28"/></para>
 <chapter eid="PSA 35"/>
 <chapter number="36" style="c" sid="PSA 36"/>
+<para style="ms2">Psalm 36</para>
 <para style="s1">The Transgression of the Wicked</para>
 <para style="d"><verse number="1" style="v" sid="PSA 36:1"/>Of the servant of YHWH, of David.</para>
 <para style="b" />
@@ -1671,6 +1707,7 @@
 <para style="q2" vid="PSA 36:12">They have been cast down, and are not able to rise. <verse eid="PSA 36:12"/></para>
 <chapter eid="PSA 36"/>
 <chapter number="37" style="c" sid="PSA 37"/>
+<para style="ms2">Psalm 37</para>
 <para style="s1">Delight Yourself in Yahweh</para>
 <para style="r">(1 Kings 2:1–9)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 37:1"/>Of David.<note caller="+" style="f"><char style="fr" closed="false">37.1 </char><char style="ft" closed="false"> This psalm is an acrostic poem, each stanza beginning with the successive letters of the Hebrew alphabet.</char></note></para>
@@ -1788,6 +1825,7 @@
 <para style="q2" vid="PSA 37:40">because they have taken refuge in Him. <verse eid="PSA 37:40"/></para>
 <chapter eid="PSA 37"/>
 <chapter number="38" style="c" sid="PSA 38"/>
+<para style="ms2">Psalm 38</para>
 <para style="s1">Do Not Rebuke Me in Your Anger</para>
 <para style="r">(Psalm 6:1–10)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 38:1"/>A Psalm of David, for remembrance.</para>
@@ -1848,6 +1886,7 @@
 <para style="qd" vid="PSA 38:22">To the one directing. For Jeduthun. <verse eid="PSA 38:22"/></para>
 <chapter eid="PSA 38"/>
 <chapter number="39" style="c" sid="PSA 39"/>
+<para style="ms2">Psalm 39</para>
 <para style="s1">I Will Watch My Ways</para>
 <para style="d"><verse number="1" style="v" sid="PSA 39:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -1901,6 +1940,7 @@
 <para style="qd" vid="PSA 39:13">For the one directing. <verse eid="PSA 39:13"/></para>
 <chapter eid="PSA 39"/>
 <chapter number="40" style="c" sid="PSA 40"/>
+<para style="ms2">Psalm 40</para>
 <para style="s1">I Waited Patiently for Yahweh</para>
 <para style="r">(Psalm 70:1–5; Hebrews 10:1–18)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 40:1"/>A Psalm of David.</para>
@@ -1972,6 +2012,7 @@
 <para style="qd" vid="PSA 40:17">For the one directing. <verse eid="PSA 40:17"/></para>
 <chapter eid="PSA 40"/>
 <chapter number="41" style="c" sid="PSA 41"/>
+<para style="ms2">Psalm 41</para>
 <para style="s1">Victory over Betrayal</para>
 <para style="r">(John 13:18–30)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 41:1"/>A Psalm of David.</para>
@@ -2019,6 +2060,7 @@
 <chapter number="42" style="c" sid="PSA 42"/>
 <para style="ms1">Book II</para>
 <para style="mr">(42–72)</para>
+<para style="ms2">Psalm 42</para>
 <para style="s1">As the Deer Pants for the Water</para>
 <para style="d"><verse number="1" style="v" sid="PSA 42:1"/>A Maskil of the sons of Korah.<note caller="+" style="f"><char style="fr" closed="false">42.1 </char><char style="ft" closed="false"> In many Hebrew manuscripts Psalms 42 and 43 constitute one psalm. </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note></para>
 <para style="b" />
@@ -2067,6 +2109,7 @@
 <para style="q2" vid="PSA 42:11">the salvation of my face, and my God. <verse eid="PSA 42:11"/></para>
 <chapter eid="PSA 42"/>
 <chapter number="43" style="c" sid="PSA 43"/>
+<para style="ms2">Psalm 43</para>
 <para style="s1">Send Out Your Light</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 43:1"/>Judge for me, O God, and plead my cause! </para>
 <para style="q2" vid="PSA 43:1">From a nation unfaithful, </para>
@@ -2093,6 +2136,7 @@
 <para style="qd" vid="PSA 43:5">For the one directing. <verse eid="PSA 43:5"/></para>
 <chapter eid="PSA 43"/>
 <chapter number="44" style="c" sid="PSA 44"/>
+<para style="ms2">Psalm 44</para>
 <para style="s1">Redeem Us, O God</para>
 <para style="r">(Romans 8:35–39)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 44:1"/>Of the sons of Korah. A Maskil.<note caller="+" style="f"><char style="fr" closed="false">44.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note></para>
@@ -2167,6 +2211,7 @@
 <para style="qd" vid="PSA 44:26">For the one directing. According to “The Lilies.” <verse eid="PSA 44:26"/></para>
 <chapter eid="PSA 44"/>
 <chapter number="45" style="c" sid="PSA 45"/>
+<para style="ms2">Psalm 45</para>
 <para style="s1">My Heart Is Stirred by a Noble Theme</para>
 <para style="r">(1 Kings 3:1–15; 2 Chronicles 1:1–13; Psalm 72:1–20)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 45:1"/>Of the sons of Korah. A Maskil.<note caller="+" style="f"><char style="fr" closed="false">45.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> A song of love.</para>
@@ -2219,6 +2264,7 @@
 <para style="qd" vid="PSA 45:17">For the one directing. Of the sons of Korah. According to Alamoth.<note caller="+" style="f"><char style="fr" closed="false">45.17 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Alamoth</char><char style="ft" closed="false"> is probably a musical or liturgical term; here and in 1 Chronicles 15:20.</char></note> <verse eid="PSA 45:17"/></para>
 <chapter eid="PSA 45"/>
 <chapter number="46" style="c" sid="PSA 46"/>
+<para style="ms2">Psalm 46</para>
 <para style="s1">God Is Our Refuge and Strength</para>
 <para style="r">(2 Kings 18:13–16; 2 Chronicles 32:1–8)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 46:1"/>A Song.</para>
@@ -2258,6 +2304,7 @@
 <para style="qd" vid="PSA 46:11">For the one directing. <verse eid="PSA 46:11"/></para>
 <chapter eid="PSA 46"/>
 <chapter number="47" style="c" sid="PSA 47"/>
+<para style="ms2">Psalm 47</para>
 <para style="s1">Clap Your Hands, All You Peoples</para>
 <para style="d"><verse number="1" style="v" sid="PSA 47:1"/>Of the sons of Korah. A Psalm.</para>
 <para style="b" />
@@ -2286,6 +2333,7 @@
 <para style="q2" vid="PSA 47:9"><char style="add">He is</char> greatly to be exalted. <verse eid="PSA 47:9"/></para>
 <chapter eid="PSA 47"/>
 <chapter number="48" style="c" sid="PSA 48"/>
+<para style="ms2">Psalm 48</para>
 <para style="s1">Broken Bondage</para>
 <para style="d"><verse number="1" style="v" sid="PSA 48:1"/>A song. A Psalm of the sons of Korah.</para>
 <para style="b" />
@@ -2333,6 +2381,7 @@
 <para style="qd" vid="PSA 48:14">For the one directing. <verse eid="PSA 48:14"/></para>
 <chapter eid="PSA 48"/>
 <chapter number="49" style="c" sid="PSA 49"/>
+<para style="ms2">Psalm 49</para>
 <para style="s1">The Evanescence of Wealth</para>
 <para style="r">(Ecclesiastes 5:8–20)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 49:1"/>Of the sons of Korah. A Psalm.</para>
@@ -2388,6 +2437,7 @@
 <para style="q2" vid="PSA 49:20">he is like the beasts that perish! <verse eid="PSA 49:20"/></para>
 <chapter eid="PSA 49"/>
 <chapter number="50" style="c" sid="PSA 50"/>
+<para style="ms2">Psalm 50</para>
 <para style="s1">The Mighty One Calls</para>
 <para style="d"><verse number="1" style="v" sid="PSA 50:1"/>A Psalm of Asaph.</para>
 <para style="b" />
@@ -2452,6 +2502,7 @@
 <para style="qd" vid="PSA 50:23">For the one directing. <verse eid="PSA 50:23"/></para>
 <chapter eid="PSA 50"/>
 <chapter number="51" style="c" sid="PSA 51"/>
+<para style="ms2">Psalm 51</para>
 <para style="s1">Create in Me a Clean Heart, O God</para>
 <para style="r">(2 Samuel 12:1–12)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 51:1"/>A Psalm of David, in the coming of Nathan the prophet to him after that he had gone in to Bathsheba.</para>
@@ -2509,6 +2560,7 @@
 <para style="qd" vid="PSA 51:19">For the one directing. <verse eid="PSA 51:19"/></para>
 <chapter eid="PSA 51"/>
 <chapter number="52" style="c" sid="PSA 52"/>
+<para style="ms2">Psalm 52</para>
 <para style="s1">Why Do You Boast of Evil?</para>
 <para style="r">(1 Samuel 22:6–23)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 52:1"/>A Maskil<note caller="+" style="f"><char style="fr" closed="false">52.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> of David, in the coming of Doeg the Edomite, when he announced to Saul and said to him, “David has gone to the house of Ahimelech.”</para>
@@ -2545,6 +2597,7 @@
 <para style="qd" vid="PSA 52:9">For the one directing. According to Mahalath.<note caller="+" style="f"><char style="fr" closed="false">52.9 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Mahalath</char><char style="ft" closed="false"> is probably a musical or liturgical term; see also Psalm 88:1.</char></note> <verse eid="PSA 52:9"/></para>
 <chapter eid="PSA 52"/>
 <chapter number="53" style="c" sid="PSA 53"/>
+<para style="ms2">Psalm 53</para>
 <para style="s1">The Fool Says There Is No God</para>
 <para style="r">(Psalm 14:1–7; Isaiah 59:1–17; Romans 3:9–20)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 53:1"/>A Maskil<note caller="+" style="f"><char style="fr" closed="false">53.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> of David.</para>
@@ -2583,6 +2636,7 @@
 <para style="qd" vid="PSA 53:6">For the one directing. With stringed instruments. <verse eid="PSA 53:6"/></para>
 <chapter eid="PSA 53"/>
 <chapter number="54" style="c" sid="PSA 54"/>
+<para style="ms2">Psalm 54</para>
 <para style="s1">Save Me by Your Name</para>
 <para style="r">(1 Samuel 23:7–29)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 54:1"/>A Maskil<note caller="+" style="f"><char style="fr" closed="false">54.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> of David, at the coming of the Ziphites, when they said to Saul, “Is not David hiding himself with us?”</para>
@@ -2607,6 +2661,7 @@
 <para style="qd" vid="PSA 54:7">For the one directing. With stringed instruments. <verse eid="PSA 54:7"/></para>
 <chapter eid="PSA 54"/>
 <chapter number="55" style="c" sid="PSA 55"/>
+<para style="ms2">Psalm 55</para>
 <para style="s1">Cast Your Burden upon Yahweh</para>
 <para style="r">(2 Samuel 17:15–29)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 55:1"/>A Maskil<note caller="+" style="f"><char style="fr" closed="false">55.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> of David.</para>
@@ -2683,6 +2738,7 @@
 <para style="qd" vid="PSA 55:23">For the one directing according to “A Dove of Distant Oaks.” <verse eid="PSA 55:23"/></para>
 <chapter eid="PSA 55"/>
 <chapter number="56" style="c" sid="PSA 56"/>
+<para style="ms2">Psalm 56</para>
 <para style="s1">Be Merciful to Me, O God</para>
 <para style="r">(1 Samuel 21:8–15)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 56:1"/>Of David. A Miktam<note caller="+" style="f"><char style="fr" closed="false">56.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Miktam</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 16 and 56–60.</char></note> in the seizing of him by the Philistines in Gath.</para>
@@ -2730,6 +2786,7 @@
 <para style="qd" vid="PSA 56:13">For the one directing. To “Do not Destroy.” <verse eid="PSA 56:13"/></para>
 <chapter eid="PSA 56"/>
 <chapter number="57" style="c" sid="PSA 57"/>
+<para style="ms2">Psalm 57</para>
 <para style="s1">In You My Soul Takes Refuge</para>
 <para style="r">(1 Samuel 22:1–5; Psalm 108:1–13; Psalm 142:1–7)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 57:1"/>Of David. A Miktam<note caller="+" style="f"><char style="fr" closed="false">57.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Miktam</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 16 and 56–60.</char></note> in his fleeing from the face of Saul in the cave.</para>
@@ -2774,6 +2831,7 @@
 <para style="qd" vid="PSA 57:11">For the one directing. “Do not Destroy.” <verse eid="PSA 57:11"/></para>
 <chapter eid="PSA 57"/>
 <chapter number="58" style="c" sid="PSA 58"/>
+<para style="ms2">Psalm 58</para>
 <para style="s1">God Judges the Earth</para>
 <para style="d"><verse number="1" style="v" sid="PSA 58:1"/>Of David. a Miktam.<note caller="+" style="f"><char style="fr" closed="false">58.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Miktam</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 16 and 56–60.</char></note></para>
 <para style="b" />
@@ -2813,6 +2871,7 @@
 <para style="qd" vid="PSA 58:11">For the one directing. “To Do not Destroy.” <verse eid="PSA 58:11"/></para>
 <chapter eid="PSA 58"/>
 <chapter number="59" style="c" sid="PSA 59"/>
+<para style="ms2">Psalm 59</para>
 <para style="s1">Deliver Me from My Enemies</para>
 <para style="r">(1 Samuel 19:1–24)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 59:1"/>Of David. a Miktam<note caller="+" style="f"><char style="fr" closed="false">59.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Miktam</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 16 and 56–60.</char></note> at the sending of men by Saul, when they watched the house in order to kill him.</para>
@@ -2875,6 +2934,7 @@
 <para style="qd" vid="PSA 59:17">For the one directing. According to “The Lily of the Covenant.” <verse eid="PSA 59:17"/></para>
 <chapter eid="PSA 59"/>
 <chapter number="60" style="c" sid="PSA 60"/>
+<para style="ms2">Psalm 60</para>
 <para style="s1">Victory with God</para>
 <para style="r">(2 Samuel 8:1–14; 1 Chronicles 18:1–13; Psalm 108:1–13)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 60:1"/>A Miktam<note caller="+" style="f"><char style="fr" closed="false">60.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Miktam</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 16 and 56–60.</char></note> of David for teaching, in his struggling with Aram-naharaim<note caller="+" style="f"><char style="fr" closed="false">60.1 </char><char style="ft" closed="false"> That is, Mesopotamia; </char><char style="fq" closed="false">Aram-naharaim</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Aram of the two rivers</char><char style="ft" closed="false">, likely the region between the Euphrates and Balih Rivers in northwestern Mesopotamia.</char></note> and with Aram-zobah,<note caller="+" style="f"><char style="fr" closed="false">60.1 </char><char style="ft" closed="false"> That is, the land northeast of Damascus</char></note> when Joab returned and struck Edom in the Valley of Salt—twelve thousand men.</para>
@@ -2918,6 +2978,7 @@
 <para style="qd" vid="PSA 60:12">For the one directing. On a stringed instrument. <verse eid="PSA 60:12"/></para>
 <chapter eid="PSA 60"/>
 <chapter number="61" style="c" sid="PSA 61"/>
+<para style="ms2">Psalm 61</para>
 <para style="s1">You Have Heard My Vows</para>
 <para style="d"><verse number="1" style="v" sid="PSA 61:1"/>Of David.</para>
 <para style="b" />
@@ -2947,6 +3008,7 @@
 <para style="qd" vid="PSA 61:8">For the one directing. According to Jeduthun. <verse eid="PSA 61:8"/></para>
 <chapter eid="PSA 61"/>
 <chapter number="62" style="c" sid="PSA 62"/>
+<para style="ms2">Psalm 62</para>
 <para style="s1">Waiting on God</para>
 <para style="d"><verse number="1" style="v" sid="PSA 62:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -2992,6 +3054,7 @@
 <para style="q2" vid="PSA 62:12">according to his work. <note caller="+" style="f"><char style="fr" closed="false">62.12 </char><char style="ft" closed="false"> Cited in Romans 2:6</char></note><verse eid="PSA 62:12"/></para>
 <chapter eid="PSA 62"/>
 <chapter number="63" style="c" sid="PSA 63"/>
+<para style="ms2">Psalm 63</para>
 <para style="s1">Thirsting for God</para>
 <para style="r">(2 Samuel 15:30–37)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 63:1"/>A Psalm of David, in his being in the wilderness of Judah.</para>
@@ -3029,6 +3092,7 @@
 <para style="qd" vid="PSA 63:11">For the one directing. <verse eid="PSA 63:11"/></para>
 <chapter eid="PSA 63"/>
 <chapter number="64" style="c" sid="PSA 64"/>
+<para style="ms2">Psalm 64</para>
 <para style="s1">The Hurtful Tongue</para>
 <para style="r">(James 3:1–12)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 64:1"/>A Psalm of David.</para>
@@ -3065,6 +3129,7 @@
 <para style="qd" vid="PSA 64:10">For the one directing. <verse eid="PSA 64:10"/></para>
 <chapter eid="PSA 64"/>
 <chapter number="65" style="c" sid="PSA 65"/>
+<para style="ms2">Psalm 65</para>
 <para style="s1">Praise Awaits God in Zion</para>
 <para style="d"><verse number="1" style="v" sid="PSA 65:1"/>A Psalm of David. A Song.</para>
 <para style="b" />
@@ -3108,6 +3173,7 @@
 <para style="qd" vid="PSA 65:13">For the one directing. <verse eid="PSA 65:13"/></para>
 <chapter eid="PSA 65"/>
 <chapter number="66" style="c" sid="PSA 66"/>
+<para style="ms2">Psalm 66</para>
 <para style="s1">Make a Joyful Noise</para>
 <para style="r">(Psalm 100:1–5)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 66:1"/>A Song. A Psalm.</para>
@@ -3168,6 +3234,7 @@
 <para style="qd" vid="PSA 66:20">For the one directing. On stringed instruments. <verse eid="PSA 66:20"/></para>
 <chapter eid="PSA 66"/>
 <chapter number="67" style="c" sid="PSA 67"/>
+<para style="ms2">Psalm 67</para>
 <para style="s1">May God Cause His Face to Shine upon Us</para>
 <para style="d"><verse number="1" style="v" sid="PSA 67:1"/>A Psalm. A Song.</para>
 <para style="b" />
@@ -3194,6 +3261,7 @@
 <para style="qd" vid="PSA 67:7">For the one directing. <verse eid="PSA 67:7"/></para>
 <chapter eid="PSA 67"/>
 <chapter number="68" style="c" sid="PSA 68"/>
+<para style="ms2">Psalm 68</para>
 <para style="s1">God’s Enemies Are Scattered</para>
 <para style="d"><verse number="1" style="v" sid="PSA 68:1"/>Of David. A Psalm. A Song.</para>
 <para style="b" />
@@ -3308,6 +3376,7 @@
 <para style="qd" vid="PSA 68:35">For the one directing. According to “The Lilies.” <verse eid="PSA 68:35"/></para>
 <chapter eid="PSA 68"/>
 <chapter number="69" style="c" sid="PSA 69"/>
+<para style="ms2">Psalm 69</para>
 <para style="s1">The Waters Are up to My Neck</para>
 <para style="d"><verse number="1" style="v" sid="PSA 69:1"/>Of David.</para>
 <para style="b" />
@@ -3413,6 +3482,7 @@
 <para style="qd" vid="PSA 69:36">For the one directing. <verse eid="PSA 69:36"/></para>
 <chapter eid="PSA 69"/>
 <chapter number="70" style="c" sid="PSA 70"/>
+<para style="ms2">Psalm 70</para>
 <para style="s1">Hurry, O LORD, to Help Me!</para>
 <para style="r">(Psalm 40:1–17; Psalm 141:1–10)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 70:1"/>Of David. For remembrance.</para>
@@ -3437,6 +3507,7 @@
 <para style="q2" vid="PSA 70:5">O YHWH—do not delay! <verse eid="PSA 70:5"/></para>
 <chapter eid="PSA 70"/>
 <chapter number="71" style="c" sid="PSA 71"/>
+<para style="ms2">Psalm 71</para>
 <para style="s1">Be My Rock of Refuge</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 71:1"/>In You, O YHWH, I take refuge; </para>
 <para style="q2" vid="PSA 71:1">let me not be put to shame forever! <verse eid="PSA 71:1"/></para>
@@ -3513,6 +3584,7 @@
 <para style="q2" vid="PSA 71:24">they are humiliated—those seeking my harm. <verse eid="PSA 71:24"/></para>
 <chapter eid="PSA 71"/>
 <chapter number="72" style="c" sid="PSA 72"/>
+<para style="ms2">Psalm 72</para>
 <para style="s1">Endow the King with Your Justice</para>
 <para style="r">(1 Kings 3:1–15; 2 Chronicles 1:1–13; Psalm 45:1–17)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 72:1"/>Of Solomon.</para>
@@ -3582,6 +3654,7 @@
 <chapter number="73" style="c" sid="PSA 73"/>
 <para style="ms1">Book III</para>
 <para style="mr">(73-89)</para>
+<para style="ms2">Psalm 73</para>
 <para style="s1">Surely God Is Good to Israel</para>
 <para style="d"><verse number="1" style="v" sid="PSA 73:1"/>A Psalm of Asaph.</para>
 <para style="b" />
@@ -3652,6 +3725,7 @@
 <para style="q2" vid="PSA 73:28">to recount all Your works. <verse eid="PSA 73:28"/></para>
 <chapter eid="PSA 73"/>
 <chapter number="74" style="c" sid="PSA 74"/>
+<para style="ms2">Psalm 74</para>
 <para style="s1">Why Have You Rejected Us Forever?</para>
 <para style="r">(Psalm 79:1–13; Jeremiah 52:1–11)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 74:1"/>A Maskil<note caller="+" style="f"><char style="fr" closed="false">74.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> of Asaph.</para>
@@ -3715,6 +3789,7 @@
 <para style="qd" vid="PSA 74:23">For the one directing: To “Do not Destroy.” <verse eid="PSA 74:23"/></para>
 <chapter eid="PSA 74"/>
 <chapter number="75" style="c" sid="PSA 75"/>
+<para style="ms2">Psalm 75</para>
 <para style="s1">God’s Righteous Judgment</para>
 <para style="r">(Romans 2:1–16)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 75:1"/>A Psalm of Asaph. A Song.</para>
@@ -3752,6 +3827,7 @@
 <para style="qd" vid="PSA 75:10">For the one directing. On stringed instruments. <verse eid="PSA 75:10"/></para>
 <chapter eid="PSA 75"/>
 <chapter number="76" style="c" sid="PSA 76"/>
+<para style="ms2">Psalm 76</para>
 <para style="s1">God’s name Is Great in Israel</para>
 <para style="d"><verse number="1" style="v" sid="PSA 76:1"/>A Psalm of Asaph. A Song.</para>
 <para style="b" />
@@ -3788,6 +3864,7 @@
 <para style="qd" vid="PSA 76:12">For the one directing. According to Jeduthun. <verse eid="PSA 76:12"/></para>
 <chapter eid="PSA 76"/>
 <chapter number="77" style="c" sid="PSA 77"/>
+<para style="ms2">Psalm 77</para>
 <para style="s1">In the Day of Trouble I Sought the Lord</para>
 <para style="d"><verse number="1" style="v" sid="PSA 77:1"/>Of Asaph. A Psalm.</para>
 <para style="b" />
@@ -3844,6 +3921,7 @@
 <para style="q2" vid="PSA 77:20">by the hand of Moses and Aaron. <verse eid="PSA 77:20"/></para>
 <chapter eid="PSA 77"/>
 <chapter number="78" style="c" sid="PSA 78"/>
+<para style="ms2">Psalm 78</para>
 <para style="s1">I Will Open My Mouth in Parables</para>
 <para style="r">(Matthew 13:34–35)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 78:1"/>A Maskil<note caller="+" style="f"><char style="fr" closed="false">78.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> of Asaph.</para>
@@ -4031,6 +4109,7 @@
 <para style="q2" vid="PSA 78:72">and by the skillfulness of his hands he guided them. <verse eid="PSA 78:72"/></para>
 <chapter eid="PSA 78"/>
 <chapter number="79" style="c" sid="PSA 79"/>
+<para style="ms2">Psalm 79</para>
 <para style="s1">A Prayer for Deliverance</para>
 <para style="r">(Psalm 74:1–23; Jeremiah 52:1–11)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 79:1"/>A Psalm of Asaph.</para>
@@ -4081,6 +4160,7 @@
 <para style="qd" vid="PSA 79:13">For the one directing. According to “Lilies.” <verse eid="PSA 79:13"/></para>
 <chapter eid="PSA 79"/>
 <chapter number="80" style="c" sid="PSA 80"/>
+<para style="ms2">Psalm 80</para>
 <para style="s1">Hear Us, O Shepherd of Israel</para>
 <para style="d"><verse number="1" style="v" sid="PSA 80:1"/>A Testimony. Of Asaph. A Psalm.</para>
 <para style="b" />
@@ -4137,6 +4217,7 @@
 <para style="qd" vid="PSA 80:19">For the one directing. According to Gittith.<note caller="+" style="f"><char style="fr" closed="false">80.19 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Gittith</char><char style="ft" closed="false"> is probably a musical or liturgical term; here and in Psalms 8 and 84.</char></note> <verse eid="PSA 80:19"/></para>
 <chapter eid="PSA 80"/>
 <chapter number="81" style="c" sid="PSA 81"/>
+<para style="ms2">Psalm 81</para>
 <para style="s1">Sing for Joy to God Our Strength</para>
 <para style="d"><verse number="1" style="v" sid="PSA 81:1"/>Of Asaph.</para>
 <para style="b" />
@@ -4181,6 +4262,7 @@
 <para style="q2" vid="PSA 81:16">and <char style="add">with</char> honey from the rock I would satisfy you.” <verse eid="PSA 81:16"/></para>
 <chapter eid="PSA 81"/>
 <chapter number="82" style="c" sid="PSA 82"/>
+<para style="ms2">Psalm 82</para>
 <para style="s1">God Presides in the Divine Assembly</para>
 <para style="d"><verse number="1" style="v" sid="PSA 82:1"/>A Psalm of Asaph.</para>
 <para style="b" />
@@ -4206,6 +4288,7 @@
 <para style="q2" vid="PSA 82:8">For You have an inheritance among all the nations. <verse eid="PSA 82:8"/></para>
 <chapter eid="PSA 82"/>
 <chapter number="83" style="c" sid="PSA 83"/>
+<para style="ms2">Psalm 83</para>
 <para style="s1">O God, Be Not Silent</para>
 <para style="d"><verse number="1" style="v" sid="PSA 83:1"/>A song. A Psalm of Asaph.</para>
 <para style="b" />
@@ -4254,6 +4337,7 @@
 <para style="qd" vid="PSA 83:18">For the one directing. According to Gittith.<note caller="+" style="f"><char style="fr" closed="false">83.18 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Gittith</char><char style="ft" closed="false"> is probably a musical or liturgical term; here and in Psalms 8 and 81.</char></note> <verse eid="PSA 83:18"/></para>
 <chapter eid="PSA 83"/>
 <chapter number="84" style="c" sid="PSA 84"/>
+<para style="ms2">Psalm 84</para>
 <para style="s1">Better Is One Day in Your Courts</para>
 <para style="r">(John 1:14–18)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 84:1"/>Of the sons of Korah. A Psalm.</para>
@@ -4300,6 +4384,7 @@
 <para style="qd" vid="PSA 84:12">For the one directing. <verse eid="PSA 84:12"/></para>
 <chapter eid="PSA 84"/>
 <chapter number="85" style="c" sid="PSA 85"/>
+<para style="ms2">Psalm 85</para>
 <para style="s1">You Showed Favor to Your Land</para>
 <para style="d"><verse number="1" style="v" sid="PSA 85:1"/>Of the sons of Korah a Psalm.</para>
 <para style="b" />
@@ -4336,6 +4421,7 @@
 <para style="q2" vid="PSA 85:13">to prepare the way of His steps. <verse eid="PSA 85:13"/></para>
 <chapter eid="PSA 85"/>
 <chapter number="86" style="c" sid="PSA 86"/>
+<para style="ms2">Psalm 86</para>
 <para style="s1">Tried but Trusting</para>
 <para style="d"><verse number="1" style="v" sid="PSA 86:1"/>A Prayer of David.</para>
 <para style="b" />
@@ -4386,6 +4472,7 @@
 <para style="q2" vid="PSA 86:17">For You, YHWH, have helped me and comforted me! <verse eid="PSA 86:17"/></para>
 <chapter eid="PSA 86"/>
 <chapter number="87" style="c" sid="PSA 87"/>
+<para style="ms2">Psalm 87</para>
 <para style="s1">Yahweh Loves the Gates of Zion</para>
 <para style="d"><verse number="1" style="v" sid="PSA 87:1"/>Of the sons of Korah. A Psalm. A song.</para>
 <para style="b" />
@@ -4414,6 +4501,7 @@
 <para style="qd" vid="PSA 87:7">A Song. A Psalm of the sons of Korah, for the one directing. According to Mahalath Leannoth.<note caller="+" style="f"><char style="fr" closed="false">87.7 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Mahalath Leannoth</char><char style="ft" closed="false"> is probably a musical or liturgical term; see also Psalm 53:1.</char></note> <verse eid="PSA 87:7"/></para>
 <chapter eid="PSA 87"/>
 <chapter number="88" style="c" sid="PSA 88"/>
+<para style="ms2">Psalm 88</para>
 <para style="s1">I Cry Out before You</para>
 <para style="d"><verse number="1" style="v" sid="PSA 88:1"/>A Maskil<note caller="+" style="f"><char style="fr" closed="false">88.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> of Heman the Ezrahite.</para>
 <para style="b" />
@@ -4465,6 +4553,7 @@
 <para style="q2" vid="PSA 88:18">my close acquaintance <char style="add">is</char> darkness. <verse eid="PSA 88:18"/></para>
 <chapter eid="PSA 88"/>
 <chapter number="89" style="c" sid="PSA 89"/>
+<para style="ms2">Psalm 89</para>
 <para style="s1">I Will Sing of His Love Forever</para>
 <para style="d"><verse number="1" style="v" sid="PSA 89:1"/>A Maskil<note caller="+" style="f"><char style="fr" closed="false">89.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> of Ethan the Ezrahite.</para>
 <para style="b" />
@@ -4597,6 +4686,7 @@
 <chapter number="90" style="c" sid="PSA 90"/>
 <para style="ms1">Book IV</para>
 <para style="mr">(90-106)</para>
+<para style="ms2">Psalm 90</para>
 <para style="s1">From Everlasting to Everlasting</para>
 <para style="d"><verse number="1" style="v" sid="PSA 90:1"/>A Prayer of Moses, the man of God.</para>
 <para style="b" />
@@ -4647,6 +4737,7 @@
 <para style="q2" vid="PSA 90:17">and the work of our hands establish! <verse eid="PSA 90:17"/></para>
 <chapter eid="PSA 90"/>
 <chapter number="91" style="c" sid="PSA 91"/>
+<para style="ms2">Psalm 91</para>
 <para style="s1">You Are My Refuge and My Fortress</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 91:1"/>The one sitting in the secret place of the Most High, </para>
 <para style="q2" vid="PSA 91:1">in the shade of Shaddai<note caller="+" style="f"><char style="fr" closed="false">91.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Shaddai</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">the Almighty</char></note> he will abide. <verse eid="PSA 91:1"/></para>
@@ -4690,6 +4781,7 @@
 <para style="q2" vid="PSA 91:16">and cause him to look on My salvation.” <verse eid="PSA 91:16"/></para>
 <chapter eid="PSA 91"/>
 <chapter number="92" style="c" sid="PSA 92"/>
+<para style="ms2">Psalm 92</para>
 <para style="s1">How Great Are Your Works!</para>
 <para style="d"><verse number="1" style="v" sid="PSA 92:1"/>A Psalm. A Song for the Sabbath day.</para>
 <para style="b" />
@@ -4730,6 +4822,7 @@
 <para style="q2" vid="PSA 92:15">and <char style="add">there is</char> no injustice in Him. <verse eid="PSA 92:15"/></para>
 <chapter eid="PSA 92"/>
 <chapter number="93" style="c" sid="PSA 93"/>
+<para style="ms2">Psalm 93</para>
 <para style="s1">Yahweh Reigns!</para>
 <para style="r">(Psalm 99:1–9)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 93:1"/>YHWH reigns! In majesty He is robed. </para>
@@ -4751,6 +4844,7 @@
 <para style="q2" vid="PSA 93:5">for the length of days. <verse eid="PSA 93:5"/></para>
 <chapter eid="PSA 93"/>
 <chapter number="94" style="c" sid="PSA 94"/>
+<para style="ms2">Psalm 94</para>
 <para style="s1">Yahweh Will Not Forget His People</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 94:1"/>God of vengeance, O YHWH, </para>
 <para style="q2" vid="PSA 94:1">O God of vengeance, shine forth! <verse eid="PSA 94:1"/></para>
@@ -4806,6 +4900,7 @@
 <para style="q2" vid="PSA 94:23">YHWH our God, will finish them off! <verse eid="PSA 94:23"/></para>
 <chapter eid="PSA 94"/>
 <chapter number="95" style="c" sid="PSA 95"/>
+<para style="ms2">Psalm 95</para>
 <para style="s1">Do Not Harden Your Hearts</para>
 <para style="r">(Hebrews 3:7–11)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 95:1"/>O come, let us sing out to YHWH; </para>
@@ -4839,6 +4934,7 @@
 <para style="q2" vid="PSA 95:11">“They shall not come into My rest!” <note caller="+" style="f"><char style="fr" closed="false">95.11 </char><char style="ft" closed="false"> Cited in Hebrews 3:7–11, Hebrews 4:3, and Hebrews 4:5</char></note><verse eid="PSA 95:11"/></para>
 <chapter eid="PSA 95"/>
 <chapter number="96" style="c" sid="PSA 96"/>
+<para style="ms2">Psalm 96</para>
 <para style="s1">Sing to Yahweh, All the Earth</para>
 <para style="r">(1 Chronicles 16:23–36)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 96:1"/>Sing to YHWH a new song; </para>
@@ -4878,6 +4974,7 @@
 <para style="q2" vid="PSA 96:13">and the peoples in His faithfulness. <verse eid="PSA 96:13"/></para>
 <chapter eid="PSA 96"/>
 <chapter number="97" style="c" sid="PSA 97"/>
+<para style="ms2">Psalm 97</para>
 <para style="s1">Let the Earth Rejoice</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 97:1"/>YHWH reigns, let the earth rejoice, </para>
 <para style="q2" vid="PSA 97:1">let the many shores be glad! <verse eid="PSA 97:1"/></para>
@@ -4912,6 +5009,7 @@
 <para style="q2" vid="PSA 97:12">and give thanks at the remembrance of His holiness! <verse eid="PSA 97:12"/></para>
 <chapter eid="PSA 97"/>
 <chapter number="98" style="c" sid="PSA 98"/>
+<para style="ms2">Psalm 98</para>
 <para style="s1">Sing to Yahweh a New Song</para>
 <para style="r">(Psalm 149:1–9; Isaiah 42:10–17)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 98:1"/>A Psalm.</para>
@@ -4944,6 +5042,7 @@
 <para style="q2" vid="PSA 98:9">and the peoples with uprightness! <verse eid="PSA 98:9"/></para>
 <chapter eid="PSA 98"/>
 <chapter number="99" style="c" sid="PSA 99"/>
+<para style="ms2">Psalm 99</para>
 <para style="s1">Yahweh Reigns!</para>
 <para style="r">(Psalm 93:1–5)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 99:1"/>YHWH reigns, </para>
@@ -4977,6 +5076,7 @@
 <para style="q2" vid="PSA 99:9">for holy <char style="add">is</char> YHWH our God! <verse eid="PSA 99:9"/></para>
 <chapter eid="PSA 99"/>
 <chapter number="100" style="c" sid="PSA 100"/>
+<para style="ms2">Psalm 100</para>
 <para style="s1">Make a Joyful Noise</para>
 <para style="r">(Psalm 66:1–20)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 100:1"/>A Psalm of thanksgiving.</para>
@@ -4998,6 +5098,7 @@
 <para style="q2" vid="PSA 100:5">and unto generation and generation His faithfulness. <verse eid="PSA 100:5"/></para>
 <chapter eid="PSA 100"/>
 <chapter number="101" style="c" sid="PSA 101"/>
+<para style="ms2">Psalm 101</para>
 <para style="s1">I Will Set No Worthless Thing before My Eyes</para>
 <para style="d"><verse number="1" style="v" sid="PSA 101:1"/>A Psalm. Of David.</para>
 <para style="b" />
@@ -5031,6 +5132,7 @@
 <para style="q2" vid="PSA 101:8">to cut off from the city of YHWH all workers of iniquity! <verse eid="PSA 101:8"/></para>
 <chapter eid="PSA 101"/>
 <chapter number="102" style="c" sid="PSA 102"/>
+<para style="ms2">Psalm 102</para>
 <para style="s1">The Prayer of the Afflicted</para>
 <para style="d"><verse number="1" style="v" sid="PSA 102:1"/>A Prayer of one afflicted, when he grows weak and pours out his complaint before YHWH.</para>
 <para style="b" />
@@ -5103,6 +5205,7 @@
 <para style="q2" vid="PSA 102:28">and their seed will be established before Your face.” <verse eid="PSA 102:28"/></para>
 <chapter eid="PSA 102"/>
 <chapter number="103" style="c" sid="PSA 103"/>
+<para style="ms2">Psalm 103</para>
 <para style="s1">Bless Yahweh, O My Soul</para>
 <para style="d"><verse number="1" style="v" sid="PSA 103:1"/>Of David.</para>
 <para style="b" />
@@ -5160,6 +5263,7 @@
 <para style="q1" vid="PSA 103:22">O my soul, bless YHWH! <verse eid="PSA 103:22"/></para>
 <chapter eid="PSA 103"/>
 <chapter number="104" style="c" sid="PSA 104"/>
+<para style="ms2">Psalm 104</para>
 <para style="s1">How Many Are Your Works, O LORD!</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 104:1"/>O my soul, bless YHWH! </para>
 <para style="b" />
@@ -5260,6 +5364,7 @@
 <para style="q1" vid="PSA 104:35">Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">104.35 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char></note> <verse eid="PSA 104:35"/></para>
 <chapter eid="PSA 104"/>
 <chapter number="105" style="c" sid="PSA 105"/>
+<para style="ms2">Psalm 105</para>
 <para style="s1">Tell of His Wonders</para>
 <para style="r">(1 Chronicles 16:7–22)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 105:1"/>Give thanks to YHWH; call on His name; </para>
@@ -5362,6 +5467,7 @@
 <para style="q1" vid="PSA 105:45">Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">105.45 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char></note> <verse eid="PSA 105:45"/></para>
 <chapter eid="PSA 105"/>
 <chapter number="106" style="c" sid="PSA 106"/>
+<para style="ms2">Psalm 106</para>
 <para style="s1">Give Thanks to Yahweh, for He Is Good</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 106:1"/>Hallelujah!<note caller="+" style="f"><char style="fr" closed="false">106.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelujah</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char><char style="ft" closed="false">; also in verse 48</char></note> </para>
 <para style="b" />
@@ -5494,6 +5600,7 @@
 <chapter number="107" style="c" sid="PSA 107"/>
 <para style="ms1">Book V.</para>
 <para style="mr">(107-150)</para>
+<para style="ms2">Psalm 107</para>
 <para style="s1">Thanksgiving for Deliverance</para>
 <para style="r">(Matthew 8:23–27; Mark 4:35–41; Luke 8:22–25)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 107:1"/>Give thanks to YHWH, for <char style="add">He is</char> good, </para>
@@ -5592,6 +5699,7 @@
 <para style="q2" vid="PSA 107:43">and they will consider the loving devotion of YHWH. <verse eid="PSA 107:43"/></para>
 <chapter eid="PSA 107"/>
 <chapter number="108" style="c" sid="PSA 108"/>
+<para style="ms2">Psalm 108</para>
 <para style="s1">Israel’s Kingdom Blessing</para>
 <para style="r">(Psalm 57:1–11; Psalm 60:1–12)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 108:1"/>A Song. A Psalm of David.</para>
@@ -5631,6 +5739,7 @@
 <para style="qd" vid="PSA 108:13">For the one directing. <verse eid="PSA 108:13"/></para>
 <chapter eid="PSA 108"/>
 <chapter number="109" style="c" sid="PSA 109"/>
+<para style="ms2">Psalm 109</para>
 <para style="s1">The Song of the Slandered</para>
 <para style="d"><verse number="1" style="v" sid="PSA 109:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -5708,6 +5817,7 @@
 <para style="q2" vid="PSA 109:31">to save <char style="add">him</char> from those judging his soul. <verse eid="PSA 109:31"/></para>
 <chapter eid="PSA 109"/>
 <chapter number="110" style="c" sid="PSA 110"/>
+<para style="ms2">Psalm 110</para>
 <para style="s1">God’s Faithful Messiah</para>
 <para style="r">(Genesis 14:17–24; Hebrews 5:1–10)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 110:1"/>A Psalm of David.</para>
@@ -5737,6 +5847,7 @@
 <para style="q2" vid="PSA 110:7">By this He will lift up the head. <verse eid="PSA 110:7"/></para>
 <chapter eid="PSA 110"/>
 <chapter number="111" style="c" sid="PSA 111"/>
+<para style="ms2">Psalm 111</para>
 <para style="s1">Majestic Is His Work</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 111:1"/>Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">111.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char><char style="ft" closed="false">. This psalm is an acrostic poem, each line beginning with the successive letters of the Hebrew alphabet.</char></note> </para>
 <para style="b" />
@@ -5768,6 +5879,7 @@
 <para style="q1" vid="PSA 111:10">May His praise be enduring forever! <verse eid="PSA 111:10"/></para>
 <chapter eid="PSA 111"/>
 <chapter number="112" style="c" sid="PSA 112"/>
+<para style="ms2">Psalm 112</para>
 <para style="s1">The Blessed Fear of Yahweh</para>
 <para style="r">(Psalm 128:1–6)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 112:1"/>Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">112.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char><char style="ft" closed="false">. This psalm is an acrostic poem, each line beginning with the successive letters of the Hebrew alphabet.</char></note> </para>
@@ -5798,6 +5910,7 @@
 <para style="q2" vid="PSA 112:10">the desire of the wicked ones will perish. <verse eid="PSA 112:10"/></para>
 <chapter eid="PSA 112"/>
 <chapter number="113" style="c" sid="PSA 113"/>
+<para style="ms2">Psalm 113</para>
 <para style="s1">Yahweh Exalts the Humble</para>
 <para style="r">(1 Samuel 1:1–8)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 113:1"/>Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">113.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char><char style="ft" closed="false">; also in verse 9</char></note> </para>
@@ -5826,6 +5939,7 @@
 <para style="q1" vid="PSA 113:9">Praise YAH! <verse eid="PSA 113:9"/></para>
 <chapter eid="PSA 113"/>
 <chapter number="114" style="c" sid="PSA 114"/>
+<para style="ms2">Psalm 114</para>
 <para style="s1">A Psalm of Exodus</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 114:1"/>In the going forth of Israel from Egypt, </para>
 <para style="q2" vid="PSA 114:1">the house of Jacob from a people speaking strangely, <verse eid="PSA 114:1"/></para>
@@ -5847,6 +5961,7 @@
 <para style="q2" vid="PSA 114:8">the flint into a spring of waters! <verse eid="PSA 114:8"/></para>
 <chapter eid="PSA 114"/>
 <chapter number="115" style="c" sid="PSA 115"/>
+<para style="ms2">Psalm 115</para>
 <para style="s1">To Your name Be the Glory</para>
 <para style="r">(Psalm 135:1–21)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 115:1"/>Not to us, O YHWH, not to us, </para>
@@ -5900,6 +6015,7 @@
 <para style="q1" vid="PSA 115:18">Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">115.18 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char></note> <verse eid="PSA 115:18"/></para>
 <chapter eid="PSA 115"/>
 <chapter number="116" style="c" sid="PSA 116"/>
+<para style="ms2">Psalm 116</para>
 <para style="s1">Yahweh Has Heard My Voice</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 116:1"/>I have loved because YHWH has heard </para>
 <para style="q2" vid="PSA 116:1">the voice of my supplications, <verse eid="PSA 116:1"/></para>
@@ -5951,6 +6067,7 @@
 <para style="q1" vid="PSA 116:19">Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">116.19 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char></note> <verse eid="PSA 116:19"/></para>
 <chapter eid="PSA 116"/>
 <chapter number="117" style="c" sid="PSA 117"/>
+<para style="ms2">Psalm 117</para>
 <para style="s1">Extol Him, All You Peoples</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 117:1"/>Praise YHWH, all you nations; </para>
 <para style="q2" vid="PSA 117:1">adore Him, all <char style="add">you</char> peoples!<note caller="+" style="f"><char style="fr" closed="false">117.1 </char><char style="ft" closed="false"> Cited in Romans 15:11</char></note> <verse eid="PSA 117:1"/></para>
@@ -5960,6 +6077,7 @@
 <para style="q1" vid="PSA 117:2">Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">117.2 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char></note> <verse eid="PSA 117:2"/></para>
 <chapter eid="PSA 117"/>
 <chapter number="118" style="c" sid="PSA 118"/>
+<para style="ms2">Psalm 118</para>
 <para style="s1">Yahweh Is on My Side</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 118:1"/>Give thanks to YHWH, for <char style="add">He is</char> good, for </para>
 <para style="q2" vid="PSA 118:1">His loving devotion <char style="add">is</char> forever! <verse eid="PSA 118:1"/></para>
@@ -6030,6 +6148,7 @@
 <para style="q2" vid="PSA 118:29">for His loving devotion <char style="add">is</char> forever! <verse eid="PSA 118:29"/></para>
 <chapter eid="PSA 118"/>
 <chapter number="119" style="c" sid="PSA 119"/>
+<para style="ms2">Psalm 119</para>
 <para style="s1">Your Word Is a Lamp to My Feet</para>
 <para style="qa">אALEPH</para>
 <para style="b" />
@@ -6447,6 +6566,7 @@
 <para style="q2" vid="PSA 119:176">for Your commandments I have not forgotten. <verse eid="PSA 119:176"/></para>
 <chapter eid="PSA 119"/>
 <chapter number="120" style="c" sid="PSA 120"/>
+<para style="ms2">Psalm 120</para>
 <para style="s1">In My Distress I Cried to Yahweh</para>
 <para style="d"><verse number="1" style="v" sid="PSA 120:1"/>A Song of the Ascents.</para>
 <para style="b" />
@@ -6469,6 +6589,7 @@
 <para style="q2" vid="PSA 120:7">and when I speak, they <char style="add">are</char> for war. <verse eid="PSA 120:7"/></para>
 <chapter eid="PSA 120"/>
 <chapter number="121" style="c" sid="PSA 121"/>
+<para style="ms2">Psalm 121</para>
 <para style="s1">I lift Up My Eyes to the Hills</para>
 <para style="d"><verse number="1" style="v" sid="PSA 121:1"/>A Song for the Ascents.</para>
 <para style="b" />
@@ -6493,6 +6614,7 @@
 <para style="q2" vid="PSA 121:8">from now even to forever. <verse eid="PSA 121:8"/></para>
 <chapter eid="PSA 121"/>
 <chapter number="122" style="c" sid="PSA 122"/>
+<para style="ms2">Psalm 122</para>
 <para style="s1">Pray for the Peace of Jerusalem</para>
 <para style="d"><verse number="1" style="v" sid="PSA 122:1"/>A Song of the Ascents. Of David.</para>
 <para style="b" />
@@ -6520,6 +6642,7 @@
 <para style="q2" vid="PSA 122:9">I will seek good for you. <verse eid="PSA 122:9"/></para>
 <chapter eid="PSA 122"/>
 <chapter number="123" style="c" sid="PSA 123"/>
+<para style="ms2">Psalm 123</para>
 <para style="s1">I lift Up My Eyes to You</para>
 <para style="d"><verse number="1" style="v" sid="PSA 123:1"/>A Song of the Ascents.</para>
 <para style="b" />
@@ -6538,6 +6661,7 @@
 <para style="q2" vid="PSA 123:4">with the contempt of the prideful ones. <verse eid="PSA 123:4"/></para>
 <chapter eid="PSA 123"/>
 <chapter number="124" style="c" sid="PSA 124"/>
+<para style="ms2">Psalm 124</para>
 <para style="s1">Our Help Is in the name of Yahweh</para>
 <para style="d"><verse number="1" style="v" sid="PSA 124:1"/>A Song of the Ascents. Of David.</para>
 <para style="b" />
@@ -6560,6 +6684,7 @@
 <para style="q2" vid="PSA 124:8">the Maker of the heavens and the earth. <verse eid="PSA 124:8"/></para>
 <chapter eid="PSA 124"/>
 <chapter number="125" style="c" sid="PSA 125"/>
+<para style="ms2">Psalm 125</para>
 <para style="s1">Yahweh Surrounds His People</para>
 <para style="d"><verse number="1" style="v" sid="PSA 125:1"/>A Song of the Ascents.</para>
 <para style="b" />
@@ -6580,6 +6705,7 @@
 <para style="q1" vid="PSA 125:5">Peace <char style="add">be</char> upon Israel! <verse eid="PSA 125:5"/></para>
 <chapter eid="PSA 125"/>
 <chapter number="126" style="c" sid="PSA 126"/>
+<para style="ms2">Psalm 126</para>
 <para style="s1">Zion’s Captives Restored</para>
 <para style="d"><verse number="1" style="v" sid="PSA 126:1"/>A Song of the Ascents.</para>
 <para style="b" />
@@ -6602,6 +6728,7 @@
 <para style="q2" vid="PSA 126:6">bearing his sheaves. <verse eid="PSA 126:6"/></para>
 <chapter eid="PSA 126"/>
 <chapter number="127" style="c" sid="PSA 127"/>
+<para style="ms2">Psalm 127</para>
 <para style="s1">Children Are a Heritage from Yahweh</para>
 <para style="d"><verse number="1" style="v" sid="PSA 127:1"/>A Song of the Ascents. Of Solomon.</para>
 <para style="b" />
@@ -6624,6 +6751,7 @@
 <para style="q2" vid="PSA 127:5">but he shall speak with the enemies at the gate. <verse eid="PSA 127:5"/></para>
 <chapter eid="PSA 127"/>
 <chapter number="128" style="c" sid="PSA 128"/>
+<para style="ms2">Psalm 128</para>
 <para style="s1">The Blessed Fear of Yahweh</para>
 <para style="r">(Psalm 112:1–10)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 128:1"/>A Song of the Ascents.</para>
@@ -6648,6 +6776,7 @@
 <para style="q1" vid="PSA 128:6">Peace <char style="add">be</char> upon Israel! <verse eid="PSA 128:6"/></para>
 <chapter eid="PSA 128"/>
 <chapter number="129" style="c" sid="PSA 129"/>
+<para style="ms2">Psalm 129</para>
 <para style="s1">The Cords of the Wicked</para>
 <para style="d"><verse number="1" style="v" sid="PSA 129:1"/>A Song of the Ascents.</para>
 <para style="b" />
@@ -6671,6 +6800,7 @@
 <para style="q2" vid="PSA 129:8">we bless you⁺ in the name of YHWH!” <verse eid="PSA 129:8"/></para>
 <chapter eid="PSA 129"/>
 <chapter number="130" style="c" sid="PSA 130"/>
+<para style="ms2">Psalm 130</para>
 <para style="s1">Out of the Depths</para>
 <para style="d"><verse number="1" style="v" sid="PSA 130:1"/>A Song of the Ascents.</para>
 <para style="b" />
@@ -6697,6 +6827,7 @@
 <para style="q2" vid="PSA 130:8">from all his iniquities. <verse eid="PSA 130:8"/></para>
 <chapter eid="PSA 130"/>
 <chapter number="131" style="c" sid="PSA 131"/>
+<para style="ms2">Psalm 131</para>
 <para style="s1">I Have Stilled My Soul</para>
 <para style="d"><verse number="1" style="v" sid="PSA 131:1"/>A Song of the Ascents. Of David.</para>
 <para style="b" />
@@ -6712,6 +6843,7 @@
 <para style="q2" vid="PSA 131:3">from now even to forever! <verse eid="PSA 131:3"/></para>
 <chapter eid="PSA 131"/>
 <chapter number="132" style="c" sid="PSA 132"/>
+<para style="ms2">Psalm 132</para>
 <para style="s1">Yahweh Has Chosen Zion</para>
 <para style="d"><verse number="1" style="v" sid="PSA 132:1"/>A Song of the Ascents.</para>
 <para style="b" />
@@ -6760,6 +6892,7 @@
 <para style="q2" vid="PSA 132:18">and upon him his diadem will shine.” <verse eid="PSA 132:18"/></para>
 <chapter eid="PSA 132"/>
 <chapter number="133" style="c" sid="PSA 133"/>
+<para style="ms2">Psalm 133</para>
 <para style="s1">How Pleasant to Live in Harmony!</para>
 <para style="r">(1 Corinthians 1:10–17; Ephesians 4:1–16)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 133:1"/>A Song of the Ascents. Of David.</para>
@@ -6776,6 +6909,7 @@
 <para style="q2" vid="PSA 133:3">life even to forever! <verse eid="PSA 133:3"/></para>
 <chapter eid="PSA 133"/>
 <chapter number="134" style="c" sid="PSA 134"/>
+<para style="ms2">Psalm 134</para>
 <para style="s1">Bless Yahweh, All You Servants</para>
 <para style="d"><verse number="1" style="v" sid="PSA 134:1"/>A Song of the Ascents.</para>
 <para style="b" />
@@ -6790,6 +6924,7 @@
 <para style="q2" vid="PSA 134:3">Maker of heavens and earth! <verse eid="PSA 134:3"/></para>
 <chapter eid="PSA 134"/>
 <chapter number="135" style="c" sid="PSA 135"/>
+<para style="ms2">Psalm 135</para>
 <para style="s1">Give Praise, O Servants of Yahweh</para>
 <para style="r">(Psalm 115:1–18)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 135:1"/>Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">135.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char><char style="ft" closed="false">; also in verses 3 and 21</char></note> </para>
@@ -6849,6 +6984,7 @@
 <para style="q1" vid="PSA 135:21">Praise YAH! <verse eid="PSA 135:21"/></para>
 <chapter eid="PSA 135"/>
 <chapter number="136" style="c" sid="PSA 136"/>
+<para style="ms2">Psalm 136</para>
 <para style="s1">His Loving Devotion Endures Forever</para>
 <para style="r">(2 Chronicles 7:1–3)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 136:1"/>Give thanks to YHWH, for <char style="add">He is</char> good, </para>
@@ -6905,6 +7041,7 @@
 <para style="qr" vid="PSA 136:26">for His loving devotion <char style="add">is</char> forever! <verse eid="PSA 136:26"/></para>
 <chapter eid="PSA 136"/>
 <chapter number="137" style="c" sid="PSA 137"/>
+<para style="ms2">Psalm 137</para>
 <para style="s1">By the Rivers of Babylon</para>
 <para style="r">(Ezekiel 1:1–3)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 137:1"/>By the rivers of Babylon, there we sat down </para>
@@ -6938,6 +7075,7 @@
 <para style="q2" vid="PSA 137:9">your infants against the rock! <verse eid="PSA 137:9"/></para>
 <chapter eid="PSA 137"/>
 <chapter number="138" style="c" sid="PSA 138"/>
+<para style="ms2">Psalm 138</para>
 <para style="s1">A Thankful Heart</para>
 <para style="d"><verse number="1" style="v" sid="PSA 138:1"/>Of David.</para>
 <para style="b" />
@@ -6972,6 +7110,7 @@
 <para style="qd" vid="PSA 138:8">For the one directing. <verse eid="PSA 138:8"/></para>
 <chapter eid="PSA 138"/>
 <chapter number="139" style="c" sid="PSA 139"/>
+<para style="ms2">Psalm 139</para>
 <para style="s1">You Have Searched Me and Known Me</para>
 <para style="d"><verse number="1" style="v" sid="PSA 139:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -7041,6 +7180,7 @@
 <para style="qd" vid="PSA 139:24">For the one directing. <verse eid="PSA 139:24"/></para>
 <chapter eid="PSA 139"/>
 <chapter number="140" style="c" sid="PSA 140"/>
+<para style="ms2">Psalm 140</para>
 <para style="s1">Rescue Me from Evil Men</para>
 <para style="d"><verse number="1" style="v" sid="PSA 140:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -7081,6 +7221,7 @@
 <para style="q2" vid="PSA 140:13">the upright will dwell with Your face. <verse eid="PSA 140:13"/></para>
 <chapter eid="PSA 140"/>
 <chapter number="141" style="c" sid="PSA 141"/>
+<para style="ms2">Psalm 141</para>
 <para style="s1">Come Quickly to Me</para>
 <para style="r">(Psalm 70:1–5)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 141:1"/>A Psalm of David.</para>
@@ -7117,6 +7258,7 @@
 <para style="q2" vid="PSA 141:10">until I pass over. <verse eid="PSA 141:10"/></para>
 <chapter eid="PSA 141"/>
 <chapter number="142" style="c" sid="PSA 142"/>
+<para style="ms2">Psalm 142</para>
 <para style="s1">I lift My Voice to Yahweh</para>
 <para style="r">(1 Samuel 22:1–5; Psalm 57:1–11)</para>
 <para style="d"><verse number="1" style="v" sid="PSA 142:1"/>A Maskil<note caller="+" style="f"><char style="fr" closed="false">142.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Maskil</char><char style="ft" closed="false"> is probably a musical or liturgical term; used for Psalms 32, 42, 44–45, 52–55, 74, 78, 88–89, and 142.</char></note> of David, in his being in the cave. A prayer.</para>
@@ -7148,6 +7290,7 @@
 <para style="q2" vid="PSA 142:7">for You deal bountifully with me. <verse eid="PSA 142:7"/></para>
 <chapter eid="PSA 142"/>
 <chapter number="143" style="c" sid="PSA 143"/>
+<para style="ms2">Psalm 143</para>
 <para style="s1">I Stretch Out My Hands to You</para>
 <para style="d"><verse number="1" style="v" sid="PSA 143:1"/>A Psalm of David.</para>
 <para style="b" />
@@ -7195,6 +7338,7 @@
 <para style="q2" vid="PSA 143:12">For I <char style="add">am</char> Your servant. <verse eid="PSA 143:12"/></para>
 <chapter eid="PSA 143"/>
 <chapter number="144" style="c" sid="PSA 144"/>
+<para style="ms2">Psalm 144</para>
 <para style="s1">Blessed Be Yahweh, My Rock</para>
 <para style="d"><verse number="1" style="v" sid="PSA 144:1"/>Of David.</para>
 <para style="b" />
@@ -7247,6 +7391,7 @@
 <para style="q2" vid="PSA 144:15">blessed <char style="add">are</char> the people for whom YHWH <char style="add">is</char> God! <verse eid="PSA 144:15"/></para>
 <chapter eid="PSA 144"/>
 <chapter number="145" style="c" sid="PSA 145"/>
+<para style="ms2">Psalm 145</para>
 <para style="s1">I Will Exalt You, My God and King</para>
 <para style="d"><verse number="1" style="v" sid="PSA 145:1"/>A Psalm of David.<note caller="+" style="f"><char style="fr" closed="false">145.1 </char><char style="ft" closed="false"> This psalm is an acrostic poem, each verse beginning with the successive letters of the Hebrew alphabet.</char></note></para>
 <para style="b" />
@@ -7301,6 +7446,7 @@
 <para style="q2" vid="PSA 145:21">forever and ever! <verse eid="PSA 145:21"/></para>
 <chapter eid="PSA 145"/>
 <chapter number="146" style="c" sid="PSA 146"/>
+<para style="ms2">Psalm 146</para>
 <para style="s1">Praise Yahweh, O My Soul</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 146:1"/>Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">146.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char><char style="ft" closed="false">; also in verse 10</char></note> </para>
 <para style="b" />
@@ -7335,6 +7481,7 @@
 <para style="q1" vid="PSA 146:10">Praise YAH! <verse eid="PSA 146:10"/></para>
 <chapter eid="PSA 146"/>
 <chapter number="147" style="c" sid="PSA 147"/>
+<para style="ms2">Psalm 147</para>
 <para style="s1">It Is Good to Sing Praises</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 147:1"/>Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">147.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char><char style="ft" closed="false">; also in verse 20</char></note> </para>
 <para style="b" />
@@ -7389,6 +7536,7 @@
 <para style="q1" vid="PSA 147:20">Praise YAH! <verse eid="PSA 147:20"/></para>
 <chapter eid="PSA 147"/>
 <chapter number="148" style="c" sid="PSA 148"/>
+<para style="ms2">Psalm 148</para>
 <para style="s1">Praise Yahweh from the Heavens</para>
 <para style="r">(Psalm 33:1–22)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 148:1"/>Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">148.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char><char style="ft" closed="false">; also in verse 14</char></note> </para>
@@ -7429,6 +7577,7 @@
 <para style="q1" vid="PSA 148:14">Praise YAH! <verse eid="PSA 148:14"/></para>
 <chapter eid="PSA 148"/>
 <chapter number="149" style="c" sid="PSA 149"/>
+<para style="ms2">Psalm 149</para>
 <para style="s1">Sing to Yahweh a New Song</para>
 <para style="r">(Psalm 98:1–9; Isaiah 42:10–17)</para>
 <para style="q1"><verse number="1" style="v" sid="PSA 149:1"/>Hallelu YAH!<note caller="+" style="f"><char style="fr" closed="false">149.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Hallelu YAH</char><char style="ft" closed="false"> means </char><char style="fq" closed="false">Praise YHWH</char><char style="ft" closed="false">; also in verse 9</char></note> </para>
@@ -7456,6 +7605,7 @@
 <para style="q1" vid="PSA 149:9">Praise YAH! <verse eid="PSA 149:9"/></para>
 <chapter eid="PSA 149"/>
 <chapter number="150" style="c" sid="PSA 150"/>
+<para style="ms2">Psalm 150</para>
 <para style="ms3">Benediction</para>
 <para style="mr">(150)</para>
 <para style="s1">Let Everything That Has Breath Praise Yahweh</para>

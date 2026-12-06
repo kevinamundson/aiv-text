@@ -50,7 +50,14 @@ html.ms-loaded .material-symbols-outlined{visibility:visible}
 .page-bar button .material-symbols-outlined{font-size:1.2rem}
 .panel-go .material-symbols-outlined{font-size:1rem}
 .panel-close .material-symbols-outlined,.set-close .material-symbols-outlined,.about-close .material-symbols-outlined,.toc-close .material-symbols-outlined,.fn-close .material-symbols-outlined{font-size:1.6rem}
+.continue-btn .material-symbols-outlined{font-size:1.25rem}
 body.index .readlink a .material-symbols-outlined,body.index .installlink a .material-symbols-outlined{font-size:1.15em}
+/* Continue to the next Psalm (Kevin 30 Nov): a call-to-action at the end of
+   each Psalm section, in the paged views on mobile and desktop alike. */
+.continue-btn{display:flex;align-items:center;justify-content:center;gap:.35rem;width:fit-content;margin:1.75rem auto 0;padding:.75rem 1.25rem;background:var(--accent);color:var(--surface);border:0;border-radius:.5rem;font:600 1rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.continue-btn:hover{filter:brightness(1.08)}
+.continue-btn:active{transform:scale(.97)}
+.continue-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Verse numbers hidden, not display:none: the sup keeps its layout position (zero-size)
    so #vN fragment links (panel search "Go to John 3:16") still scroll to the verse. */
 body.hide-vn .usfm-v{font-size:0;padding:0}
