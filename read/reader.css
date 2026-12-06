@@ -274,6 +274,7 @@ body.read-pages .toc-fab, body.read-split .toc-fab{display:grid}
   overflow-y:auto;overscroll-behavior:contain;padding:0 .8rem 2rem;font-size:.95rem;box-shadow:4px 0 18px rgba(0,0,0,.35);
   animation:slidein .22s ease}
 @keyframes slidein{from{transform:translateX(-100%)}to{transform:none}}
+.panel.panel-static{animation:none} /* restored-open: no slide-in on a page load that keeps the panel open */
 html,body{overflow-x:clip}
 body.panel-open{overflow:hidden}
 body.panel-open .page{transform:translateX(min(6rem,12vw))}
@@ -287,6 +288,7 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 @media (min-width:77.5rem){
   body.panel-open{overflow:auto;overflow-x:clip}
   body.panel-open header.bar{margin-left:18rem;width:calc(100% - 18rem)}
+  body.panel-open .bar-btn.menu{display:none} /* the menu is already open; the bar recentres around the remaining controls (Kevin 6 Dec) */
   body.panel-open .page{transform:translateX(9rem)}
   body.panel-open .scrim{display:none;pointer-events:none}
   /* Keep the chapter buttons in the visible width beside the panel. A plain
@@ -338,11 +340,12 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 .panel-switch-btn{flex:1;appearance:none;border:0;background:none;color:#d8c9a6;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.04em;padding:.45rem .3rem;border-radius:.4rem;cursor:pointer}
 .panel-switch-btn[aria-pressed="true"]{background:var(--gold);color:#1f1f1f}
 /* OT section heading: sits over the Old Testament column only, right-aligned like the
-   OT books, small enough to fit the longest title. The "|" that used to sit at the
-   centre line was removed, and the heading (and the NT book sharing its row) is
-   vertically centred in the row with equal space above and below (Kevin 6 Dec). */
+   OT books, small enough to fit the longest title. The "|" centre-line mark is gone
+   (Kevin 6 Dec). No extra padding is added: the row stays the same height as before,
+   and the title is vertically centred in that existing space so the gaps above and
+   below match the rest of the list. */
 .panel-sec-row{margin:0}
-.panel-sec-row .panel-cell{display:flex;flex-direction:column;justify-content:center;padding:.45rem 0}
+.panel-sec-row .panel-cell{display:flex;flex-direction:column;justify-content:center}
 .panel-sec-row .panel-cell.ot{align-items:flex-end}
 .panel-sec-row .panel-cell.nt{align-items:flex-start}
 .panel-sec-row .panel-cell a{padding:0}

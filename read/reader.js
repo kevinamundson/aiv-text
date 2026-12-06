@@ -348,6 +348,7 @@
     if (pop) pop.remove();
     if (openId && cells[openId]) { cells[openId].a.setAttribute("aria-expanded", "false"); cells[openId].cell.classList.remove("open"); }
     pop = null; openId = null; popSetView = null;
+    if (typeof savePanelState === "function") savePanelState();
   }
   /* ---- book selection area: chapters grid / ms1 headings list ---- */
   /* Bookmark / section-marker icon for the view toggle (Kevin 29 Nov):
@@ -548,6 +549,7 @@
     c.row.after(pop);
     c.a.setAttribute("aria-expanded", "true"); c.a.setAttribute("aria-controls", pop.id); c.cell.classList.add("open");
     openId = id;
+    if (typeof savePanelState === "function") savePanelState();
     if (focus) { var f = chaptersView.querySelector('[aria-current="page"]') || chaptersView.querySelector("a"); if (f) f.focus(); }
     var cur = chaptersView.querySelector('[aria-current="page"]');
     (cur || c.a).scrollIntoView({block: "nearest"});
@@ -602,7 +604,24 @@
   /* Desktop (1240px+): the panel docks beside the pane (Kevin 17 Nov) and
      must not block the text, top bar, or chapter buttons (Kevin 6 Dec). */
   var PANEL_DOCK_MQ = window.matchMedia("(min-width: 77.5rem)");
+  var PANEL_STATE_KEY = "aiv-panel";
   function panelIsDocked() { return PANEL_DOCK_MQ.matches; }
+  function loadPanelState() {
+    try {
+      var raw = sessionStorage.getItem(PANEL_STATE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || s.open !== true) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function savePanelState() {
+    if (!body.classList.contains("panel-open") || !panelIsDocked()) return;
+    try { sessionStorage.setItem(PANEL_STATE_KEY, JSON.stringify({open: true, book: openId || null})); } catch (e) {}
+  }
+  function clearPanelState() {
+    try { sessionStorage.removeItem(PANEL_STATE_KEY); } catch (e) {}
+  }
   function setPageInert(on) {
     document.querySelectorAll(".page, .fab").forEach(function (n) {
       if (on) n.setAttribute("inert", ""); else n.removeAttribute("inert");
@@ -616,27 +635,71 @@
     setPageInert(modal);
     panel.setAttribute("aria-modal", modal ? "true" : "false");
   }
-  function setOpen(open) {
+  /* opts.restore: reopen after a same-tab navigation; no slide-in, no focus
+     steal. opts.focus (default true unless restore) focuses the search box. */
+  function setOpen(open, opts) {
+    opts = opts || {};
+    var restore = !!opts.restore;
+    var wantFocus = opts.focus !== undefined ? !!opts.focus : !restore;
+    if (open && restore) panel.classList.add("panel-static");
+    else if (open) panel.classList.remove("panel-static");
     panel.hidden = !open;
     body.classList.toggle("panel-open", open);
     openers.forEach(function (o) { o.setAttribute("aria-expanded", String(open)); });
     syncPanelChrome();
     if (open) {
-      /* First visit / no stored panel expansion: leave every book collapsed.
-         The current book used to auto-expand on every open. There is still
-         no stored record of which book is open; if the user expands a book
-         during this page load, closeGrid/showGrid keep that in-memory state
-         when the panel is hidden and shown again. */
-      input.focus({ preventScroll: true });
-    } else if (lastFocus) lastFocus.focus({ preventScroll: true }); // keyboard position kept; no visible ring (reader.css)
+      /* First visit / no stored panel state: leave every book collapsed.
+         An explicit open focuses the search box. A restored open (desktop
+         navigation) keeps the stored expanded book and does not move focus. */
+      if (wantFocus) input.focus({ preventScroll: true });
+      savePanelState();
+    } else {
+      clearPanelState();
+      if (wantFocus && lastFocus) {
+        var back = lastFocus;
+        if (panelIsDocked() && back.classList && back.classList.contains("menu") && back.offsetParent === null) {
+          back = document.querySelector(".bar-title") || back;
+        }
+        back.focus({ preventScroll: true }); // keyboard position kept; no visible ring (reader.css)
+      }
+    }
   }
   if (PANEL_DOCK_MQ.addEventListener) PANEL_DOCK_MQ.addEventListener("change", syncPanelChrome);
   else if (PANEL_DOCK_MQ.addListener) PANEL_DOCK_MQ.addListener(syncPanelChrome);
   openers.forEach(function (o) {
-    o.addEventListener("click", function (e) { e.preventDefault(); lastFocus = o; setOpen(true); });
+    o.addEventListener("click", function (e) {
+      e.preventDefault();
+      lastFocus = o;
+      var isTitle = o.classList && o.classList.contains("bar-title");
+      if (isTitle && body.classList.contains("panel-open")) setOpen(false);
+      else if (body.classList.contains("panel-open") && o.dataset.open === "search") input.focus({ preventScroll: true });
+      else setOpen(true);
+    });
   });
   close.addEventListener("click", function () { setOpen(false); });
   scrim.addEventListener("click", function () { setOpen(false); });
+  /* Desktop: keep the panel open across in-site navigation. Below 1240px,
+     picking a chapter still dismisses the modal, so clear the stored state
+     before the new page loads. */
+  function notePanelNavigation() {
+    if (panelIsDocked() && body.classList.contains("panel-open")) savePanelState();
+    else clearPanelState();
+  }
+  panel.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("/read/") === -1) return;
+    notePanelNavigation();
+  });
+  form.addEventListener("submit", function (e) {
+    if (!go.hidden) notePanelNavigation();
+  });
+  var savedPanel = loadPanelState();
+  if (savedPanel && panelIsDocked()) {
+    setOpen(true, {restore: true});
+    if (savedPanel.book && (cells[savedPanel.book] || TANAKH_GROUPS[savedPanel.book])) showGrid(savedPanel.book, false);
+  }
   document.addEventListener("keydown", function (e) {
     /* Escape closes the footnote modal first, then the about or settings
        modal, then the table of contents, then the panel. fnModal/closeFootnote
@@ -647,7 +710,8 @@
     if (e.key === "Escape" && !setModal.hidden) { e.preventDefault(); closeSettings(); return; }
     if (e.key === "Escape" && !tocModal.hidden) { e.preventDefault(); closeToc(); return; }
     if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); setOpen(false); return; }
-    if (!panel.hidden || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    /* On desktop the panel stays open, so arrow-key chapter moves must still run. */
+    if ((!panel.hidden && !panelIsDocked()) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     /* In the paged reading modes the arrow keys turn pages, not chapters
        (Kevin 29 Nov). readMode/prevPage/nextPage are defined in the reading
