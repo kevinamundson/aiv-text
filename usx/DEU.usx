@@ -144,6 +144,7 @@
 <para style="li1"><verse number="19" style="v" sid="DEU 5:19"/>And you shall not steal.<note caller="+" style="f"><char style="fr" closed="false">5.19 </char><char style="ft" closed="false"> Cited in Matthew 19:18, Mark 10:19, Luke 18:20, and Romans 13:9</char></note> <verse eid="DEU 5:19"/></para>
 <para style="li1"><verse number="20" style="v" sid="DEU 5:20"/>And you shall not bear false witness against your neighbor.<note caller="+" style="f"><char style="fr" closed="false">5.20 </char><char style="ft" closed="false"> Cited in Matthew 19:18, Mark 10:19, and Luke 18:20</char></note> <verse eid="DEU 5:20"/></para>
 <para style="li1"><verse number="21" style="v" sid="DEU 5:21"/>And you shall not covet the wife of your neighbor, and you shall not covet the house of your neighbor, his field, and his manservant, and his maidservant, his ox, and his donkey, and anything that <char style="add">is</char> unto your neighbor.” <note caller="+" style="f"><char style="fr" closed="false">5.21 </char><char style="ft" closed="false"> Cited in Romans 7:7 and Romans 13:9</char></note><verse eid="DEU 5:21"/></para>
+<para style="b" />
 <para style="s1">Moses Intercedes for the People</para>
 <para style="r">(Exodus 20:18–21; Hebrews 12:18–29)</para>
 <para style="m"><verse number="22" style="v" sid="DEU 5:22"/>These words YHWH spoke to all your⁺ assembly in the mountain out of the midst of the fire, the cloud, and the thick darkness, in a loud voice. And He added no more. And He wrote them on two tablets of stone and gave them to me. <verse eid="DEU 5:22"/></para>
@@ -284,6 +285,7 @@
 <para style="li1"><verse number="5" style="v" sid="DEU 14:5"/>the deer, and the gazelle, and the roe deer, </para>
 <para style="li1" vid="DEU 14:5">and the wild goat, and the ibex, and the antelope, </para>
 <para style="li1" vid="DEU 14:5">and the mountain sheep. <verse eid="DEU 14:5"/></para>
+<para style="b" />
 <para style="m"><verse number="6" style="v" sid="DEU 14:6"/>And every animal dividing the hoof and having split the cleft into two hooves, bringing up the cud, among the animals, you⁺ may eat. <verse eid="DEU 14:6"/></para>
 <para style="p"><verse number="7" style="v" sid="DEU 14:7"/>Nevertheless, this you⁺ shall not eat of those bringing up the cud, and of those dividing the cloven hoof: </para>
 <para style="b" />
@@ -291,6 +293,7 @@
 <para style="li1" vid="DEU 14:7">and the hare, </para>
 <para style="li1" vid="DEU 14:7">and the rock badger,<note caller="+" style="f"><char style="fr" closed="false">14.7 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">the coney</char><char style="ft" closed="false"> or </char><char style="fq" closed="false">the hyrax</char></note> for they are bringing up the cud, and the hoof have not divided; they <char style="add">are</char> unclean for you⁺. <verse eid="DEU 14:7"/></para>
 <para style="li1"><verse number="8" style="v" sid="DEU 14:8"/>And the swine, for it is dividing the hoof and not <char style="add">bringing up</char> the cud. It <char style="add">is</char> unclean for you⁺. Their flesh you⁺ shall not eat, and their carcass you⁺ shall not touch. <verse eid="DEU 14:8"/></para>
+<para style="b" />
 <para style="m"><verse number="9" style="v" sid="DEU 14:9"/>This you⁺ may eat of all that <char style="add">are</char> in the waters: All that have fins and scales you⁺ may eat, <verse eid="DEU 14:9"/><verse number="10" style="v" sid="DEU 14:10"/>and whatever does not have fins and scales you⁺ shall not eat; it <char style="add">is</char> unclean for you⁺. <verse eid="DEU 14:10"/></para>
 <para style="p"><verse number="11" style="v" sid="DEU 14:11"/>All clean birds you⁺ may eat. <verse eid="DEU 14:11"/><verse number="12" style="v" sid="DEU 14:12"/>And these <char style="add">are</char> they of which you⁺ shall not eat: </para>
 <para style="b" />
@@ -302,6 +305,7 @@
 <para style="li1"><verse number="17" style="v" sid="DEU 14:17"/>and the desert owl, and the osprey, and the cormorant, <verse eid="DEU 14:17"/></para>
 <para style="li1"><verse number="18" style="v" sid="DEU 14:18"/>and the stork, and the heron after its kind, </para>
 <para style="li1" vid="DEU 14:18">and the hoopoe, and the bat. <verse eid="DEU 14:18"/></para>
+<para style="b" />
 <para style="m"><verse number="19" style="v" sid="DEU 14:19"/>And every swarming thing that flies is unclean for you⁺; they shall not be eaten. <verse eid="DEU 14:19"/><verse number="20" style="v" sid="DEU 14:20"/>All clean birds you⁺ may eat. <verse eid="DEU 14:20"/></para>
 <para style="p"><verse number="21" style="v" sid="DEU 14:21"/>You⁺ shall not eat of any carcass; you may give it to the sojourner who <char style="add">is</char> within your gates that he may eat it, or you may sell it to a foreigner. For you <char style="add">are</char> a holy people to YHWH your God. </para>
 <para style="p" vid="DEU 14:21">You shall not boil a young goat in the milk of its mother. <verse eid="DEU 14:21"/></para>
@@ -536,28 +540,51 @@
 <para style="p"><verse number="11" style="v" sid="DEU 27:11"/>And Moses commanded the people on that day, saying, <verse eid="DEU 27:11"/><verse number="12" style="v" sid="DEU 27:12"/>“These shall stand to bless the people on Mount Gerizim when you⁺ have passed over the Jordan: Simeon, and Levi, and Judah, and Issachar, and Joseph, and Benjamin. <verse eid="DEU 27:12"/><verse number="13" style="v" sid="DEU 27:13"/>And these shall stand to curse on Mount Ebal: Reuben, Gad, and Asher, and Zebulun, Dan, and Naphtali. <verse eid="DEU 27:13"/></para>
 <para style="p"><verse number="14" style="v" sid="DEU 27:14"/>And the Levites shall speak and say to every man of Israel in a loud voice: <verse eid="DEU 27:14"/></para>
 <para style="li1"><verse number="15" style="v" sid="DEU 27:15"/>‘Cursed is the man who makes a carved or molten image, an abomination to YHWH, the work of the hands of the craftsman, and sets <char style="add">it</char> up in secret.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:15">And all the people shall answer and say, ‘Amen.’ <verse eid="DEU 27:15"/></para>
+<para style="b" />
 <para style="li1"><verse number="16" style="v" sid="DEU 27:16"/>‘Cursed is he who dishonors his father or his mother.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:16">And all the people shall say, ‘Amen.’ <verse eid="DEU 27:16"/></para>
+<para style="b" />
 <para style="li1"><verse number="17" style="v" sid="DEU 27:17"/>‘Cursed is he who moves a border of his neighbor.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:17">And all the people shall say, ‘Amen.’ <verse eid="DEU 27:17"/></para>
+<para style="b" />
 <para style="li1"><verse number="18" style="v" sid="DEU 27:18"/>‘Cursed is he who causes a blind man to err in the road.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:18">And all the people shall say, ‘Amen.’ <verse eid="DEU 27:18"/></para>
+<para style="b" />
 <para style="li1"><verse number="19" style="v" sid="DEU 27:19"/>‘Cursed is he who withholds justice from the fatherless, the sojourner, and the widow.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:19">And all the people shall say, ‘Amen.’ <verse eid="DEU 27:19"/></para>
+<para style="b" />
 <para style="li1"><verse number="20" style="v" sid="DEU 27:20"/>‘Cursed is he who lies with the wife of his father, because he has uncovered the skirt of his father.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:20">And all the people shall say, ‘Amen.’ <note caller="+" style="f"><char style="fr" closed="false">27.20 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">uncovered the marriage bed of his father</char></note><verse eid="DEU 27:20"/></para>
+<para style="b" />
 <para style="li1"><verse number="21" style="v" sid="DEU 27:21"/>‘Cursed is he who lies with any kind of animal.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:21">And all the people shall say, ‘Amen.’ <verse eid="DEU 27:21"/></para>
+<para style="b" />
 <para style="li1"><verse number="22" style="v" sid="DEU 27:22"/>‘Cursed is he who lies with his sister, the daughter of his father or the daughter of his mother.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:22">And all the people shall say, ‘Amen.’ <verse eid="DEU 27:22"/></para>
+<para style="b" />
 <para style="li1"><verse number="23" style="v" sid="DEU 27:23"/>‘Cursed is he who lies with his mother-in-law.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:23">And all the people shall say, ‘Amen.’ <verse eid="DEU 27:23"/></para>
+<para style="b" />
 <para style="li1"><verse number="24" style="v" sid="DEU 27:24"/>‘Cursed is he who strikes down his neighbor in secret.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:24">And all the people shall say, ‘Amen.’ <verse eid="DEU 27:24"/></para>
+<para style="b" />
 <para style="li1"><verse number="25" style="v" sid="DEU 27:25"/>‘Cursed is he who takes a bribe to slay a soul of innocent blood.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:25">And all the people shall say, ‘Amen.’ <verse eid="DEU 27:25"/></para>
+<para style="b" />
 <para style="li1"><verse number="26" style="v" sid="DEU 27:26"/>‘Cursed is he who does not confirm the words of this law by doing it.’ </para>
+<para style="b" />
 <para style="qr" vid="DEU 27:26">And all the people shall say, ‘Amen.’ <note caller="+" style="f"><char style="fr" closed="false">27.26 </char><char style="ft" closed="false"> LXX </char><char style="fq" closed="false">Cursed is every man who does not continue in all the words of this law</char><char style="ft" closed="false">; cited in Galatians 3:10</char></note><verse eid="DEU 27:26"/></para>
 <chapter eid="DEU 27"/>
 <chapter number="28" style="c" sid="DEU 28"/>
@@ -578,6 +605,7 @@
 <para style="b" />
 <para style="q1"><verse number="6" style="v" sid="DEU 28:6"/>Blessed <char style="add">are</char> you in your coming in, </para>
 <para style="q2" vid="DEU 28:6">and blessed <char style="add">are</char> you in your going out. <verse eid="DEU 28:6"/></para>
+<para style="b" />
 <para style="m"><verse number="7" style="v" sid="DEU 28:7"/>YHWH will cause your enemies who rise against you to be defeated before your face; in one way they shall come out against you, and in seven ways they shall flee before you. <verse eid="DEU 28:7"/></para>
 <para style="p"><verse number="8" style="v" sid="DEU 28:8"/>YHWH will command with you the blessing in your barns and in every putting forth of your hand, and He will bless you in the land that YHWH your God is giving to you. <verse eid="DEU 28:8"/><verse number="9" style="v" sid="DEU 28:9"/>YHWH will establish you to Himself as a holy people, as He has sworn to you, if you keep the commandments of YHWH your God and walk in His ways. <verse eid="DEU 28:9"/><verse number="10" style="v" sid="DEU 28:10"/>And all the peoples of the earth shall see that the name of YHWH is called upon you, and they shall be afraid of you. <verse eid="DEU 28:10"/></para>
 <para style="p"><verse number="11" style="v" sid="DEU 28:11"/>And YHWH will make you abound in prosperity, in the fruit of your womb, and in the fruit of your livestock, and in the fruit of your ground, in the land that YHWH swore to your fathers to give to you. <verse eid="DEU 28:11"/></para>
@@ -599,6 +627,7 @@
 <para style="b" />
 <para style="q1"><verse number="19" style="v" sid="DEU 28:19"/>Cursed <char style="add">are</char> you in your coming in, </para>
 <para style="q2" vid="DEU 28:19">and cursed <char style="add">are</char> you in your going out. <verse eid="DEU 28:19"/></para>
+<para style="b" />
 <para style="m"><verse number="20" style="v" sid="DEU 28:20"/>YHWH will send on you the cursing, the confusion, and the rebuke, in every putting forth of your hand that you do, until you are destroyed and until you perish quickly, because of the wickedness of your doings in which you have forsaken Me. <verse eid="DEU 28:20"/></para>
 <para style="p"><verse number="21" style="v" sid="DEU 28:21"/>YHWH will make cling to you the plague, until He has consumed you from the land that you are going in to possess. <verse eid="DEU 28:21"/><verse number="22" style="v" sid="DEU 28:22"/>YHWH will strike you with consumption, and with fever, and with inflammation, and with severe burning fever, and with the sword,<note caller="+" style="f"><char style="fr" closed="false">28.22 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">drought</char></note> and with scorching, and with mildew; and they shall pursue you until you perish. <verse eid="DEU 28:22"/><verse number="23" style="v" sid="DEU 28:23"/>And your heavens that <char style="add">are</char> over your head shall be bronze, and the earth that <char style="add">is</char> under you iron. <verse eid="DEU 28:23"/></para>
 <para style="p"><verse number="24" style="v" sid="DEU 28:24"/>YHWH will give the rain of your land <char style="add">to be</char> dust and powder; from the heavens it shall come down on you, until you are destroyed. <verse eid="DEU 28:24"/></para>
@@ -633,6 +662,7 @@
 <para style="q2" vid="DEU 29:5">your⁺ garments have not worn out from you⁺, and your sandals have not worn out on your feet. <verse eid="DEU 29:5"/></para>
 <para style="q1"><verse number="6" style="v" sid="DEU 29:6"/>Bread you⁺ have not eaten, and wine and strong drink you⁺ have not drunk, </para>
 <para style="q2" vid="DEU 29:6">so that you⁺ may know that I <char style="add">am</char> YHWH your⁺ God. <verse eid="DEU 29:6"/></para>
+<para style="b" />
 <para style="m"><verse number="7" style="v" sid="DEU 29:7"/>And you⁺ came to this place, and Sihon king of Heshbon and Og king of Bashan came out against us to battle, and we conquered them. <verse eid="DEU 29:7"/><verse number="8" style="v" sid="DEU 29:8"/>And we took their land and gave it as an inheritance to the Reubenite, and to the Gadite, and to the half-tribe of the Manassite. <verse eid="DEU 29:8"/><verse number="9" style="v" sid="DEU 29:9"/>And you⁺ shall keep the words of this covenant and do them, so that in all that you⁺ do you⁺ may prosper. <verse eid="DEU 29:9"/></para>
 <para style="p"><verse number="10" style="v" sid="DEU 29:10"/>You⁺ stand today, all of you⁺, before the face of YHWH your⁺ God—your⁺ leaders of your⁺ tribes, and your⁺ elders, and your⁺ officers—all the men of Israel, <note caller="+" style="f"><char style="fr" closed="false">29.10 </char><char style="ft" closed="false"> LXX and Syriac; Hebrew </char><char style="fq" closed="false">your leaders, your tribes</char></note><verse eid="DEU 29:10"/><verse number="11" style="v" sid="DEU 29:11"/>your⁺ little ones, and your⁺ wives, and the sojourner who <char style="add">is</char> in the midst of your camp, from the one who cuts your wood to the one who draws your water— <verse eid="DEU 29:11"/><verse number="12" style="v" sid="DEU 29:12"/>that you may enter into the covenant of YHWH your God and into His oath, which YHWH your God makes with you today, <verse eid="DEU 29:12"/><verse number="13" style="v" sid="DEU 29:13"/>so that He may establish you today as a people unto Himself, and <char style="add">that</char> He may be unto you God, as He has spoken to you and as He has sworn to your fathers, to Abraham, to Isaac, and to Jacob. <verse eid="DEU 29:13"/></para>
 <para style="p"><verse number="14" style="v" sid="DEU 29:14"/>And not with you⁺ alone am I cutting this covenant and this oath, <verse eid="DEU 29:14"/><verse number="15" style="v" sid="DEU 29:15"/>but with those who are here with us today standing before the face of YHWH our God, and with him who <char style="add">is</char> not here with us today. <verse eid="DEU 29:15"/></para>
@@ -846,6 +876,7 @@
 <para style="q2" vid="DEU 32:43"><char style="add">and He will repay those who hate Him</char>,<note caller="+" style="f"><char style="fr" closed="false">32.43 </char><char style="ft" closed="false"> DSS and LXX; MT </char><char style="fq" closed="false">servants</char></note> </para>
 <para style="q1" vid="DEU 32:43">and He will provide atonement for His land—</para>
 <para style="q2" vid="DEU 32:43">His people. <note caller="+" style="f"><char style="fr" closed="false">32.43 </char><char style="ft" closed="false"> LXX and Vulgate; MT lacks </char><char style="fq" closed="false">and He will repay those who hate Him</char></note><verse eid="DEU 32:43"/></para>
+<para style="b" />
 <para style="m"><verse number="44" style="v" sid="DEU 32:44"/>And Moses came and spoke all the words of this song in the ears of the people—he and Joshua<note caller="+" style="f"><char style="fr" closed="false">32.44 </char><char style="ft" closed="false"> LXX, Syriac, and Vulgate; Hebrew </char><char style="fq" closed="false">Hoshea</char><char style="ft" closed="false">, a variant of </char><char style="fq" closed="false">Joshua</char></note> son of Nun. <verse eid="DEU 32:44"/><verse number="45" style="v" sid="DEU 32:45"/>And Moses finished speaking all these words to all Israel, <verse eid="DEU 32:45"/><verse number="46" style="v" sid="DEU 32:46"/>and He said to them, “Set your⁺ hearts on all the words that I testify among you⁺ today, which you⁺ shall command your⁺ sons to be careful to do—all the words of this law. <verse eid="DEU 32:46"/><verse number="47" style="v" sid="DEU 32:47"/>For it <char style="add">is</char> not a futile thing for you⁺, because it <char style="add">is</char> your⁺ life, and by this word you⁺ shall prolong days in the land that there you⁺ are passing over the Jordan to possess it.” <verse eid="DEU 32:47"/></para>
 <para style="s1">Moses’ Death Foretold</para>
 <para style="p"><verse number="48" style="v" sid="DEU 32:48"/>And YHWH spoke to Moses this same day, saying, <verse eid="DEU 32:48"/><verse number="49" style="v" sid="DEU 32:49"/>“Go up into this mountain of the Abarim, Mount Nebo, which <char style="add">is</char> in the land of Moab, which <char style="add">is</char> across from Jericho, and view the land of Canaan, which I give to the sons of Israel as a possession. <verse eid="DEU 32:49"/></para>
@@ -873,12 +904,14 @@
 <para style="b" />
 <para style="q1"><verse number="6" style="v" sid="DEU 33:6"/>Let Reuben live and not die, </para>
 <para style="q2" vid="DEU 33:6">and let his men be numerable.” <verse eid="DEU 33:6"/></para>
+<para style="b" />
 <para style="m"><verse number="7" style="v" sid="DEU 33:7"/>And this <char style="add">is</char> for Judah; and he said, </para>
 <para style="b" />
 <para style="q1" vid="DEU 33:7">“Hear, O YHWH, the voice of Judah, </para>
 <para style="q2" vid="DEU 33:7">and to his people bring him; </para>
 <para style="q1" vid="DEU 33:7">let his hands be sufficient for him, </para>
 <para style="q2" vid="DEU 33:7">and may You be a help against his enemies.” <verse eid="DEU 33:7"/></para>
+<para style="b" />
 <para style="m"><verse number="8" style="v" sid="DEU 33:8"/>And of Levi he said, </para>
 <para style="b" />
 <para style="q1" vid="DEU 33:8">“Your Thummim <char style="add">are unto Levi</char><note caller="+" style="f"><char style="fr" closed="false">33.8 </char><char style="ft" closed="false"> DSS and LXX; MT does not include </char><char style="fq" closed="false">are unto Levi</char><char style="ft" closed="false">; literally </char><char style="fq" closed="false">Let Your Perfections and Your Lights be to Your godly one</char><char style="ft" closed="false">.</char></note> </para>
@@ -899,12 +932,14 @@
 <para style="q2" vid="DEU 33:11">and the work of his hands accept. </para>
 <para style="q1" vid="DEU 33:11">Smash the loins of those who rise against him, </para>
 <para style="q2" vid="DEU 33:11">and of those who hate him, that they rise <char style="add">not</char> again.” <verse eid="DEU 33:11"/></para>
+<para style="b" />
 <para style="m"><verse number="12" style="v" sid="DEU 33:12"/>Of Benjamin he said, </para>
 <para style="b" />
 <para style="q1" vid="DEU 33:12">“The beloved of YHWH </para>
 <para style="q2" vid="DEU 33:12">shall dwell in safety in Him, </para>
 <para style="q1" vid="DEU 33:12">covering him all the day, </para>
 <para style="q2" vid="DEU 33:12">and between His shoulders He rests.” <verse eid="DEU 33:12"/></para>
+<para style="b" />
 <para style="m"><verse number="13" style="v" sid="DEU 33:13"/>And of Joseph he said, </para>
 <para style="b" />
 <para style="q1" vid="DEU 33:13">“Blessed of YHWH <char style="add">is</char> his land </para>
@@ -924,6 +959,7 @@
 <para style="q2" vid="DEU 33:17">to the ends of the earth. </para>
 <para style="q1" vid="DEU 33:17">And they <char style="add">are</char> the myriads of Ephraim, </para>
 <para style="q2" vid="DEU 33:17">and they <char style="add">are</char> the thousands of Manasseh.” <verse eid="DEU 33:17"/></para>
+<para style="b" />
 <para style="m"><verse number="18" style="v" sid="DEU 33:18"/>And of Zebulun he said, </para>
 <para style="b" />
 <para style="q1" vid="DEU 33:18">“Rejoice, Zebulun, in your going out, </para>
@@ -932,6 +968,7 @@
 <para style="q2" vid="DEU 33:19">there they shall offer sacrifices of righteousness. </para>
 <para style="q1" vid="DEU 33:19">For they suckle the abundance of the seas, </para>
 <para style="q2" vid="DEU 33:19">and of treasures hidden in the sand.” <verse eid="DEU 33:19"/></para>
+<para style="b" />
 <para style="m"><verse number="20" style="v" sid="DEU 33:20"/>And of Gad he said, </para>
 <para style="b" />
 <para style="q1" vid="DEU 33:20">“Blessed <char style="add">is</char> he who enlarges Gad; </para>
@@ -943,16 +980,19 @@
 <para style="q1" vid="DEU 33:21">and He came <char style="add">with</char> the heads of the people. </para>
 <para style="q2" vid="DEU 33:21">The justice of YHWH He administered, </para>
 <para style="q2" vid="DEU 33:21">and His ordinances with Israel.” <verse eid="DEU 33:21"/></para>
+<para style="b" />
 <para style="m"><verse number="22" style="v" sid="DEU 33:22"/>And of Dan he said, </para>
 <para style="b" />
 <para style="q1" vid="DEU 33:22">“Dan <char style="add">is</char> a whelp of a lion; </para>
 <para style="q2" vid="DEU 33:22">He shall leap from Bashan.” <verse eid="DEU 33:22"/></para>
+<para style="b" />
 <para style="m"><verse number="23" style="v" sid="DEU 33:23"/>And of Naphtali he said, </para>
 <para style="b" />
 <para style="q1" vid="DEU 33:23">“Naphtali is satisfied with favor, </para>
 <para style="q2" vid="DEU 33:23">and full of the blessing of YHWH, </para>
 <para style="q1" vid="DEU 33:23">of the sea and the south<note caller="+" style="f"><char style="fr" closed="false">33.23 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">the west</char></note> </para>
 <para style="q2" vid="DEU 33:23">he shall take possession.” <verse eid="DEU 33:23"/></para>
+<para style="b" />
 <para style="m"><verse number="24" style="v" sid="DEU 33:24"/>And of Asher he said, </para>
 <para style="b" />
 <para style="q1" vid="DEU 33:24">“Most blessed of sons <char style="add">is</char> Asher; </para>
