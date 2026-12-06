@@ -9,7 +9,12 @@ Rules (insert a <para style="b" /> blank line):
      `p`"; this generalises to "followed by non-poetry" so that the
      Genesis 9:25 example works -- there the next para after the 9:25
      poetry is the s1 heading "Shem's Blessing and Noah's Death", not a
-     `p`, and Kevin still wants a break after 9:25.)
+     `p`, and Kevin still wants a break after 9:25.) The "next para" is
+     found by reading past any sN/msN headings (Kevin 6 Dec): headings
+     can be hidden in the reader, so the break is decided by the next
+     content line the reader will actually show, and the break itself
+     goes immediately after the poetry (before any headings) so it
+     survives heading-hiding.
   4. After the final `li...` para of a list sequence, when the next para
      is not itself an `li...` para.
 
@@ -34,6 +39,7 @@ import re
 import sys
 
 POETRY = {"q", "q1", "q2", "q3", "q4", "qr", "qc", "qm", "qs"}
+HEADING = {"s1", "s2", "s3", "s4", "ms1", "ms2", "ms3", "ms4"}
 LI_RE = re.compile(r"^li\d?$")
 PARA_RE = re.compile(r'^<para style="([^"]+)"')
 CH_RE = re.compile(r'^<chapter number="(\d+)"')
@@ -77,9 +83,19 @@ def analyse(path, book, include_psa_d):
             if same_prev and prev[1] != "b" and prev[0] not in insert_after:
                 insert_after.add(prev[0])
                 counts["before_qd"] += 1
-        # 3. after a poetry block (next para is not poetry)
+        # 3. after a poetry block. Read past sN/msN headings to the next
+        #    content line (Kevin 6 Dec): headings can be hidden in the
+        #    reader, so the break must be decided by what the reader will
+        #    actually show next, not by a heading that may not display.
+        #    The break itself still goes immediately after the poetry
+        #    (before any headings) so it survives heading-hiding.
         if style in POETRY:
-            if same_next and nxt[1] not in POETRY and nxt[1] != "b" and li not in insert_after:
+            k = j + 1
+            while k < len(paras) and paras[k][1] in HEADING and paras[k][2] == ch:
+                k += 1
+            eff = paras[k] if k < len(paras) else None
+            if (eff is not None and eff[2] == ch and eff[1] not in POETRY
+                    and eff[1] != "b" and li not in insert_after):
                 insert_after.add(li)
                 counts["after_poetry"] += 1
         # 4. after the final li of a sequence
