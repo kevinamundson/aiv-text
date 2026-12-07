@@ -1234,7 +1234,7 @@
     var key = bookId + "/" + ch;
     var hit = chapterCache[key];
     if (hit && Date.now() - hit.t < CHAPTER_TTL) return hit.p;
-    var p = fetch("/read/" + bookId + "/" + ch + ".html", {credentials: "same-origin"})
+    var p = fetch("/read/" + bookId + "/" + ch, {credentials: "same-origin"}) /* the clean address, which Pages serves directly (".html" costs a redirect) */
       .then(function (r) { if (!r.ok) throw new Error("chapter " + ch + " failed"); return r.text(); })
       .then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
     chapterCache[key] = {t: Date.now(), p: p};
