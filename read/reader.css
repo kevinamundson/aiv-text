@@ -143,6 +143,7 @@ main.text p.usfm-d{margin-top:calc(2 * .3333em);margin-bottom:calc(2 * .3333em)}
    'd' rides on the blank-line (b) that follows it in the USX (PR #66) — the
    rule hiding that b was removed, so it shows. No margin added here. */
 main.text p.usfm-d{font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-style:normal;font-variant-caps:normal;text-transform:uppercase;text-align:left;font-size:.88em;letter-spacing:.14em;line-height:1.6em}
+main.text p.usfm-d .usfm-nd{font-size:1.1364em;text-decoration:none} /* Name of God in a superscript at full 1em: 1.1364em of the .88em superscript (Kevin Dec 7) */
 /* Postscript (qd) — Kevin 6 Dec 2026 (corrected): Vollkorn, left-aligned,
    uppercase, .88em, letter-spacing .14em, line-height 1.6em. Overrides the
    generated stylesheet's Vollkorn SC / lowercase for qd. The line break is
