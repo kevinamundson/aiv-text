@@ -597,7 +597,7 @@
     } else go.hidden = true;
   }
   input.addEventListener("input", filter);
-  form.addEventListener("submit", function (e) { e.preventDefault(); if (!go.hidden) location.href = go.href; });
+  form.addEventListener("submit", function (e) { e.preventDefault(); if (!go.hidden) navTo(go.href); });
 
   /* ---- open / close ---- */
   var openers = document.querySelectorAll("[data-open]"), lastFocus = null;
@@ -721,7 +721,7 @@
       if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); nextPage(); return; }
     }
     var a = e.key === "ArrowLeft" ? document.querySelector(".fab.prev") : e.key === "ArrowRight" ? document.querySelector(".fab.next") : null;
-    if (a) { e.preventDefault(); location.href = a.href; }
+    if (a) { e.preventDefault(); navTo(a.href); }
   });
   /* keep keyboard focus inside the open panel on mobile / overlay widths;
      on desktop the panel is not modal, so Tab can leave it for the page. */
@@ -1226,14 +1226,31 @@
     if (typeof refreshTocSelect === "function") refreshTocSelect();
   }
   var chapterCache = {};
+  /* Fetched chapters are reused for a few minutes (the section view and the
+     client-side chapter navigation share them); a failed fetch is dropped so
+     the next try asks the network again. */
+  var CHAPTER_TTL = 5 * 60 * 1000;
   function fetchChapterDoc(bookId, ch) {
     var key = bookId + "/" + ch;
-    if (chapterCache[key]) return chapterCache[key];
+    var hit = chapterCache[key];
+    if (hit && Date.now() - hit.t < CHAPTER_TTL) return hit.p;
     var p = fetch("/read/" + bookId + "/" + ch + ".html", {credentials: "same-origin"})
       .then(function (r) { if (!r.ok) throw new Error("chapter " + ch + " failed"); return r.text(); })
       .then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
-    chapterCache[key] = p;
+    chapterCache[key] = {t: Date.now(), p: p};
+    p.catch(function () { if (chapterCache[key] && chapterCache[key].p === p) delete chapterCache[key]; });
     return p;
+  }
+  /* head: title, description, social tags and USX alternate link follow the
+     chapter whose static page is given. */
+  function applyHeadFrom(doc) {
+    if (doc.title) document.title = doc.title;
+    ["meta[name=description]", "meta[property='og:title']", "meta[property='og:description']", "meta[property='og:url']",
+     "link[rel=canonical]", "link[rel=alternate][type='application/xml']"].forEach(function (sel) {
+      var n = doc.querySelector(sel), c = document.querySelector(sel);
+      if (!n || !c) return;
+      ["content", "href"].forEach(function (at) { if (n.hasAttribute(at)) c.setAttribute(at, n.getAttribute(at)); });
+    });
   }
   function isSectionHeading(el, type, name) {
     return el && el.classList && el.classList.contains("usfm-" + type) && el.textContent.trim() === name;
@@ -1443,8 +1460,11 @@
       applyBookTypography(true);
       try {
         var url = "/read/" + curBook + "/" + sec.startCh;
-        if (location.pathname !== url) history.pushState({section: idx}, "", url);
+        if (location.pathname !== url) history[opts.replaceUrl ? "replaceState" : "pushState"]({section: idx}, "", url);
       } catch (e) {}
+      /* The title follows the URL: the section's start chapter (already
+         fetched for the section, so this is the cached page). */
+      fetchChapterDoc(curBook, sec.startCh).then(function (d) { if (curSectionIdx === idx) applyHeadFrom(d); }).catch(function () {});
       if (isBookMode()) {
         pageIndex = opts.atEnd ? 9999 : 0;
         showPageBar(true);
@@ -1675,7 +1695,7 @@
   tocSelect.appendChild(tocPlaceholder);
   tocSelect.addEventListener("change", function () {
     var v = tocSelect.value;
-    if (v) location.href = v;
+    if (v) navTo(v);
     tocSelect.value = "";
   });
   body.appendChild(tocSelect);
@@ -1787,14 +1807,14 @@
   function goToNextBook() {
     var books = orderedBooks();
     var i = books.indexOf(curBook);
-    if (i >= 0 && i < books.length - 1) location.href = "/read/" + books[i + 1] + "/1";
+    if (i >= 0 && i < books.length - 1) navTo("/read/" + books[i + 1] + "/1");
   }
   function goToPrevBook() {
     var books = orderedBooks();
     var i = books.indexOf(curBook);
     if (i > 0) {
       var prev = books[i - 1];
-      location.href = "/read/" + prev + "/" + bookChapters(prev);
+      navTo("/read/" + prev + "/" + bookChapters(prev));
     }
   }
   function nextPage() {
@@ -1810,7 +1830,7 @@
     }
     var n = bookChapters(curBook);
     var ch = parseInt(curCh, 10) || 0;
-    if (ch < n) { location.href = "/read/" + curBook + "/" + (ch + 1); return; }
+    if (ch < n) { navTo("/read/" + curBook + "/" + (ch + 1)); return; }
     goToNextBook();
   }
   function prevPage() {
@@ -1821,7 +1841,7 @@
     if (useSectionView && curSectionIdx > 0) { showSectionView(curSectionIdx - 1, {atEnd: true}); return; }
     if (useSectionView) { goToPrevBook(); return; }
     var ch = parseInt(curCh, 10) || 0;
-    if (ch > 1) { location.href = "/read/" + curBook + "/" + (ch - 1); return; }
+    if (ch > 1) { navTo("/read/" + curBook + "/" + (ch - 1)); return; }
     goToPrevBook();
   }
   /* Swipe left/right to turn pages (touch). Works in both paged views. */
@@ -1864,12 +1884,13 @@
      the generated HTML; swap them for Material Symbols on stale pages. */
   if (fabPrev) fabPrev.innerHTML = ms('chevron_left');
   if (fabNext) fabNext.innerHTML = ms('chevron_right');
-  if (fabPrev) fabPrev.addEventListener("click", function (e) {
-    if (isBookMode()) { e.preventDefault(); prevPage(); }
-  });
-  if (fabNext) fabNext.addEventListener("click", function (e) {
-    if (isBookMode()) { e.preventDefault(); nextPage(); }
-  });
+  function wireFab(f, dir) {
+    f.addEventListener("click", function (e) {
+      if (isBookMode()) { e.preventDefault(); if (dir === "prev") prevPage(); else nextPage(); }
+    });
+  }
+  if (fabPrev) wireFab(fabPrev, "prev");
+  if (fabNext) wireFab(fabNext, "next");
   /* Title-bar chapter arrows (Kevin 30 Nov): same navigation as the corner
      fabs — previous/next chapter in scrolling view, previous/next page
      (crossing chapters/sections/books) in Book Mode. In scrolling view an
@@ -1881,33 +1902,230 @@
   if (barArrowPrev) barArrowPrev.addEventListener("click", function (e) {
     e.preventDefault();
     if (isBookMode()) prevPage();
-    else { var f = document.querySelector(".fab.prev"); if (f) location.href = f.href; }
+    else { var f = document.querySelector(".fab.prev"); if (f) navTo(f.href); }
   });
   if (barArrowNext) barArrowNext.addEventListener("click", function (e) {
     e.preventDefault();
     if (isBookMode()) nextPage();
-    else { var f = document.querySelector(".fab.next"); if (f) location.href = f.href; }
+    else { var f = document.querySelector(".fab.next"); if (f) navTo(f.href); }
   });
   if (barArrowPrev) barArrowPrev.disabled = !document.querySelector(".fab.prev");
   if (barArrowNext) barArrowNext.disabled = !document.querySelector(".fab.next");
-  /* Section navigation moves the URL to the section's start chapter, so the
-     back button returns to the previous section. */
-  window.addEventListener("popstate", function (e) {
-    if (!isBookMode() || !useSectionView) return;
-    var m = location.pathname.match(/\/read\/([A-Z0-9]+)\/(\d+)/);
-    if (!m || m[1] !== curBook) return;
-    /* The pushed state carries the section index (a mid-chapter section's
-       start chapter alone does not identify it); fall back to the chapter
-       and anchor verse when there is no state (e.g. a fresh load). */
-    var idx;
-    if (e.state && typeof e.state.section === "number") idx = e.state.section;
-    else {
-      var vs = 1;
-      var h = location.hash.match(/^#v(\d+)/);
-      if (h) vs = parseInt(h[1], 10) || 1;
-      idx = sectionForChapter(curBook, parseInt(m[2], 10), vs);
+  /* ---- client-side chapter navigation (Kevin 6 Dec) ---- */
+  /* Moving between chapters swaps only the reading pane: the top bar, the
+     side panel (scroll, search text, expanded book, focus) and every other
+     page-level node stay where they are, with no reload. The target chapter's
+     prebuilt static HTML is fetched and its chapter text, notes and footer
+     replace the old ones; the title, the title-bar label, the panel's current
+     chapter, the chapter buttons and the address bar follow. Anything that
+     cannot be handled here (a fetch error, a link outside the reader, a
+     modified click) takes the normal full page load, which still restores the
+     panel from sessionStorage. The Scripture markup is copied as fetched. */
+  var NAV_PATH = /^\/read\/([A-Z0-9]+)\/(\d+)\/?$/;
+  var navToken = 0;
+  /* A same-origin /read/BOOK/CH address (with its #hash) or null. */
+  function readTarget(u) {
+    var url;
+    try { url = new URL(u, location.href); } catch (e) { return null; }
+    if (url.origin !== location.origin) return null;
+    var m = url.pathname.match(NAV_PATH);
+    if (!m || !byId[m[1]]) return null;
+    var n = parseInt(m[2], 10);
+    if (String(n) !== m[2] || n < 1 || n > byId[m[1]][2]) return null;
+    return {book: m[1], ch: String(n), hash: url.hash, path: "/read/" + m[1] + "/" + n};
+  }
+  /* Keep the scroll position in the current history entry, so Back and
+     Forward can return to it. */
+  var scrollSaveTimer = null;
+  function saveScrollNow() {
+    if (scrollSaveTimer) { clearTimeout(scrollSaveTimer); scrollSaveTimer = null; }
+    try { history.replaceState(Object.assign({}, history.state, {scrollY: window.scrollY}), ""); } catch (e) {}
+  }
+  window.addEventListener("scroll", function () {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(saveScrollNow, 150);
+  }, {passive: true});
+  function childMatching(parent, sel) {
+    for (var i = 0; i < parent.children.length; i++) if (parent.children[i].matches(sel)) return parent.children[i];
+    return null;
+  }
+  /* The corner chapter buttons follow the new chapter: updated in place,
+     created or removed when the book's first or last chapter is reached. */
+  function syncFabs(doc) {
+    ["prev", "next"].forEach(function (dir) {
+      var nf = doc.querySelector(".fab." + dir), cf = document.querySelector(".fab." + dir);
+      if (!nf) { if (cf) cf.remove(); return; }
+      var fresh = !cf;
+      if (fresh) {
+        cf = document.createElement("a");
+        var anchor = dir === "prev" ? page : (document.querySelector(".fab.prev") || page);
+        anchor.after(cf);
+        wireFab(cf, dir);
+      }
+      Array.prototype.forEach.call(nf.attributes, function (at) { cf.setAttribute(at.name, at.value); });
+      if (document.body.classList.contains("panel-open") && !panelIsDocked()) cf.setAttribute("inert", ""); else cf.removeAttribute("inert");
+      cf.innerHTML = ms(dir === "prev" ? "chevron_left" : "chevron_right");
+    });
+  }
+  /* Mark the current book and chapter in the panel without rebuilding it. */
+  function refreshPanelCurrent() {
+    Object.keys(cells).forEach(function (id) {
+      var b = cells[id].b;
+      var on = b.group ? b.books.indexOf(curBook) >= 0 : id === curBook;
+      if (on) cells[id].a.setAttribute("aria-current", "true"); else cells[id].a.removeAttribute("aria-current");
+    });
+    var here = "/read/" + curBook + "/" + curCh;
+    Array.prototype.forEach.call(panel.querySelectorAll(".panel-grid a"), function (a) {
+      if (a.pathname === here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+  function afterNavigation() {
+    if (typeof fnModal !== "undefined" && !fnModal.hidden) closeFootnote();
+    if (!tocModal.hidden) closeToc();
+    /* Below 1240px the panel is a modal: picking a chapter dismisses it. */
+    if (!panelIsDocked() && body.classList.contains("panel-open")) setOpen(false, {focus: false});
+    syncPanelChrome();
+  }
+  function scrollToTarget(hash) {
+    if (hash.length > 1) {
+      var id = decodeURIComponent(hash.slice(1));
+      if (document.getElementById(id)) {
+        /* A fragment navigation in place (no new entry, no reload): scrolls
+           to the verse and applies :target. */
+        try { location.replace(location.pathname + location.search + hash); } catch (e) {}
+        return;
+      }
     }
-    if (idx >= 0 && idx !== curSectionIdx) showSectionView(idx, {});
+    window.scrollTo(0, 0);
+  }
+  function swapChapter(doc, newMain, t, opts) {
+    if (!opts.pop) {
+      saveScrollNow();
+      var dest = t.path + t.hash;
+      var same = location.pathname + location.search + location.hash === dest;
+      history[same ? "replaceState" : "pushState"]({aiv: 1}, "", dest);
+    }
+    curBook = t.book; curCh = t.ch;
+    body.dataset.book = t.book; body.dataset.chapter = t.ch;
+    ["data-book", "data-chapter", "lang"].forEach(function (at) {
+      if (newMain.hasAttribute(at)) mainText.setAttribute(at, newMain.getAttribute(at));
+    });
+    applyHeadFrom(doc);
+    var nb = doc.querySelector(".bar-title .bar-book");
+    if (nb) barTitleFull = nb.textContent;
+    /* the reading pane: chapter text, notes, footer */
+    var frag = document.createDocumentFragment();
+    Array.prototype.forEach.call(newMain.childNodes, function (n) { frag.appendChild(document.importNode(n, true)); });
+    var stitched = isBookMode() && flowEntries(t.book).length > 0;
+    if (stitched) {
+      /* The section view builds its own content; the chapter text waits for
+         a later switch back to scrolling. */
+      chapterViewFrag = frag;
+    } else {
+      mainText.innerHTML = "";
+      mainText.appendChild(frag);
+      chapterViewFrag = null;
+    }
+    sectionViewActive = false;
+    var newNotes = doc.querySelector(".page > .notes"), oldNotes = childMatching(page, ".notes");
+    if (newNotes) {
+      var impN = document.importNode(newNotes, true);
+      if (oldNotes) oldNotes.replaceWith(impN); else mainText.after(impN);
+    } else if (oldNotes) oldNotes.remove();
+    var newFoot = doc.querySelector(".page > footer.site"), oldFoot = childMatching(page, "footer.site");
+    if (newFoot) {
+      var impF = document.importNode(newFoot, true);
+      if (oldFoot) oldFoot.replaceWith(impF); else page.appendChild(impF);
+    } else if (oldFoot) oldFoot.remove();
+    syncFabs(doc);
+    refreshPanelCurrent();
+    /* per-chapter state for the active reading mode */
+    refreshSectionState();
+    if (isBookMode()) {
+      if (useSectionView) showSectionView(curSectionIdx, {replaceUrl: true});
+      else { applyBookTypography(true); pageIndex = 0; layoutPages(); showPageBar(true); }
+    } else {
+      applyBookTypography(false);
+      showPageBar(false);
+      mainText.style.columnWidth = ""; mainText.scrollLeft = 0;
+      if (barArrowPrev) barArrowPrev.disabled = !document.querySelector(".fab.prev");
+      if (barArrowNext) barArrowNext.disabled = !document.querySelector(".fab.next");
+    }
+    afterNavigation();
+    if (opts.pop && typeof opts.scrollY === "number") window.scrollTo(0, opts.scrollY);
+    else if (!isBookMode()) scrollToTarget(t.hash);
+    else window.scrollTo(0, 0);
+  }
+  /* Resolves true when the move was made in the page, false when the caller
+     should fall back to a full page load. */
+  function softNavigate(t, opts) {
+    opts = opts || {};
+    if (t.book === curBook && t.ch === curCh && !isBookMode()) {
+      /* the chapter on screen: only the position moves */
+      if (!opts.pop) {
+        if (t.hash.length > 1 && document.getElementById(decodeURIComponent(t.hash.slice(1)))) {
+          saveScrollNow();
+          history.pushState({aiv: 1}, "", t.path + t.hash);
+        }
+        scrollToTarget(t.hash);
+      }
+      afterNavigation();
+      return Promise.resolve(true);
+    }
+    var token = ++navToken;
+    return fetchChapterDoc(t.book, t.ch).then(function (doc) {
+      if (token !== navToken) return true; /* a newer move took over */
+      var newMain = doc.querySelector("main.text");
+      if (!newMain || !mainText || !page) return false;
+      swapChapter(doc, newMain, t, opts);
+      return true;
+    }).catch(function () { return false; });
+  }
+  function navTo(url) {
+    var t = readTarget(url);
+    if (!t) { location.href = url; return; }
+    softNavigate(t).then(function (ok) { if (!ok) location.href = url; });
+  }
+  /* Links into the reader: chapter buttons, panel picks, the table of
+     contents, search results and in-text cross-references. Fragment links on
+     the page (#fn…) and anything modified or outside the reader are left to
+     the browser. Handlers that already took the click (Book Mode page turns)
+     have called preventDefault. */
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    if ((a.getAttribute("href") || "").charAt(0) === "#") return;
+    if ((a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    var t = readTarget(a.href);
+    if (!t) return;
+    e.preventDefault();
+    softNavigate(t).then(function (ok) { if (!ok) location.href = a.href; });
+  });
+  /* Back and Forward swap the pane the same way. Within a book in Book Mode
+     the section view moves the URL to the section's start chapter, so it
+     handles those moves itself. */
+  window.addEventListener("popstate", function (e) {
+    var t = readTarget(location.href);
+    if (!t) return;
+    if (t.book === curBook && isBookMode() && useSectionView) {
+      /* The pushed state carries the section index (a mid-chapter section's
+         start chapter alone does not identify it); fall back to the chapter
+         and anchor verse when there is no state (e.g. a fresh load). */
+      var idx;
+      if (e.state && typeof e.state.section === "number") idx = e.state.section;
+      else {
+        var vs = 1;
+        var h = location.hash.match(/^#v(\d+)/);
+        if (h) vs = parseInt(h[1], 10) || 1;
+        idx = sectionForChapter(curBook, parseInt(t.ch, 10), vs);
+      }
+      if (idx >= 0 && idx !== curSectionIdx) showSectionView(idx, {});
+      return;
+    }
+    if (t.book === curBook && t.ch === curCh && !isBookMode()) return; /* a #hash move: the browser scrolls */
+    var y = e.state && typeof e.state.scrollY === "number" ? e.state.scrollY : undefined;
+    softNavigate(t, {pop: true, scrollY: y}).then(function (ok) { if (!ok) location.reload(); });
   });
   /* Re-apply the book typography when the Verse Numbers setting changes: the
      "5:1" only shows while verse numbers are shown. */
