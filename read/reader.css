@@ -153,13 +153,9 @@ main.text p.usfm-qd{font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-
 /* A blank line (b) right before a postscript (qd) is redundant now that qd
    carries its own top margin — hide it so the gap stays a single line. */
 main.text p.usfm-b:has(+ p.usfm-qd){display:none}
-/* Poetry line break, Psalms only (Kevin 6 Dec: "All Psalms Line break after
-   'q'") — done in the stylesheet, not the USX. Each Psalms poetry line
-   (q, q1–q4, qm) gets one blank line below it. No restyle: poetry keeps its
-   body size and case. A blank-line (b) right after a Psalms poetry line is
-   hidden below, so the gap stays one line where a b already exists. */
-main[data-book="PSA"] p:is(.usfm-q,.usfm-q1,.usfm-q2,.usfm-q3,.usfm-q4,.usfm-qm){margin-bottom:1.6em}
-main[data-book="PSA"] p:is(.usfm-q,.usfm-q1,.usfm-q2,.usfm-q3,.usfm-q4,.usfm-qm) + p.usfm-b{display:none}
+/* (Dec 7: the per-line Psalms poetry break — margin-bottom on every 'q' —
+   was reverted at Kevin's word. The Psalms keep the BSB breaks from the USX
+   <b> paras (PR #66); no extra break after each poetry line.) */
 /* Colophon (cls): small caps like d/qd, right-aligned, preceded by a blank line (Kevin 29 Nov). */
 main.text p.usfm-cls{font-family:"Vollkorn SC","Vollkorn",Georgia,serif;font-style:normal;text-transform:lowercase;font-size:1em;line-height:inherit;letter-spacing:-0.015em;color:inherit;text-align:right;margin-top:1em}
 /* Selah (qs) centred (Kevin 20 Nov): Selah sits in a qr paragraph, which the generated
