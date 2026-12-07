@@ -92,22 +92,95 @@
     ho:"HOS",jl:"JOL",joel:"JOL",am:"AMO",ob:"OBA",jon:"JON",mi:"MIC",na:"NAM",nah:"NAM",
     hab:"HAB",zep:"ZEP",zeph:"ZEP",hag:"HAG",zec:"ZEC",zech:"ZEC",mal:"MAL",ezr:"EZR",ne:"NEH",
     es:"EST",est:"EST",jb:"JOB"};
-  var norm = function (s) { return s.toLowerCase().replace(/[\s.’'\-]+/g, "").replace(/^(i{1,3})(?=[a-z])/, function (m) { return String(m.length); }); };
+  /* Fold a book name or query for matching: lowercase, and drop spaces
+     and punctuation. Queries also treat "first/1st", "second/2nd", and
+     "third/3rd" as 1/2/3, and I/II/III only when they are a book number
+     ("I Cor", "icor" → "1cor") so a mid-name query like "ians" is not
+     rewritten to "1ans". Book names keep Arabic numerals already, so
+     they are not folded; that also keeps "is"/"isa" on Isaiah instead
+     of folding both sides to "1s"/"1sa" and ranking 1 Samuel first. */
+  var norm = function (s) {
+    return String(s).toLowerCase().replace(/[\s.!?,;:’'‘”“"\-–—]+/g, "");
+  };
+  var foldOrdinals = function (s) {
+    return s.replace(/^(first|1st)(?=[a-z])/, "1")
+      .replace(/^(second|2nd)(?=[a-z])/, "2")
+      .replace(/^(third|3rd)(?=[a-z])/, "3");
+  };
+  /* I/II/III at the start of a query is a book number only if the
+     original token had a separator after it ("I Cor") or the rest is a
+     prefix, at least 3 letters, of a numbered book's name without the
+     number ("icor" → Corinthians). */
+  var foldRoman = function (s, original) {
+    if (original && /^\s*(i{1,3})[\s.\-–—'’,]+[a-z]/i.test(original)) {
+      return s.replace(/^(i{1,3})(?=[a-z])/, function (m) { return String(m.length); });
+    }
+    var m = s.match(/^(i{1,3})([a-z].*)$/);
+    if (!m || m[2].length < 3) return s;
+    var rest = m[2], i, bare, seen = {};
+    for (i = 0; i < BOOKS.length; i++) {
+      bare = norm(BOOKS[i][1]).replace(/^[123]/, "");
+      if (seen[bare] || !/^[123]/.test(norm(BOOKS[i][1]))) continue;
+      seen[bare] = true;
+      if (bare.indexOf(rest) === 0 || rest.indexOf(bare) === 0) return String(m[1].length) + rest;
+    }
+    return s;
+  };
+  var queryKey = function (token) {
+    return foldRoman(foldOrdinals(norm(token)), token);
+  };
+  /* Alternate names the panel already shows (Tanakh groups). */
+  var ALT_NAMES = {
+    "1SA": ["Samuel"], "2SA": ["Samuel"],
+    "1KI": ["Kings"], "2KI": ["Kings"],
+    "1CH": ["Chronicles"], "2CH": ["Chronicles"]
+  };
   var byId = {}; BOOKS.forEach(function (b) { byId[b[0]] = b; });
   var href = function (id, ch) { return "/read/" + id + "/" + ch; };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
+  /* Rank a book against a normalised query: 0 exact full name or USX
+     code, 1 prefix of the full name, the name without a leading 1/2/3,
+     the code, or an alternate name, 2 any other substring, or -1 no
+     match. Canonical book order is kept within a rank (stable sort). */
+  function rankHit(b, key) {
+    var name = norm(b[1]);
+    var bare = name.replace(/^[123]/, "");
+    var code = b[0].toLowerCase();
+    var alts = (ALT_NAMES[b[0]] || []).map(norm);
+    var keys = [name, bare, code].concat(alts);
+    if (name === key || code === key) return 0;
+    if (name.indexOf(key) === 0 || bare.indexOf(key) === 0 || code.indexOf(key) === 0) return 1;
+    for (var i = 0; i < alts.length; i++) {
+      if (alts[i] === key || alts[i].indexOf(key) === 0) return 1;
+    }
+    for (var j = 0; j < keys.length; j++) {
+      if (keys[j].indexOf(key) >= 0) return 2;
+    }
+    return -1;
+  }
+
   function parse(q) {
-    var m = q.trim().match(/^(.*?[a-z’'.])\s*(\d+)?(?:\s*[:.]?\s*(\d+))?\s*$/i); /* verse separator: colon, period, or a bare space (Kevin 27 Nov) */
+    /* Ignore leading/trailing spaces and punctuation before the usual
+       "book chapter:verse" parse (verse separator: colon, period, or a
+       bare space; Kevin 27 Nov). */
+    var raw = q.trim().replace(/^[\s.!?,;:’'‘”“"\-–—]+|[\s.!?,;:’'‘”“"\-–—]+$/g, "");
+    var m = raw.match(/^(.*?[a-z’'.])\s*(\d+)?(?:\s*[:.]?\s*(\d+))?\s*$/i);
     if (!m) return null;
-    var key = norm(m[1]); if (!key) return null;
-    var hits = BOOKS.filter(function (b) {
-      return norm(b[1]).indexOf(key) === 0 || b[0].toLowerCase().indexOf(key) === 0;
+    var key = queryKey(m[1]); if (!key) return null;
+    var ranked = [];
+    BOOKS.forEach(function (b) {
+      var r = rankHit(b, key);
+      if (r >= 0) ranked.push({b: b, r: r});
     });
-    if (ALIAS[key] && hits.indexOf(byId[ALIAS[key]]) < 0) hits.unshift(byId[ALIAS[key]]);
-    else if (ALIAS[key]) { hits.splice(hits.indexOf(byId[ALIAS[key]]), 1); hits.unshift(byId[ALIAS[key]]); }
-    var exact = BOOKS.filter(function (b) { return norm(b[1]) === key || b[0].toLowerCase() === key; });
-    if (exact.length) { hits.splice(hits.indexOf(exact[0]), 1); hits.unshift(exact[0]); }
+    ranked.sort(function (a, c) { return a.r - c.r; });
+    var hits = ranked.map(function (x) { return x.b; });
+    if (ALIAS[key] && byId[ALIAS[key]]) {
+      var aliased = byId[ALIAS[key]];
+      var idx = hits.indexOf(aliased);
+      if (idx < 0) hits.unshift(aliased);
+      else if (idx > 0) { hits.splice(idx, 1); hits.unshift(aliased); }
+    }
     return {hits: hits, ch: m[2] ? parseInt(m[2], 10) : null, v: m[3] ? parseInt(m[3], 10) : null};
   }
 
