@@ -142,8 +142,15 @@ main.text p.usfm-qd{margin-top:0} /* no extra space above the postscript (Kevin 
    uppercase, .88em, letter-spacing .14em, line-height 1.6em. Applies to the
    poetry family (q, q1–q4, qm) and the postscript (qd); the superscript (d)
    keeps its existing small-caps style. Overrides the generated stylesheet's
-   Vollkorn SC / lowercase for qd. */
-main.text p:is(.usfm-q,.usfm-q1,.usfm-q2,.usfm-q3,.usfm-q4,.usfm-qm,.usfm-qd){font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-style:normal;font-variant-caps:normal;text-transform:uppercase;text-align:left;font-size:.88em;letter-spacing:.14em;line-height:1.6em}
+   Vollkorn SC / lowercase for qd. The bottom margin is the line break after
+   every poetry line (Kevin 6 Dec: "All Psalms Line break after 'q'") — done
+   in the stylesheet, not the USX, so no XML changes. A blank-line (b) that
+   immediately follows a poetry line is hidden below, so the gap stays one
+   line where a b already exists (e.g. after a poetry block). */
+main.text p:is(.usfm-q,.usfm-q1,.usfm-q2,.usfm-q3,.usfm-q4,.usfm-qm,.usfm-qd){font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-style:normal;font-variant-caps:normal;text-transform:uppercase;text-align:left;font-size:.88em;letter-spacing:.14em;line-height:1.6em;margin-bottom:1.6em}
+/* A blank line (b) right after a poetry line is redundant now that poetry
+   carries its own bottom margin — hide it so the gap stays a single line. */
+main.text p:is(.usfm-q,.usfm-q1,.usfm-q2,.usfm-q3,.usfm-q4,.usfm-qm) + p.usfm-b{display:none}
 /* Colophon (cls): small caps like d/qd, right-aligned, preceded by a blank line (Kevin 29 Nov). */
 main.text p.usfm-cls{font-family:"Vollkorn SC","Vollkorn",Georgia,serif;font-style:normal;text-transform:lowercase;font-size:1em;line-height:inherit;letter-spacing:-0.015em;color:inherit;text-align:right;margin-top:1em}
 /* Selah (qs) centred (Kevin 20 Nov): Selah sits in a qr paragraph, which the generated
