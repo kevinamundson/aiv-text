@@ -216,7 +216,7 @@
 <chapter number="7" style="c" sid="PSA 7"/>
 <para style="ms2">Psalm 7</para>
 <para style="s1">I Take Refuge in You</para>
-<para style="d"><verse number="1" style="v" sid="PSA 7:1"/>A Shiggaion<note caller="+" style="f"><char style="fr" closed="false">7.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Shiggaion</char><char style="ft" closed="false"> is probably a musical or liturgical term.</char></note> of David, which he sang to YHWH, concerning the words of Cush, the Benjamite.</para>
+<para style="d"><verse number="1" style="v" sid="PSA 7:1"/>A Shiggaion<note caller="+" style="f"><char style="fr" closed="false">7.1 </char><char style="ft" closed="false"> </char><char style="fq" closed="false">Shiggaion</char><char style="ft" closed="false"> is probably a musical or liturgical term.</char></note> of David, which he sang to <char style="nd">YHWH</char>, concerning the words of Cush, the Benjamite.</para>
 <para style="b" />
 <para style="q1" vid="PSA 7:1"> O YHWH my God, in You I have taken refuge; </para>
 <para style="q2" vid="PSA 7:1">keep me safe from all those pursuing me, and deliver me, <verse eid="PSA 7:1"/></para>
@@ -649,7 +649,7 @@
 <para style="ms2">Psalm 18</para>
 <para style="s1">Yahweh Is My Rock</para>
 <para style="r">(2 Samuel 22:1–51)</para>
-<para style="d"><verse number="1" style="v" sid="PSA 18:1"/>Of the servant of YHWH, David, who spoke to YHWH the words of this song on the day that YHWH snatched him from the hand of all his enemies, from the hand of Saul.</para>
+<para style="d"><verse number="1" style="v" sid="PSA 18:1"/>Of the servant of <char style="nd">YHWH</char>, David, who spoke to <char style="nd">YHWH</char> the words of this song on the day that <char style="nd">YHWH</char> snatched him from the hand of all his enemies, from the hand of Saul.</para>
 <para style="b" />
 <para style="d" vid="PSA 18:1">And he said: </para>
 <para style="b" />
@@ -1672,7 +1672,7 @@
 <chapter number="36" style="c" sid="PSA 36"/>
 <para style="ms2">Psalm 36</para>
 <para style="s1">The Transgression of the Wicked</para>
-<para style="d"><verse number="1" style="v" sid="PSA 36:1"/>Of the servant of YHWH, of David.</para>
+<para style="d"><verse number="1" style="v" sid="PSA 36:1"/>Of the servant of <char style="nd">YHWH</char>, of David.</para>
 <para style="b" />
 <para style="q1" vid="PSA 36:1">An utterance Of the transgression of the wicked </para>
 <para style="q2" vid="PSA 36:1"><char style="add">is</char> within my heart; </para>
@@ -5134,7 +5134,7 @@
 <chapter number="102" style="c" sid="PSA 102"/>
 <para style="ms2">Psalm 102</para>
 <para style="s1">The Prayer of the Afflicted</para>
-<para style="d"><verse number="1" style="v" sid="PSA 102:1"/>A Prayer of one afflicted, when he grows weak and pours out his complaint before YHWH.</para>
+<para style="d"><verse number="1" style="v" sid="PSA 102:1"/>A Prayer of one afflicted, when he grows weak and pours out his complaint before <char style="nd">YHWH</char>.</para>
 <para style="b" />
 <para style="q1" vid="PSA 102:1"> O YHWH, may You hear my prayer </para>
 <para style="q2" vid="PSA 102:1">and may my cry come to You! <verse eid="PSA 102:1"/></para>
