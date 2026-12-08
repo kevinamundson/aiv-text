@@ -347,6 +347,13 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 .panel :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .panel-search input::placeholder{color:#a8a8a8}
 /* Panel nav (Kevin 27 Nov): About / Settings buttons under the search bar, icon on the left */
+/* Below 1240px (Kevin 7 Dec): the menu button opens the panel without the
+   search field, so About is the first row under the panel head. The search
+   button opens it with the field shown (class panel-show-search). Desktop
+   (1240px+) always shows the field. */
+@media (max-width: 77.4375rem) {
+  .panel:not(.panel-show-search) .panel-search{display:none}
+}
 .panel-nav{display:flex;flex-direction:column;gap:.15rem;margin:.35rem 0 .2rem}
 .panel-nav-btn{display:flex;align-items:center;gap:.6rem;appearance:none;width:100%;border:0;background:none;
   color:var(--tan);font-family:var(--sans);font-size:.9rem;font-weight:600;text-align:left;

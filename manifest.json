@@ -5,7 +5,7 @@
   "language": "eng",
   "status": "draft",
   "doNotBadgeFinished": true,
-  "exportDate": "2026-12-06",
+  "exportDate": "2026-12-07",
   "usxVersion": "3.1",
   "usfmSpec": "https://docs.usfm.bible/usfm/3.1.1/index.html",
   "counts": {
@@ -102,7 +102,7 @@
       "file": "usx/2SA.usx",
       "chapters": 24,
       "verses": 695,
-      "sha256": "d937af33de16f76dd8b4845f4f139b987e5908e2c698b82fffcbbc6a5971c032"
+      "sha256": "d7d0c8e78448c0f24e3ac70583c4965c8b7cff64ac823f9a58a63caec233f133"
     },
     {
       "usfm": "1KI",
@@ -183,7 +183,7 @@
       "file": "usx/PSA.usx",
       "chapters": 150,
       "verses": 2461,
-      "sha256": "e59caa7bf577405ac57d23f34f8b4c8bf736073af8ccf7c136375224eb051948"
+      "sha256": "6f713149020fa24d704be1d7951bb0be935d4c050be51738e980389639b78f2c"
     },
     {
       "usfm": "PRO",
@@ -354,7 +354,7 @@
       "file": "usx/ZEC.usx",
       "chapters": 14,
       "verses": 211,
-      "sha256": "beaf6fa665b54cb4b274cef842d2d9c1f727f278a3879fa9510c3f746fb5a04b"
+      "sha256": "d73aa0d8613637f4396273f10c8ddc4f860521ffb6f31c66cdf78ed32c9af706"
     },
     {
       "usfm": "MAL",

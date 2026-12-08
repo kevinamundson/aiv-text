@@ -723,10 +723,15 @@
     if (open) {
       /* First visit / no stored panel state: leave every book collapsed.
          An explicit open focuses the search box. A restored open (desktop
-         navigation) keeps the stored expanded book and does not move focus. */
-      if (wantFocus) input.focus({ preventScroll: true });
+         navigation) keeps the stored expanded book and does not move focus.
+         Below 1240px (Kevin 7 Dec) the menu button, book title and nav open
+         the panel with the search field hidden and unfocused (About is the
+         first row); only the search button shows and focuses it. */
+      if (!panelIsDocked()) panel.classList.toggle("panel-show-search", opts.search === true);
+      if (wantFocus && (panelIsDocked() || opts.search === true)) input.focus({ preventScroll: true });
       savePanelState();
     } else {
+      panel.classList.remove("panel-show-search");
       clearPanelState();
       if (wantFocus && lastFocus) {
         var back = lastFocus;
@@ -745,8 +750,11 @@
       lastFocus = o;
       var isTitle = o.classList && o.classList.contains("bar-title");
       if (isTitle && body.classList.contains("panel-open")) setOpen(false);
-      else if (body.classList.contains("panel-open") && o.dataset.open === "search") input.focus({ preventScroll: true });
-      else setOpen(true);
+      else if (body.classList.contains("panel-open") && o.dataset.open === "search") {
+        panel.classList.add("panel-show-search");
+        input.focus({ preventScroll: true });
+      }
+      else setOpen(true, {search: o.dataset.open === "search"});
     });
   });
   close.addEventListener("click", function () { setOpen(false); });
