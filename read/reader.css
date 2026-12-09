@@ -49,7 +49,7 @@ html.ms-loaded .material-symbols-outlined{visibility:visible}
 .panel-ms1-chev .material-symbols-outlined{font-size:1.15rem}
 .page-bar button .material-symbols-outlined{font-size:1.2rem}
 .panel-go .material-symbols-outlined{font-size:1rem}
-.panel-close .material-symbols-outlined,.set-close .material-symbols-outlined,.about-close .material-symbols-outlined,.toc-close .material-symbols-outlined,.fn-close .material-symbols-outlined{font-size:1.6rem}
+.panel-close .material-symbols-outlined,.set-close .material-symbols-outlined,.about-close .material-symbols-outlined,.fn-close .material-symbols-outlined{font-size:1.6rem}
 .continue-btn .material-symbols-outlined{font-size:1.25rem}
 body.index .readlink a .material-symbols-outlined,body.index .installlink a .material-symbols-outlined{font-size:1.15em}
 /* Continue to the next Psalm (Kevin 30 Nov): a call-to-action at the end of
@@ -255,8 +255,8 @@ section.notes li{margin:.35rem 0;padding-left:1.6em;text-indent:-1.6em}
 @media (min-width:108.375rem){.fab.prev{left:calc(50% - 27.7778% - 4.5rem)}.fab.next{right:calc(50% - 27.7778% - 4.5rem)}} /* docked beside the 5/9 column */
 /* Book Mode (Kevin 29 Nov): the corner previous/next chapter buttons are
    removed (swipe, arrow keys, and the page indicator's ‹ › turn pages); a
-   Table of Contents button takes the lower-right spot where the next button
-   was. */
+   floating list button takes the lower-right spot where the next button
+   was. Since 7 Dec it opens the left book menu (Kevin). */
 body.read-pages .fab.prev, body.read-pages .fab.next,
 body.read-split .fab.prev, body.read-split .fab.next{display:none}
 .toc-fab{position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));z-index:15;width:3.1rem;height:3.1rem;border-radius:50%;
@@ -275,19 +275,9 @@ body.read-pages .toc-fab, body.read-split .toc-fab{display:grid}
    and the TOC button appear on tap and when a new page appears, and disappear
    after a timed interval. */
 @media (max-width:63.99rem){
-  body.nav-hidden .page-bar, body.nav-hidden .toc-fab, body.nav-hidden .toc-select{opacity:0;pointer-events:none}
+  body.nav-hidden .page-bar, body.nav-hidden .toc-fab{opacity:0;pointer-events:none}
   body.read-pages .page-bar{transition:opacity .3s}
 }
-/* Mobile TOC (Kevin 29 Nov): on mobile the TOC button opens the system UI
-   default list (the native select picker) instead of the modal; a transparent
-   <select> sits over the button and captures the tap. */
-.toc-select{position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));z-index:16;width:3.1rem;height:3.1rem;
-  right:max(1rem,env(safe-area-inset-right));opacity:0;appearance:none;-webkit-appearance:none;
-  border:0;background:none;cursor:pointer;padding:0;margin:0;display:none}
-@media (max-width:63.99rem){
-  body.read-pages .toc-select, body.read-split .toc-select{display:block}
-}
-@media (min-width:48rem) and (max-width:63.99rem){.toc-select{right:calc(50% - 38.8889% - 4.5rem)}} /* docked beside the 7/9 column */
 /* Side panel: neutral gray gradient (dark gray left to darker gray right), tan Old Testament, gold New Testament.
    Width 18rem at all screen sizes (Kevin 17 Nov) — wide enough for the brand line, narrow enough
    not to crowd the pane; capped at the viewport so it never overflows a very small screen. */
@@ -401,6 +391,9 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 .panel-grid a{display:block;text-align:center;padding:.4rem 0;border-radius:.35rem;background:rgba(255,255,255,.08);text-decoration:none;color:#f0e6cf;position:relative;overflow:hidden}
 .panel-grid a:hover,.panel-grid a:focus-visible{background:rgba(255,255,255,.2)}
 .panel-grid a[aria-current]{background:var(--gold);color:#1f1f1f}
+/* The section list marks the section being read (Kevin 7 Dec). */
+.panel-ms1-link[aria-current]{color:var(--gold)}
+.panel-ms1-link[aria-current] .panel-ms1-label{font-weight:700}
 /* Psalm chapter corner tags (Kevin 29 Nov): a small tan angled corner tag in
    the top left of a chapter that has a d (superscript) and in the bottom right
    of a chapter that has a qd (postscript). overflow:hidden above clips the
@@ -547,9 +540,9 @@ html[data-theme="dark"] .set-font{background-image:url("data:image/svg+xml,%3Csv
    tapped repeatedly (the font-size −/+), while keeping panning and pinch-zoom;
    the range slider is left out so dragging it still works. Focus rings follow
    the theme accent instead of the browser's default blue. */
-.set-modal button,.set-modal select,.about-modal button,.toc-modal button,.fn-modal button{touch-action:manipulation}
+.set-modal button,.set-modal select,.about-modal button,.fn-modal button{touch-action:manipulation}
 .set-font:focus{outline:2px solid var(--accent);outline-offset:2px}
-.set-modal button:focus-visible,.about-modal button:focus-visible,.toc-modal button:focus-visible,.fn-modal button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.set-modal button:focus-visible,.about-modal button:focus-visible,.fn-modal button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Default-size reset button (Kevin 28 Nov): an outline button that returns
    the type size to 100%; dimmed when the size is already the default. */
 .set-reset{appearance:none;border:1px solid var(--rule);background:none;color:var(--ink);font-family:var(--sans);font-size:.9rem;font-weight:600;padding:.45rem .9rem;border-radius:.5rem;cursor:pointer}
@@ -600,33 +593,6 @@ body.about-open{overflow:hidden}
 .about-foot{display:flex;border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
 .about-foot button{flex:1;appearance:none;font-family:var(--sans);font-size:1rem;font-weight:600;padding:.7rem .5rem;border-radius:.5rem;cursor:pointer}
 .about-ok{border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
-/* Table of Contents modal (Kevin 28 Nov): same chrome as the About modal —
-   an outline of the selected book's ms/d/qd headings, each linking to its
-   passage. ms1 sits flush; ms2, d, and qd indent one step; ms3 two; ms4 three. */
-body.toc-open{overflow:hidden}
-.toc-scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45)}
-.toc-modal{position:fixed;z-index:60;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:min(32rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain;
-  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;
-  border-radius:.75rem;box-shadow:0 8px 40px rgba(0,0,0,.35);padding:1.25rem 1.25rem 1.5rem}
-.toc-head{position:relative;text-align:center;border-bottom:1px solid var(--rule);padding-bottom:.75rem;margin-bottom:.5rem}
-.toc-head h2{margin:0;font-size:1.35rem;font-weight:700;color:var(--ink)}
-.toc-close{position:absolute;top:-.4rem;right:-.4rem;appearance:none;border:0;background:none;color:var(--muted);
-  font-size:1.6rem;line-height:1;width:2.3rem;height:2.3rem;border-radius:50%;cursor:pointer}
-.toc-close:hover{color:var(--ink)}
-.toc-list{list-style:none;margin:0;padding:0}
-.toc-item a{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.45rem 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)} /* reference range as smaller subtext beneath the title (Kevin 29 Nov) */
-.toc-item a:hover .toc-label{color:var(--accent)}
-.toc-l0 .toc-label{font-weight:700}
-.toc-l1{padding-left:2rem} /* ms2 indented one clear step under ms1 (Kevin 29 Nov) */
-.toc-l2{padding-left:2.5rem}
-.toc-l3{padding-left:3.75rem}
-.toc-label{min-width:0}
-.toc-ref{color:var(--muted);font-size:.75rem;white-space:nowrap}
-.toc-empty{color:var(--muted);text-align:center;margin:1rem 0}
-.toc-foot{display:flex;border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
-.toc-foot button{flex:1;appearance:none;font-family:var(--sans);font-size:1rem;font-weight:600;padding:.7rem .5rem;border-radius:.5rem;cursor:pointer}
-.toc-ok{border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
 /* Footnote modal (Kevin 29 Nov): same chrome as the About modal. In Book Mode
    a footnote link opens its note here instead of jumping to the Notes list. */
 body.fn-open{overflow:hidden}

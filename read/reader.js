@@ -74,7 +74,6 @@
     tocScript.onload = function () {
       if (typeof isBookMode !== "function" || !isBookMode()) return;
       if (typeof refreshSectionState === "function") refreshSectionState();
-      if (typeof refreshTocSelect === "function") refreshTocSelect();
       if (typeof useSectionView !== "undefined" && useSectionView && typeof sectionViewActive !== "undefined" && !sectionViewActive) showSectionView(curSectionIdx, {});
       else if (typeof applyBookTypography === "function") applyBookTypography(true);
     };
@@ -719,6 +718,7 @@
     panel.hidden = !open;
     body.classList.toggle("panel-open", open);
     openers.forEach(function (o) { o.setAttribute("aria-expanded", String(open)); });
+    if (typeof tocFab !== "undefined") tocFab.setAttribute("aria-expanded", String(open));
     syncPanelChrome();
     if (open) {
       /* First visit / no stored panel state: leave every book collapsed.
@@ -789,7 +789,6 @@
     if (e.key === "Escape" && typeof fnModal !== "undefined" && !fnModal.hidden) { e.preventDefault(); closeFootnote(); return; }
     if (e.key === "Escape" && !aboutModal.hidden) { e.preventDefault(); closeAbout(); return; }
     if (e.key === "Escape" && !setModal.hidden) { e.preventDefault(); closeSettings(); return; }
-    if (e.key === "Escape" && !tocModal.hidden) { e.preventDefault(); closeToc(); return; }
     if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); setOpen(false); return; }
     /* On desktop the panel stays open, so arrow-key chapter moves must still run. */
     if ((!panel.hidden && !panelIsDocked()) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -1304,7 +1303,6 @@
     }
     curSection = (curSectionIdx >= 0) ? list[curSectionIdx] : null;
     curSecShowsTitle = !!(curSection && (curSection.type === "ms2" || curSection.resumed));
-    if (typeof refreshTocSelect === "function") refreshTocSelect();
   }
   var chapterCache = {};
   /* Fetched chapters are reused for a few minutes (the section view and the
@@ -1757,46 +1755,70 @@
   var LIST_SVG = ms('toc');
   var tocFab = el("button", "toc-fab");
   tocFab.type = "button";
-  tocFab.setAttribute("aria-label", "Table of Contents");
-  tocFab.title = "Table of Contents";
   tocFab.innerHTML = LIST_SVG;
-  tocFab.addEventListener("click", function () { openToc(curBook); showLowerNav(); });
+  /* Kevin 7 Dec: the floating button opens the left book menu instead of the
+     table-of-contents pop-up, which is removed (with the mobile native
+     picker that sat over the button). */
+  tocFab.setAttribute("aria-label", "Open the book list");
+  tocFab.title = "Open the book list";
+  tocFab.setAttribute("aria-controls", "panel");
+  tocFab.setAttribute("aria-expanded", "false");
+  tocFab.addEventListener("click", function () { openPanelFromToc(); });
+  tocFab.setAttribute("aria-expanded", String(body.classList.contains("panel-open")));
   body.appendChild(tocFab);
-  /* Mobile TOC (Kevin 29 Nov): on mobile the TOC button opens the system UI
-     default list (the native select picker) instead of the modal. A
-     transparent <select> sits over the button and captures the tap; on
-     desktop it is hidden and the button opens the modal. When the book has
-     no TOC entries the select is hidden, so the button opens the modal
-     (which shows the empty state). */
-  var tocSelect = el("select", "toc-select");
-  tocSelect.setAttribute("aria-label", "Table of Contents");
-  var tocPlaceholder = el("option", "", "Table of Contents");
-  tocPlaceholder.value = "";
-  tocPlaceholder.disabled = true;
-  tocSelect.appendChild(tocPlaceholder);
-  tocSelect.addEventListener("change", function () {
-    var v = tocSelect.value;
-    if (v) navTo(v);
-    tocSelect.value = "";
-  });
-  body.appendChild(tocSelect);
-  function refreshTocSelect() {
-    /* The Table of Contents lists ms1 and ms2 only (Kevin 29 Nov), matching
-       the modal. */
-    var entries = ((window.AIV_TOC && window.AIV_TOC[curBook]) || []).filter(function (e) { return e[0] === "ms1" || e[0] === "ms2"; });
-    while (tocSelect.options.length > 1) tocSelect.remove(1);
-    entries.forEach(function (e) {
-      /* ms2 options are indented in the system picker with Braille Pattern
-         Blank characters (Kevin 29 Nov) — the iOS picker trims leading
-         non-breaking spaces, so only the first line kept its indent; U+2800
-         is not whitespace, so it survives the trim and renders as blank. */
-      var label = (e[0] === "ms2" ? "\u2800\u2800\u2800\u2800" : "") + e[1] + "  (" + e[4] + ")";
-      var o = el("option", "", label);
-      o.value = href(curBook, e[2]) + "#v" + e[3];
-      tocSelect.appendChild(o);
+
+  /* Kevin 7 Dec: open the left book menu from the floating button, exactly as
+     the menu button does (mobile: search hidden and unfocused, About first).
+     The current book is expanded in the panel, with the current chapter (or
+     section, in the section list) marked and scrolled into view. On desktop,
+     where the panel can already be open beside the text, the button toggles
+     it closed, as the book title does. */
+  function panelIdForBook(bookId) {
+    if (cells[bookId]) return bookId;
+    if (order === "tanakh") { var g = groupOf(bookId); if (g && cells[g]) return g; }
+    return null;
+  }
+  function markPanelSection() {
+    if (!pop) return;
+    var links = pop.querySelectorAll(".panel-ms1-link");
+    Array.prototype.forEach.call(links, function (a) { a.removeAttribute("aria-current"); });
+    /* The governing section: the last entry of this book at or before the
+       current chapter (and verse, when Book Mode knows the section). */
+    var ch = parseInt(curCh, 10) || 0, vs = 1;
+    if (isBookMode() && useSectionView && curSection && curSection.startCh === ch) vs = curSection.startV || 1;
+    var best = null;
+    Array.prototype.forEach.call(links, function (a) {
+      var m = (a.getAttribute("href") || "").match(/\/read\/([A-Z0-9]+)\/(\d+)(?:#v(\d+))?/);
+      if (!m || m[1] !== curBook) return;
+      var c = parseInt(m[2], 10), v = m[3] ? parseInt(m[3], 10) : 1;
+      if (c < ch || (c === ch && v <= vs)) best = a;
     });
-    tocSelect.style.display = entries.length ? "" : "none";
-    tocSelect.value = "";
+    if (best) best.setAttribute("aria-current", "true");
+    return best;
+  }
+  function revealCurrentInPanel() {
+    var id = panelIdForBook(curBook);
+    if (!id) return;
+    if (openId !== id) showGrid(id, false);
+    var sec = markPanelSection();
+    var target = null;
+    if (sec && sec.offsetParent !== null) target = sec;
+    if (!target) {
+      var grids = pop ? pop.querySelectorAll(".panel-view-chapters") : [];
+      for (var i = 0; i < grids.length && !target; i++) {
+        if (grids[i].hidden) continue;
+        target = grids[i].querySelector('[aria-current="page"]');
+      }
+    }
+    if (!target && cells[id]) target = cells[id].a;
+    if (target) target.scrollIntoView({block: "center"});
+  }
+  function openPanelFromToc() {
+    var isOpen = body.classList.contains("panel-open");
+    if (isOpen && panelIsDocked()) { setOpen(false); return; }
+    lastFocus = tocFab;
+    if (!isOpen) setOpen(true, {search: false});
+    revealCurrentInPanel();
   }
   /* Lower navigation auto-hide on mobile (Kevin 29 Nov): the page indicator
      and the TOC button appear on tap and when a new page appears, and
@@ -2062,7 +2084,6 @@
   }
   function afterNavigation() {
     if (typeof fnModal !== "undefined" && !fnModal.hidden) closeFootnote();
-    if (!tocModal.hidden) closeToc();
     /* Below 1240px the panel is a modal: picking a chapter dismisses it. */
     if (!panelIsDocked() && body.classList.contains("panel-open")) setOpen(false, {focus: false});
     syncPanelChrome();
@@ -2258,73 +2279,6 @@
   aboutModal.addEventListener("keydown", function (e) {
     if (e.key !== "Tab") return;
     var f = Array.prototype.filter.call(aboutModal.querySelectorAll("button"), function (x) { return x.offsetParent !== null; });
-    if (!f.length) return;
-    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-  });
-  /* ---- table of contents modal (Kevin 28 Nov) ---- */
-  /* Outline of the selected book's ms1-ms4 master headings, d superscripts,
-     and qd postscripts, each with its reference, linking to the passage.
-     Data is window.AIV_TOC (read/toc-data.js); the modal follows the same
-     chrome, scrim, Escape, and focus-trap pattern as the About modal. */
-  var TOC_LEVEL = {ms1: 0, ms2: 1, ms3: 2, ms4: 3, d: 1, qd: 1, cls: 1};
-  var tocScrim = el("div", "toc-scrim"); tocScrim.hidden = true;
-  var tocModal = el("div", "toc-modal"); tocModal.hidden = true;
-  tocModal.setAttribute("role", "dialog"); tocModal.setAttribute("aria-modal", "true"); tocModal.setAttribute("aria-labelledby", "toc-title");
-  var tocHead = el("div", "toc-head");
-  var tocTitle = el("h2", "", "Table of Contents"); tocTitle.id = "toc-title";
-  var tocClose = el("button", "toc-close"); tocClose.type = "button"; tocClose.setAttribute("aria-label", "Close table of contents"); tocClose.innerHTML = ms('close');
-  tocHead.appendChild(tocTitle); tocHead.appendChild(tocClose);
-  var tocBody = el("div", "toc-body");
-  var tocFoot = el("div", "toc-foot");
-  var tocOk = el("button", "toc-ok", "Close"); tocOk.type = "button";
-  tocFoot.appendChild(tocOk);
-  tocModal.appendChild(tocHead); tocModal.appendChild(tocBody); tocModal.appendChild(tocFoot);
-  body.appendChild(tocScrim); body.appendChild(tocModal);
-  var tocReturnFocus = null;
-  function openToc(id) {
-    var b = byId[id]; if (!b) return;
-    /* The Table of Contents lists ms1 and ms2 only (Kevin 29 Nov); the
-       d/qd/cls/ms3/ms4 entries stay in the data for the corner tags and the
-       section flow, but are not listed here. */
-    var entries = ((window.AIV_TOC && window.AIV_TOC[id]) || []).filter(function (e) { return e[0] === "ms1" || e[0] === "ms2"; });
-    tocTitle.textContent = "Table of Contents · " + b[1];
-    tocBody.innerHTML = "";
-    if (!entries.length) {
-      tocBody.appendChild(el("p", "toc-empty", "No section headings in this book."));
-    } else {
-      var ul = el("ul", "toc-list");
-      entries.forEach(function (e) {
-        var li = el("li", "toc-item toc-l" + (TOC_LEVEL[e[0]] || 0));
-        var a = el("a");
-        a.href = href(b[0], e[2]) + "#v" + e[3];
-        a.appendChild(el("span", "toc-label", e[1]));
-        a.appendChild(el("span", "toc-ref", e[4]));
-        li.appendChild(a);
-        ul.appendChild(li);
-      });
-      tocBody.appendChild(ul);
-    }
-    tocReturnFocus = document.activeElement;
-    tocScrim.hidden = tocModal.hidden = false;
-    body.classList.add("toc-open");
-    panel.setAttribute("inert", ""); scrim.setAttribute("inert", "");
-    tocClose.focus();
-  }
-  function closeToc() {
-    tocScrim.hidden = tocModal.hidden = true;
-    body.classList.remove("toc-open");
-    panel.removeAttribute("inert"); scrim.removeAttribute("inert");
-    if (tocReturnFocus && tocReturnFocus.focus) tocReturnFocus.focus({preventScroll: true});
-    tocReturnFocus = null;
-  }
-  tocClose.addEventListener("click", closeToc);
-  tocOk.addEventListener("click", closeToc);
-  tocScrim.addEventListener("click", closeToc);
-  /* keep keyboard focus inside the open modal (same pattern as the panel) */
-  tocModal.addEventListener("keydown", function (e) {
-    if (e.key !== "Tab") return;
-    var f = Array.prototype.filter.call(tocModal.querySelectorAll("a[href],button"), function (x) { return x.offsetParent !== null; });
     if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
