@@ -144,6 +144,9 @@ main.text p.usfm-d{margin-top:calc(2 * .3333em);margin-bottom:calc(2 * .3333em)}
    rule hiding that b was removed, so it shows. No margin added here. */
 main.text p.usfm-d{font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-style:normal;font-variant-caps:normal;text-transform:uppercase;text-align:left;font-size:.88em;letter-spacing:.14em;line-height:1.6em}
 main.text p.usfm-d .usfm-nd{font-size:1.1364em;text-decoration:none} /* Name of God in a superscript at full 1em: 1.1364em of the .88em superscript (Kevin Dec 7) */
+/* Verse number / "chapter:verse" label inside a d line is not letter-spaced (Kevin Dec 10); only the
+   text after it keeps the d tracking. Resetting it also drops the trailing gap the tracking added after the label. */
+main.text p.usfm-d sup.usfm-v{letter-spacing:0}
 /* Postscript (qd) — Kevin 6 Dec 2026 (corrected): Vollkorn, left-aligned,
    uppercase, .88em, letter-spacing .14em, line-height 1.6em. Overrides the
    generated stylesheet's Vollkorn SC / lowercase for qd. The line break is
@@ -490,7 +493,11 @@ body.notfound{max-width:40rem;margin:3rem auto;padding:0 1rem;font-size:1rem}
 .panel button,.panel input{font-family:var(--sans)}
 /* d/qd/qs use Vollkorn SC (Kevin 14 Nov 10:33 PM). Vollkorn SC has no italic, so supplied words (add)
    inside them use Vollkorn italic with matching small caps; note letters keep Vollkorn. */
-main.text .usfm-d .usfm-add,main.text .usfm-qd .usfm-add,main.text .usfm-qs .usfm-add,main.text .usfm-cls .usfm-add{font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-style:italic;font-variant-caps:all-small-caps}
+/* Supplied words in d/qd/qs are uppercase (inherited text-transform) at the line's size; all-small-caps
+   on top of that shrank them to about 70% of the neighbouring capitals (Kevin Dec 10: "ARE" must match
+   the size of d). Keep Vollkorn italic, normal caps. cls keeps its small caps (lowercase text). */
+main.text .usfm-d .usfm-add,main.text .usfm-qd .usfm-add,main.text .usfm-qs .usfm-add{font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-style:italic;font-variant-caps:normal}
+main.text .usfm-cls .usfm-add{font-family:"Vollkorn",Georgia,"Times New Roman",serif;font-style:italic;font-variant-caps:all-small-caps}
 main.text .usfm-d .fn-call,main.text .usfm-qd .fn-call,main.text .usfm-cls .fn-call{font-family:"Vollkorn",Georgia,"Times New Roman",serif;text-transform:none}
 /* Never a highlight on the top-bar title or the panel close button, in any state (Kevin 15 Nov 12:07 AM):
    no focus ring, tap highlight, hover/active background or shadow. */

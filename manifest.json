@@ -5,7 +5,7 @@
   "language": "eng",
   "status": "draft",
   "doNotBadgeFinished": true,
-  "exportDate": "2026-12-07",
+  "exportDate": "2026-12-10",
   "usxVersion": "3.1",
   "usfmSpec": "https://docs.usfm.bible/usfm/3.1.1/index.html",
   "counts": {
@@ -21,7 +21,7 @@
       "file": "usx/GEN.usx",
       "chapters": 50,
       "verses": 1537,
-      "sha256": "64529df8f694f1d8520c509dc674093db0a112bcdd7ddb7e3129a03feb889c43"
+      "sha256": "d12415193e117e660317cb461ce0e5de056a297cf67adfcae904e526720a074a"
     },
     {
       "usfm": "EXO",
