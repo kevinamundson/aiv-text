@@ -633,7 +633,17 @@ body.read-pages .page{padding-bottom:0}
 body.read-pages .site{display:none}
 body.read-pages main.text{
   height:calc(100dvh - var(--bar) - 5rem);
-  column-gap:0;
+  /* Ink bleed room (Kevin 11 Dec): glyphs such as f overhang their advance
+     width, and at the end of a line that ink lands outside the column. With
+     no gap the overhang was cut off by the pane edge and drawn again at the
+     left edge of the next page. The pane now has --bleed of padding on each
+     side, pulled back out with an equal negative margin so the text measure
+     does not change, and the pages are separated by two bleeds (one from each
+     neighbour). reader.js reads the padding and gap, so page turns stay exact. */
+  --bleed:.5em;
+  margin-left:calc(-1 * var(--bleed));margin-right:calc(-1 * var(--bleed));
+  padding-left:var(--bleed);padding-right:var(--bleed);
+  column-gap:calc(2 * var(--bleed));
   overflow:hidden;
   margin-bottom:0;
 }
@@ -651,6 +661,11 @@ body.read-pages main.text{
   body.read-split main.text{
     height:calc(100dvh - var(--bar) - 5rem);
     column-gap:3rem;
+    /* same ink bleed room as Page view; the 3rem gap between pages is wider
+       than both bleeds, so neighbouring pages never touch the pane edge. */
+    --bleed:.5em;
+    margin-left:calc(-1 * var(--bleed));margin-right:calc(-1 * var(--bleed));
+    padding-left:var(--bleed);padding-right:var(--bleed);
     overflow:hidden;
     margin-bottom:0;
   }

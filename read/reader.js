@@ -1865,17 +1865,31 @@
        first column of the next, so the advance must include it or the pages
        drift by one gap per turn. */
     if (!isBookMode() || !mainText) return;
-    pageWidth = mainText.clientWidth;
+    /* The pane width can be fractional (percentage page widths); clientWidth
+       rounds it, and a rounded step drifts by the difference on every turn,
+       so the fractional layout width is used. */
+    pageWidth = mainText.getBoundingClientRect().width || mainText.clientWidth;
     if (!pageWidth) return;
     var cols = (readMode === "split") ? 2 : 1;
-    var gap = 0;
-    if (cols > 1) {
-      try { gap = parseFloat(getComputedStyle(mainText).columnGap) || 0; } catch (e) { gap = 0; }
-    }
-    var colW = (pageWidth - (cols - 1) * gap) / cols;
+    /* The pane has padding on each side (the ink bleed room, see reader.css),
+       so the columns fill the content box, not the whole client width. The
+       column gap also separates one page from the next (Page view: two
+       bleeds), so a page turn advances one content width plus one gap. */
+    var gap = 0, padL = 0, padR = 0;
+    try {
+      var mcs = getComputedStyle(mainText);
+      gap = parseFloat(mcs.columnGap) || 0;
+      padL = parseFloat(mcs.paddingLeft) || 0;
+      padR = parseFloat(mcs.paddingRight) || 0;
+    } catch (e) { gap = 0; }
+    var contentW = pageWidth - padL - padR;
+    var colW = (contentW - (cols - 1) * gap) / cols;
     mainText.style.columnWidth = colW + "px";
-    pageStep = pageWidth + (cols > 1 ? gap : 0);
-    totalPages = Math.max(1, Math.ceil((mainText.scrollWidth + gap) / pageStep));
+    pageStep = contentW + gap;
+    /* The last page ends at its last column; the trailing gap and padding are
+       not content, so the sum is reduced by both bleeds (minus a hair for
+       rounding) before it is divided by the step. */
+    totalPages = Math.max(1, Math.ceil((mainText.scrollWidth + gap - padL - padR) / pageStep - 0.01));
     if (pageIndex > totalPages - 1) pageIndex = totalPages - 1;
     mainText.scrollLeft = pageIndex * pageStep;
     updatePageBar();
@@ -1965,6 +1979,29 @@
   }
   /* Re-lay out pages when the viewport changes; a narrow viewport drops out
      of the split view back to scrolling. */
+  /* Re-lay out when the reading pane itself changes size (Kevin 11 Dec):
+     Split view widens .page to 72rem, and .page glides there over .35s
+     (max-width transition). If the layout ran during that glide, the column
+     width and page count were measured on a narrower pane and stayed wrong
+     until the window was resized. A ResizeObserver on main.text fires once
+     the pane has settled (and after any other size change of the pane, such
+     as a font-size or settings change), and re-runs the layout with the
+     current page index kept. Setting column width and scroll position does
+     not change the pane's own size, so this cannot loop. */
+  if (mainText && window.ResizeObserver) {
+    var paneLastW = -1, paneLastH = -1, paneRaf = 0;
+    var paneObserver = new ResizeObserver(function () {
+      if (paneRaf) return;
+      paneRaf = requestAnimationFrame(function () {
+        paneRaf = 0;
+        var w = mainText.clientWidth, h = mainText.clientHeight;
+        if (w === paneLastW && h === paneLastH) return;
+        paneLastW = w; paneLastH = h;
+        if (isBookMode()) { layoutPages(); updateBarTitle(); }
+      });
+    });
+    paneObserver.observe(mainText);
+  }
   window.addEventListener("resize", function () {
     if (readMode === "split" && !isDesktop()) { applyReadMode("scroll"); return; }
     if (isBookMode()) layoutPages();
