@@ -1979,6 +1979,29 @@
   }
   /* Re-lay out pages when the viewport changes; a narrow viewport drops out
      of the split view back to scrolling. */
+  /* Re-lay out when the reading pane itself changes size (Kevin 11 Dec):
+     Split view widens .page to 72rem, and .page glides there over .35s
+     (max-width transition). If the layout ran during that glide, the column
+     width and page count were measured on a narrower pane and stayed wrong
+     until the window was resized. A ResizeObserver on main.text fires once
+     the pane has settled (and after any other size change of the pane, such
+     as a font-size or settings change), and re-runs the layout with the
+     current page index kept. Setting column width and scroll position does
+     not change the pane's own size, so this cannot loop. */
+  if (mainText && window.ResizeObserver) {
+    var paneLastW = -1, paneLastH = -1, paneRaf = 0;
+    var paneObserver = new ResizeObserver(function () {
+      if (paneRaf) return;
+      paneRaf = requestAnimationFrame(function () {
+        paneRaf = 0;
+        var w = mainText.clientWidth, h = mainText.clientHeight;
+        if (w === paneLastW && h === paneLastH) return;
+        paneLastW = w; paneLastH = h;
+        if (isBookMode()) { layoutPages(); updateBarTitle(); }
+      });
+    });
+    paneObserver.observe(mainText);
+  }
   window.addEventListener("resize", function () {
     if (readMode === "split" && !isDesktop()) { applyReadMode("scroll"); return; }
     if (isBookMode()) layoutPages();
