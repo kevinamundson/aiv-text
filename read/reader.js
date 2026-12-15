@@ -2466,7 +2466,14 @@
         /* Selection is checked only at the start: a pen drag selects text as it
            moves, and that must not cancel the swipe. */
         lastFocus = document.querySelector(".bar-btn.menu") || lastFocus;
-        setOpen(true, {search: false});
+        /* Kevin 15 Dec: "When swiping the menu should open but not the
+           keyboard." On wide screens (1240px+, e.g. a 12.9-inch iPad in
+           landscape) the panel docks and setOpen focuses the search field,
+           which raises the on-screen keyboard. A swipe opens the menu
+           without focusing any text field; focus goes to the panel itself. */
+        setOpen(true, {search: false, focus: false});
+        if (!panel.hasAttribute("tabindex")) panel.setAttribute("tabindex", "-1");
+        panel.focus({preventScroll: true});
       } else if (s.kind === "close") {
         if (dx > 0 || !body.classList.contains("panel-open") || panelIsDocked()) return;
         setOpen(false);

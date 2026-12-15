@@ -291,6 +291,7 @@ body.read-pages .toc-fab, body.read-split .toc-fab{display:grid}
   animation:slidein .22s ease}
 @keyframes slidein{from{transform:translateX(-100%)}to{transform:none}}
 .panel.panel-static{animation:none} /* restored-open: no slide-in on a page load that keeps the panel open */
+.panel:focus{outline:none} /* swipe opens the panel and focuses it; no ring (Kevin 15 Dec) */
 html,body{overflow-x:clip}
 body.panel-open{overflow:hidden}
 body.panel-open .page{transform:translateX(min(6rem,12vw))}
