@@ -527,13 +527,20 @@ body.settings-open{overflow:hidden}
 .set-close{position:absolute;top:-.4rem;right:-.4rem;appearance:none;border:0;background:none;color:var(--muted);
   font-size:1.6rem;line-height:1;width:2.3rem;height:2.3rem;border-radius:50%;cursor:pointer}
 .set-close:hover{color:var(--ink)}
+/* Plain X (Kevin 14 Dec): no ring on pointer focus; keyboard focus keeps the
+   theme focus ring via :focus-visible (rule above). */
+.set-close:focus:not(:focus-visible){outline:none}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 0}
 .set-row.indent{padding-left:1.25rem}
 .set-label{font-size:1rem;color:var(--ink)}
 .set-sec{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:1.25rem 0 .25rem}
 .set-size{display:flex;align-items:center;gap:.75rem;flex:1;max-width:22rem}
 .set-step{appearance:none;width:2.5rem;height:2.5rem;flex:none;border:1px solid var(--rule);border-radius:.5rem;
-  background:var(--surface);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+  background:var(--surface);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0} /* SVG −/+ centred (Kevin 14 Dec) */
+.set-step svg{display:block;width:1.125rem;height:1.125rem}
+/* Settings dialog takes focus on open without showing a ring (Kevin 14 Dec) */
+.set-modal:focus{outline:none}
 .set-step:hover{background:rgba(0,0,0,.04)}
 .set-range{flex:1;min-width:0;accent-color:#3f4a5e}
 .set-font{font-family:var(--sans);font-size:16px;padding:.5rem 2rem .5rem .6rem;border:1px solid var(--rule);border-radius:.5rem;

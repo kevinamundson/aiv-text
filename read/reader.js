@@ -34,7 +34,7 @@
     });
     if (!head.querySelector('meta[name="theme-color"]')) {
       var m = document.createElement("meta");
-      m.name = "theme-color"; m.content = "#840000";
+      m.name = "theme-color"; m.content = "#f6f3ed"; /* default theme (museum); setThemeColor() follows the saved theme */
       head.appendChild(m);
     }
   })();
@@ -867,12 +867,22 @@
   function saveSettings() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
   }
+  /* Browser chrome / iPad status-bar colour (Kevin 14 Dec): the red #840000
+     theme-color is gone; the meta follows the reader theme's page background
+     (--bg): museum #f6f3ed, light #ffffff, dark #161616. */
+  var THEME_COLORS = window.aivThemeColors || {museum: "#f6f3ed", light: "#ffffff", dark: "#161616"};
+  function setThemeColor(theme) {
+    var c = THEME_COLORS[theme] || THEME_COLORS.museum;
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].content = c;
+  }
   function applySettings() {
     var f = settings.features;
     document.documentElement.dataset.theme = settings.theme;
     document.documentElement.style.setProperty("--fs", String(settings.fontSize / 100));
     body.dataset.font = settings.font;
     body.classList.toggle("justify", settings.justify);
+    setThemeColor(settings.theme);
     body.classList.toggle("hide-vn", !f.verseNumbers);
     body.classList.toggle("hide-master", !f.masterHeadings);
     body.classList.toggle("hide-headings", !f.headings);
@@ -902,6 +912,7 @@
   }
   var setScrim = el("div", "set-scrim"); setScrim.hidden = true;
   var setModal = el("div", "set-modal"); setModal.hidden = true;
+  setModal.tabIndex = -1; /* so the dialog itself can take focus on open (Kevin 14 Dec) */
   setModal.setAttribute("role", "dialog"); setModal.setAttribute("aria-modal", "true"); setModal.setAttribute("aria-labelledby", "set-title");
   var setHead = el("div", "set-head");
   var setTitle = el("h2", "", "Settings"); setTitle.id = "set-title";
@@ -912,9 +923,13 @@
   var sizeRow = el("div", "set-row");
   sizeRow.appendChild(el("span", "set-label", "Font Size"));
   var sizeCtl = el("div", "set-size");
-  var sizeMinus = el("button", "set-step", "−"); sizeMinus.type = "button"; sizeMinus.setAttribute("aria-label", "Decrease font size");
+  /* − and + are inline SVG strokes, centred by flex on the button, so their
+     placement does not depend on font glyph metrics (Kevin 14 Dec). */
+  var STEP_MINUS_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var STEP_PLUS_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var sizeMinus = el("button", "set-step"); sizeMinus.innerHTML = STEP_MINUS_SVG; sizeMinus.type = "button"; sizeMinus.setAttribute("aria-label", "Decrease font size");
   var sizeRange = el("input", "set-range"); sizeRange.type = "range"; sizeRange.min = "80"; sizeRange.max = "150"; sizeRange.step = "5"; sizeRange.setAttribute("aria-label", "Font size");
-  var sizePlus = el("button", "set-step", "+"); sizePlus.type = "button"; sizePlus.setAttribute("aria-label", "Increase font size");
+  var sizePlus = el("button", "set-step"); sizePlus.innerHTML = STEP_PLUS_SVG; sizePlus.type = "button"; sizePlus.setAttribute("aria-label", "Increase font size");
   sizeCtl.appendChild(sizeMinus); sizeCtl.appendChild(sizeRange); sizeCtl.appendChild(sizePlus);
   sizeRow.appendChild(sizeCtl);
   setBody.appendChild(sizeRow);
@@ -1050,9 +1065,12 @@
     if (toBottom) {
       setModal.scrollTop = setModal.scrollHeight;
       requestAnimationFrame(function () { setModal.scrollTop = setModal.scrollHeight; });
-      setClose.focus({preventScroll: true});
+      setModal.focus({preventScroll: true});
     } else {
-      setClose.focus();
+      /* Focus the dialog, not the close X: focusing the X drew its gold
+         :focus-visible ring (a circle, since the button is round) as soon
+         as Settings opened on iPad (Kevin 14 Dec). */
+      setModal.focus({preventScroll: true});
     }
   }
   /* Closing keeps the settings as they stand (they already applied live and
