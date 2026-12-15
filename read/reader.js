@@ -2399,4 +2399,106 @@
     if (!call || !isBookMode()) return;
     if (openFootnote(call)) e.preventDefault();
   });
+  /* Scroll view: swipe left to right on the reading pane to open the side
+     menu (Kevin 14 Dec). Touch only: touch events never come from a mouse,
+     and they still deliver touchend after the browser has claimed the
+     gesture for scrolling (pointer events get pointercancel instead).
+     Page and Split views keep their own horizontal swipes (page turns), so
+     this does nothing there. The menu is the left panel; it opens through
+     setOpen(), the same path the menu button uses, with the search field
+     hidden.
+     A swipe counts only when it:
+       - moves at least 60px to the right,
+       - is clearly horizontal (|dx| > 1.5 x |dy|), so vertical scrolling is never taken over,
+       - finishes within 700ms,
+       - uses a single finger.
+     Swipes that start within 24px of the left edge are left to iOS Safari's
+     own edge swipe-back. Swipes are ignored when they start in a text
+     selection or a form field, while Settings, About or a footnote pop-up
+     is open, or while the menu is already open.
+     Listeners are passive, so vertical scrolling is never blocked.
+     While the (overlay) menu is open, a right-to-left swipe on the menu or
+     its backdrop closes it, with the same thresholds. */
+  (function () {
+    if (!mainText) return;
+    var SWIPE_MIN_DX = 60, SWIPE_RATIO = 1.5, SWIPE_MAX_MS = 700, SWIPE_EDGE_PX = 24;
+    var sw = null;
+    function overlayOpen(m) { return m && !m.hidden; }
+    function anyModalOpen() {
+      return body.classList.contains("settings-open") ||
+        overlayOpen(typeof setModal !== "undefined" ? setModal : null) ||
+        overlayOpen(typeof aboutModal !== "undefined" ? aboutModal : null) ||
+        overlayOpen(typeof fnModal !== "undefined" ? fnModal : null);
+    }
+    function inSelection(node) {
+      var sel = window.getSelection && window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) return false;
+      try { return sel.containsNode(node, true); } catch (e) { return true; }
+    }
+    function touchstartLike(t, cx, cy, n) {
+      if (n !== 1) { if (sw) sw.multi = true; return; } /* more than one finger: not a swipe */
+      var q = {clientX: cx, clientY: cy};
+      var s = {x: q.clientX, y: q.clientY, t: Date.now(), multi: false, kind: null};
+      if (body.classList.contains("panel-open")) {
+        /* close swipe: only on the overlay menu or its backdrop, not the docked desktop panel */
+        if (!panelIsDocked() && t && t.closest && (panel.contains(t) || t === scrim) && !anyModalOpen()) s.kind = "close";
+      } else if (readMode === "scroll" && t && mainText.contains(t)) {
+        if (q.clientX > SWIPE_EDGE_PX && !anyModalOpen() && !inSelection(t) &&
+            !(t.closest && t.closest("input, textarea, select, [contenteditable]"))) s.kind = "open";
+      }
+      sw = s;
+    }
+    document.addEventListener("touchstart", function (e) {
+      var q = e.touches[0] || e.changedTouches[0];
+      touchstartLike(e.target, q.clientX, q.clientY, e.touches.length);
+    }, {passive: true, capture: true});
+    function touchendLike(cx, cy, target) {
+      if (!sw) return;
+      var s = sw; sw = null;
+      if (s.multi || !s.kind) return;
+      var q = {clientX: cx, clientY: cy};
+      var dx = q.clientX - s.x, dy = q.clientY - s.y;
+      if (Date.now() - s.t > SWIPE_MAX_MS) return;
+      if (Math.abs(dx) < SWIPE_MIN_DX || Math.abs(dx) <= Math.abs(dy) * SWIPE_RATIO) return;
+      if (anyModalOpen()) return;
+      if (s.kind === "open") {
+        if (dx < 0 || readMode !== "scroll" || body.classList.contains("panel-open")) return;
+        /* Selection is checked only at the start: a pen drag selects text as it
+           moves, and that must not cancel the swipe. */
+        lastFocus = document.querySelector(".bar-btn.menu") || lastFocus;
+        setOpen(true, {search: false});
+      } else if (s.kind === "close") {
+        if (dx > 0 || !body.classList.contains("panel-open") || panelIsDocked()) return;
+        setOpen(false);
+      }
+    }
+    document.addEventListener("touchend", function (e) {
+      if (!sw) return;
+      if (e.touches.length > 0) return; /* wait until the last finger lifts */
+      if (!e.changedTouches.length) { sw = null; return; }
+      touchendLike(e.changedTouches[0].clientX, e.changedTouches[0].clientY, e.target);
+    }, {passive: true, capture: true});
+    document.addEventListener("touchcancel", function () { sw = null; }, {passive: true, capture: true});
+    /* Pen: pen input sends pointer events but no touch events. A pen drag
+       that the browser takes over for scrolling ends in pointercancel, so the
+       last pointermove position is kept and judged there. A cancelled
+       vertical scroll fails the horizontal test, so it never opens the menu. */
+    var pen = null;
+    document.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "pen") return;
+      pen = {id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY};
+      touchstartLike(e.target, e.clientX, e.clientY, 1);
+    }, {passive: true, capture: true});
+    document.addEventListener("pointermove", function (e) {
+      if (pen && e.pointerId === pen.id) { pen.lx = e.clientX; pen.ly = e.clientY; }
+    }, {passive: true, capture: true});
+    function penEnd(e, cancelled) {
+      if (!pen || e.pointerId !== pen.id) return;
+      var x = cancelled ? pen.lx : e.clientX, y = cancelled ? pen.ly : e.clientY;
+      pen = null;
+      touchendLike(x, y, e.target);
+    }
+    document.addEventListener("pointerup", function (e) { if (e.pointerType === "pen") penEnd(e, false); }, {passive: true, capture: true});
+    document.addEventListener("pointercancel", function (e) { if (e.pointerType === "pen") penEnd(e, true); }, {passive: true, capture: true});
+  })();
 })();
