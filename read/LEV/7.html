@@ -10,12 +10,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..900;1,400..900&family=Vollkorn+SC:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 <link rel="stylesheet" href="/read/usfm.css?v=e21f7ac19d">
-<link rel="stylesheet" href="/read/reader.css?v=cdbe18c92f">
+<link rel="stylesheet" href="/read/reader.css?v=8cb2e34deb">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#840000">
+<meta name="theme-color" content="#f6f3ed">
+<script>
+/* Browser/status-bar colour follows the saved reader theme (Kevin 14 Dec):
+   museum #f6f3ed (default), light #ffffff, dark #161616. Runs before paint;
+   reader.js keeps it in step when the theme is changed in Settings. */
+(function(){var c={museum:"#f6f3ed",light:"#ffffff",dark:"#161616"},t="museum";
+try{var s=JSON.parse(localStorage.getItem("aiv-settings")||"null");if(s&&c[s.theme])t=s.theme;}catch(e){}
+window.aivThemeColors=c;document.querySelector('meta[name="theme-color"]').content=c[t];})();
+</script>
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aivbible.kevinamundson.me/read/LEV/7">
 <meta property="og:title" content="Leviticus 7 · AIV (draft)">
@@ -28,7 +36,7 @@
 <meta name="twitter:image" content="https://aivbible.kevinamundson.me/social-preview.png">
 <script src="/read/nav-data.js?v=b145e89f7e" defer></script>
 <script src="/read/toc-data.js?v=f238f2f6d9" defer></script>
-<script src="/read/reader.js?v=d5fd3c2589" defer></script>
+<script src="/read/reader.js?v=1671bf351c" defer></script>
 <link rel="alternate" type="application/xml" href="/usx/LEV.usx" title="USX source">
 </head>
 <body data-book="LEV" data-chapter="7">

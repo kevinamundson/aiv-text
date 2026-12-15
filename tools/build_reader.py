@@ -156,7 +156,15 @@ HEAD = """<!doctype html>
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#840000">
+<meta name="theme-color" content="#f6f3ed">
+<script>
+/* Browser/status-bar colour follows the saved reader theme (Kevin 14 Dec):
+   museum #f6f3ed (default), light #ffffff, dark #161616. Runs before paint;
+   reader.js keeps it in step when the theme is changed in Settings. */
+(function(){{var c={{museum:"#f6f3ed",light:"#ffffff",dark:"#161616"}},t="museum";
+try{{var s=JSON.parse(localStorage.getItem("aiv-settings")||"null");if(s&&c[s.theme])t=s.theme;}}catch(e){{}}
+window.aivThemeColors=c;document.querySelector('meta[name="theme-color"]').content=c[t];}})();
+</script>
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aivbible.kevinamundson.me/read/{book}/{chapter}">
 <meta property="og:title" content="{title}">
@@ -276,7 +284,15 @@ HEAD = """<!doctype html>
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#840000">
+<meta name="theme-color" content="#f6f3ed">
+<script>
+/* Browser/status-bar colour follows the saved reader theme (Kevin 14 Dec):
+   museum #f6f3ed (default), light #ffffff, dark #161616. Runs before paint;
+   reader.js keeps it in step when the theme is changed in Settings. */
+(function(){{var c={{museum:"#f6f3ed",light:"#ffffff",dark:"#161616"}},t="museum";
+try{{var s=JSON.parse(localStorage.getItem("aiv-settings")||"null");if(s&&c[s.theme])t=s.theme;}}catch(e){{}}
+window.aivThemeColors=c;document.querySelector('meta[name="theme-color"]').content=c[t];}})();
+</script>
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aivbible.kevinamundson.me/read/{book}/{chapter}">
 <meta property="og:title" content="{title}">
