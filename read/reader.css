@@ -29,7 +29,7 @@ body[data-font="times"]{font-family:"Times New Roman",Georgia,serif}
    Justify is prose only: poetry (q1-q4, and qr — right-aligned lines, including
    the centred Selah) stays out, and the d/qd superscripts/postscripts keep their
    flush-left ruling, and the cls colophon keeps its right-aligned ruling. */
-body.justify main.text p.scripture:not(.usfm-q1):not(.usfm-q2):not(.usfm-q3):not(.usfm-q4):not(.usfm-qr):not(.usfm-qc):not(.usfm-d):not(.usfm-qd):not(.usfm-cls){text-align:justify}
+body.justify main.text p.scripture:not(.usfm-q1):not(.usfm-q2):not(.usfm-q3):not(.usfm-q4):not(.usfm-qr):not(.usfm-qc):not(.usfm-d):not(.usfm-qd):not(.usfm-cls):not(.usfm-pc){text-align:justify}
 /* Material Symbols (Kevin 30 Nov): every site icon is a Google Fonts
    Material Symbols Outlined glyph. The font stylesheet supplies the base
    class (24px); these rules size each icon to match the SVG or character
@@ -192,6 +192,12 @@ main.text p.usfm-d:has(sup#v1){margin-bottom:0}
    line at its own size (0.8333em x the 1.6 line-height). (Kevin 16 Nov,
    found in the Genesis 49 preview check: no blank line before each son.) */
 main.text p.usfm-b{height:1.6em}
+/* Centered paragraph (pc), used for inscriptions such as Luke 23:38 (Kevin 25 Dec 2026:
+   "make sure that the css style sheet centers pc"). The generated stylesheet already sets
+   text-align:center, but the Justify Text rule above outranked it, and justify is on by
+   default, so pc was justified (left) instead of centered. pc is now excluded from that
+   rule, and this rule keeps it centered with no first-line indent in either setting. */
+main.text p.usfm-pc{text-align:center;text-indent:0}
 /* Running header and table-of-contents lines (h, toc1-3) are USX metadata for apps, not reading text:
    kept in the page (the verifier still checks them) but not displayed. */
 main.text :is(.usfm-h,.usfm-h1,.usfm-h2,.usfm-h3,.usfm-toc1,.usfm-toc2,.usfm-toc3,.usfm-toca1,.usfm-toca2,.usfm-toca3){display:none}
