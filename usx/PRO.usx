@@ -10,8 +10,6 @@
 <chapter number="1" style="c" sid="PRO 1"/>
 <para style="ms1">Prologue</para>
 <para style="mr">(1:1–6)</para>
-<para style="s1">The Beginning of Knowledge</para>
-<para style="r">(Proverbs 9:1–12)</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 1:1"/>The proverbs of Solomon son of David, </para>
 <para style="q2" vid="PRO 1:1">king of Israel: <verse eid="PRO 1:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 1:2"/>For knowing wisdom and discipline, </para>
@@ -25,15 +23,15 @@
 <para style="q1"><verse number="6" style="v" sid="PRO 1:6"/>to understand a proverb and a parable, </para>
 <para style="q2" vid="PRO 1:6">the words of the wise ones and their riddles. <verse eid="PRO 1:6"/></para>
 <para style="b" />
-<para style="ms1">Introduction</para>
-<para style="mr">(1:7–9:18)</para>
 <para style="ms2">Proem<note caller="+" style="f"><char style="fr" closed="false">1.7 </char><char style="ft" closed="false"> Proem (or </char><char style="fq" closed="false">Prooemium</char><char style="ft" closed="false">): A formal, brief preliminary statement or introduction that stands within the main body of the work, immediately preceding a specific chapter, discourse, or primary division. It is distinct from the Preface (or Foreword), which is a single, comprehensive introductory text placed at the front of the entire book. In ancient and classical writing, the proem’s function was primarily rhetorical: to capture the reader’s attention (captatio benevolentiae), state the specific subject or thesis of the immediately following discourse, and smooth the transition between major sections, often by briefly restating the work’s overall purpose as it relates to the new segment.</char></note></para>
 <para style="mr">(1:7)</para>
 <para style="b" />
 <para style="qc"><verse number="7" style="v" sid="PRO 1:7"/>The fear of YHWH <char style="add">is</char> the beginning of knowledge; </para>
 <para style="qc" vid="PRO 1:7">wisdom and instruction fools<note caller="+" style="f"><char style="fr" closed="false">1.7 </char><char style="ft" closed="false"> The Hebrew words rendered as </char><char style="fq" closed="false">fool</char><char style="ft" closed="false"> in Proverbs denote one who is morally deficient.</char></note> have despised. <verse eid="PRO 1:7"/></para>
 <para style="b" />
-<para style="s1">The Enticement of Sin</para>
+<para style="ms1">Introduction</para>
+<para style="mr">(1:8–9:18)</para>
+<para style="s1">First Paternal Appeal: Do Not Join Those Greedy for Unjust Gain</para>
 <para style="q1"><verse number="8" style="v" sid="PRO 1:8"/>Hear, my son, the discipline of your father, </para>
 <para style="q2" vid="PRO 1:8">and do not forsake the instruction of your mother. <verse eid="PRO 1:8"/></para>
 <para style="q1"><verse number="9" style="v" sid="PRO 1:9"/>For a garland of grace they <char style="add">are</char> to your head, </para>
@@ -59,7 +57,7 @@
 <para style="q2" vid="PRO 1:18">they lurk for their own souls. <verse eid="PRO 1:18"/></para>
 <para style="q1"><verse number="19" style="v" sid="PRO 1:19"/>Such <char style="add">are</char> the ways of everyone being greedy for dishonest gain—</para>
 <para style="q2" vid="PRO 1:19">the soul of its masters it takes away. <verse eid="PRO 1:19"/></para>
-<para style="s1">Wisdom Calls Aloud</para>
+<para style="s1">First Wisdom Appeal</para>
 <para style="q1"><verse number="20" style="v" sid="PRO 1:20"/>Wisdom calls aloud in the street; </para>
 <para style="q2" vid="PRO 1:20">in the open squares she gives forth her voice. <verse eid="PRO 1:20"/></para>
 <para style="q1"><verse number="21" style="v" sid="PRO 1:21"/>At the head of the clamoring<note caller="+" style="f"><char style="fr" closed="false">1.21 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">From the top of the wall</char><char style="ft" closed="false"> or </char><char style="fq" closed="false">In the main concourse</char></note> she cries out; </para>
@@ -95,7 +93,7 @@
 <para style="q2" vid="PRO 1:33">and will be at ease from the dread of evil.” <verse eid="PRO 1:33"/></para>
 <chapter eid="PRO 1"/>
 <chapter number="2" style="c" sid="PRO 2"/>
-<para style="s1">The Benefits of Wisdom</para>
+<para style="s1">Second Paternal Appeal: Get Wisdom</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 2:1"/>My son, if you receive my words </para>
 <para style="q2" vid="PRO 2:1">and you treasure my commandments within you, <verse eid="PRO 2:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 2:2"/>to make your ear attentive to wisdom, </para>
@@ -146,7 +144,7 @@
 <para style="q2" vid="PRO 2:22">will be plucked out from it. <verse eid="PRO 2:22"/></para>
 <chapter eid="PRO 2"/>
 <chapter number="3" style="c" sid="PRO 3"/>
-<para style="s1">Trust in Yahweh with All Your Heart</para>
+<para style="s1">Third Paternal Appeal: Fear Yahweh</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 3:1"/>My son, do not forget my law, </para>
 <para style="q2" vid="PRO 3:1">and let your heart keep my commandments. <verse eid="PRO 3:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 3:2"/>For length of days and years of life and peace </para>
@@ -175,7 +173,7 @@
 <para style="q2" vid="PRO 3:11">and do not be grieved by His reproof, <note caller="+" style="f"><char style="fr" closed="false">3.11 </char><char style="ft" closed="false"> LXX </char><char style="fq" closed="false">and do not lose heart when He rebukes</char><char style="ft" closed="false">; cited in Hebrews 12:5</char></note><verse eid="PRO 3:11"/></para>
 <para style="q1"><verse number="12" style="v" sid="PRO 3:12"/>for whom YHWH loves, He reproves, </para>
 <para style="q2" vid="PRO 3:12">even as a father the son he is pleased with.<note caller="+" style="f"><char style="fr" closed="false">3.12 </char><char style="ft" closed="false"> LXX </char><char style="fq" closed="false">For whom the Lord loves, he rebukes, and He flogs every son He receives</char><char style="ft" closed="false">; cited in Hebrews 12:6</char></note> <verse eid="PRO 3:12"/></para>
-<para style="s1">The Blessings of Wisdom</para>
+<para style="s1">A Hymn to Wisdom</para>
 <para style="q1"><verse number="13" style="v" sid="PRO 3:13"/>Blessed <char style="add">is</char> the man <char style="add">who</char> has found wisdom, </para>
 <para style="q2" vid="PRO 3:13">and the man <char style="add">who</char> brings forth understanding, <verse eid="PRO 3:13"/></para>
 <para style="q1"><verse number="14" style="v" sid="PRO 3:14"/>for better <char style="add">is</char> the profit from her than profits of silver, </para>
@@ -194,6 +192,7 @@
 <para style="q1"><verse number="20" style="v" sid="PRO 3:20"/>by His knowledge the depths have been broken up, </para>
 <para style="q2" vid="PRO 3:20">and the clouds dripped dew. <verse eid="PRO 3:20"/></para>
 <para style="b" />
+<para style="s1">Fourth Paternal Appeal: Walk Securely in Wisdom</para>
 <para style="q1"><verse number="21" style="v" sid="PRO 3:21"/>My son, do not do let them depart from your eyes; </para>
 <para style="q2" vid="PRO 3:21">keep watch over wisdom and discretion, <verse eid="PRO 3:21"/></para>
 <para style="q1"><verse number="22" style="v" sid="PRO 3:22"/>and they will be life for your soul, </para>
@@ -229,7 +228,7 @@
 <para style="q2" vid="PRO 3:35">and fools are held up <char style="add">to</char> disgrace. <verse eid="PRO 3:35"/></para>
 <chapter eid="PRO 3"/>
 <chapter number="4" style="c" sid="PRO 4"/>
-<para style="s1">A Father’s Instruction</para>
+<para style="s1">Fifth Paternal Appeal: Wisdom Is a Tradition Worth Maintaining</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 4:1"/>Hear, <char style="add">my</char> sons, the discipline of a father, </para>
 <para style="q2" vid="PRO 4:1">and pay attention to know understanding. <verse eid="PRO 4:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 4:2"/>For good teaching I have given to you⁺; </para>
@@ -250,6 +249,7 @@
 <para style="q1"><verse number="9" style="v" sid="PRO 4:9"/>She will give to your head a wreath of grace; </para>
 <para style="q2" vid="PRO 4:9">a crown of beauty she will deliver to you.” <verse eid="PRO 4:9"/></para>
 <para style="b" />
+<para style="s1">Sixth Paternal Appeal: The Two Ways</para>
 <para style="q1"><verse number="10" style="v" sid="PRO 4:10"/>Hear, my son, and receive my sayings, </para>
 <para style="q2" vid="PRO 4:10">and the years of life will be multiplied for you. <verse eid="PRO 4:10"/></para>
 <para style="q1"><verse number="11" style="v" sid="PRO 4:11"/>In the way of wisdom I have instructed you; </para>
@@ -273,6 +273,7 @@
 <para style="q1"><verse number="19" style="v" sid="PRO 4:19"/>The way of the wicked <char style="add">is</char> like the darkness—</para>
 <para style="q2" vid="PRO 4:19">they do not know over what they stumble. <verse eid="PRO 4:19"/></para>
 <para style="b" />
+<para style="s1">Seventh Paternal Appeal: Maintain a Heart of Wisdom</para>
 <para style="q1"><verse number="20" style="v" sid="PRO 4:20"/>My son, pay attention to my words; </para>
 <para style="q2" vid="PRO 4:20">incline your ear to my sayings. <verse eid="PRO 4:20"/></para>
 <para style="q1"><verse number="21" style="v" sid="PRO 4:21"/>Do not let them depart from your eyes—</para>
@@ -291,7 +292,7 @@
 <para style="q2" vid="PRO 4:27">turn aside your foot from evil. <verse eid="PRO 4:27"/></para>
 <chapter eid="PRO 4"/>
 <chapter number="5" style="c" sid="PRO 5"/>
-<para style="s1">Avoiding Immorality</para>
+<para style="s1">Eighth Paternal Appeal: Sexuality</para>
 <para style="r">(Leviticus 20:10–21; 1 Corinthians 5:1–8)</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 5:1"/>My son, pay attention to my wisdom, </para>
 <para style="q2" vid="PRO 5:1"><char style="add">and</char> to my understanding incline your ear, <verse eid="PRO 5:1"/></para>
@@ -344,7 +345,7 @@
 <para style="q2" vid="PRO 5:23">and in the abundance of his folly he shall go astray. <verse eid="PRO 5:23"/></para>
 <chapter eid="PRO 5"/>
 <chapter number="6" style="c" sid="PRO 6"/>
-<para style="s1">Warnings against Foolishness</para>
+<para style="s1">Warnings Relating to Securing Debt, Sloth, and Sowing Discord</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 6:1"/>My son, if you have been surety for your neighbor, </para>
 <para style="q2" vid="PRO 6:1"><char style="add">or</char> have struck your hand for the stranger, <verse eid="PRO 6:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 6:2"/><char style="add">or</char> have been lured by the words of your mouth, </para>
@@ -389,7 +390,7 @@
 <para style="li1"><verse number="19" style="v" sid="PRO 6:19"/>one breathing out lies, a witness of falsehood, </para>
 <para style="li1" vid="PRO 6:19">and one sending forth contentions between brothers. <verse eid="PRO 6:19"/></para>
 <para style="b" />
-<para style="s1">Warnings against Adultery</para>
+<para style="s1">Ninth Paternal Appeal: Adultery Leads to Ruin</para>
 <para style="q1"><verse number="20" style="v" sid="PRO 6:20"/>Keep, my son, the commandment of your father, </para>
 <para style="q2" vid="PRO 6:20">and do not forsake the law of your mother. <verse eid="PRO 6:20"/></para>
 <para style="q1"><verse number="21" style="v" sid="PRO 6:21"/>Bind them upon your heart continually; </para>
@@ -427,7 +428,7 @@
 <para style="q2" vid="PRO 6:35">and he will not consent, though you may multiply the bribe. <verse eid="PRO 6:35"/></para>
 <chapter eid="PRO 6"/>
 <chapter number="7" style="c" sid="PRO 7"/>
-<para style="s1">Warnings about the Adulteress</para>
+<para style="s1">Tenth Paternal Appeal: Keep Away from Temptations to Adultery</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 7:1"/>My son, keep my words </para>
 <para style="q2" vid="PRO 7:1">and treasure my commandments within you. <verse eid="PRO 7:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 7:2"/>Keep my commandments and live, </para>
@@ -492,7 +493,7 @@
 <para style="q2" vid="PRO 7:27">going down to the chambers of death. <verse eid="PRO 7:27"/></para>
 <chapter eid="PRO 7"/>
 <chapter number="8" style="c" sid="PRO 8"/>
-<para style="s1">The Excellence of Wisdom</para>
+<para style="s1">Second Wisdom Appeal</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 8:1"/>Does not wisdom cry out, </para>
 <para style="q2" vid="PRO 8:1">and understanding give forth her voice? <verse eid="PRO 8:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 8:2"/>At the head of the heights, beside the road, </para>
@@ -577,7 +578,7 @@
 <para style="q2" vid="PRO 8:36">all those hating me love death.” <verse eid="PRO 8:36"/></para>
 <chapter eid="PRO 8"/>
 <chapter number="9" style="c" sid="PRO 9"/>
-<para style="s1">The Way of Wisdom</para>
+<para style="s1">Lady Wisdom and Lady Folly</para>
 <para style="r">(Proverbs 1:1–7)</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 9:1"/>Wisdom has built her house; </para>
 <para style="q2" vid="PRO 9:1">she has hewn out<note caller="+" style="f"><char style="fr" closed="false">9.1 </char><char style="ft" closed="false"> Hebrew; LXX, Syriac, and Aramaic Targum </char><char style="fq" closed="false">she has set up</char></note> her seven pillars. <verse eid="PRO 9:1"/></para>
@@ -605,7 +606,7 @@
 <para style="q2" vid="PRO 9:11">and years of life will be added to you. <verse eid="PRO 9:11"/></para>
 <para style="q1"><verse number="12" style="v" sid="PRO 9:12"/>If you have been wise, you have been wise for yourself, </para>
 <para style="q2" vid="PRO 9:12">and <char style="add">if</char> you have scoffed, you will bear <char style="add">it</char> for yourself alone. <verse eid="PRO 9:12"/></para>
-<para style="s1">The Way of Folly</para>
+<para style="b" />
 <para style="q1"><verse number="13" style="v" sid="PRO 9:13"/>The woman of foolishness roars; </para>
 <para style="q2" vid="PRO 9:13"><char style="add">she is</char> simple, and she has not known anything. <verse eid="PRO 9:13"/></para>
 <para style="q1"><verse number="14" style="v" sid="PRO 9:14"/>And she sits at the door of her house, </para>
@@ -622,7 +623,6 @@
 <chapter number="10" style="c" sid="PRO 10"/>
 <para style="ms1">Collection of Solomon I</para>
 <para style="mr">(10:1–22:16)</para>
-<para style="s1">Solomon’s Proverbs: The Wise Son</para>
 <para style="m"><verse number="1" style="v" sid="PRO 10:1"/>The Proverbs of Solomon: </para>
 <para style="b" />
 <para style="q1" vid="PRO 10:1">A wise son makes a father glad, </para>
@@ -722,8 +722,6 @@
 <para style="q2" vid="PRO 10:32">and the mouth of the wicked ones, perversity. <verse eid="PRO 10:32"/></para>
 <chapter eid="PRO 10"/>
 <chapter number="11" style="c" sid="PRO 11"/>
-<para style="s1">Dishonest Scales</para>
-<para style="r">(Deuteronomy 25:13–16; Ezekiel 45:10–12)</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 11:1"/>Scales of deceit <char style="add">are</char> an abomination to YHWH, </para>
 <para style="q2" vid="PRO 11:1">and a whole stone <char style="add">is</char> His delight. <verse eid="PRO 11:1"/></para>
 <para style="b" />
@@ -818,7 +816,6 @@
 <para style="q2" vid="PRO 11:31">surely also the ungodly and the sinner! <note caller="+" style="f"><char style="fr" closed="false">11.31 </char><char style="ft" closed="false"> LXX </char><char style="fq" closed="false">If it is hard for the righteous to be saved, what will become of the ungodly and the sinner?</char><char style="ft" closed="false"> Cited in 1 Peter 4:18</char></note><verse eid="PRO 11:31"/></para>
 <chapter eid="PRO 11"/>
 <chapter number="12" style="c" sid="PRO 12"/>
-<para style="s1">Loving Discipline and Knowledge</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 12:1"/>The one loving discipline is loving knowledge, </para>
 <para style="q2" vid="PRO 12:1">and the one hating correction <char style="add">is</char> stupid. <verse eid="PRO 12:1"/></para>
 <para style="b" />
@@ -904,7 +901,6 @@
 <para style="q2" vid="PRO 12:28">and in <char style="add">its</char> pathway <char style="add">is</char> no death. <verse eid="PRO 12:28"/></para>
 <chapter eid="PRO 12"/>
 <chapter number="13" style="c" sid="PRO 13"/>
-<para style="s1">A Father’s Discipline</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 13:1"/>A son <char style="add">is</char> wise <char style="add">by</char> the discipline of his father, </para>
 <para style="q2" vid="PRO 13:1">and a mocker does not listen to rebuke. <verse eid="PRO 13:1"/></para>
 <para style="b" />
@@ -981,7 +977,6 @@
 <para style="q2" vid="PRO 13:25">and the belly of the wicked will be lacking. <verse eid="PRO 13:25"/></para>
 <chapter eid="PRO 13"/>
 <chapter number="14" style="c" sid="PRO 14"/>
-<para style="s1">The Wise Woman</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 14:1"/>The wisest of women builds her house, </para>
 <para style="q2" vid="PRO 14:1">and a foolish woman with her own hands tears it down. <verse eid="PRO 14:1"/></para>
 <para style="b" />
@@ -1088,7 +1083,6 @@
 <para style="q2" vid="PRO 14:35">and his wrath is to one causing shame. <verse eid="PRO 14:35"/></para>
 <chapter eid="PRO 14"/>
 <chapter number="15" style="c" sid="PRO 15"/>
-<para style="s1">A Gentle Answer Turns Away Wrath</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 15:1"/>A tender answer turns away rage, </para>
 <para style="q2" vid="PRO 15:1">and a word of pain raises up anger. <verse eid="PRO 15:1"/></para>
 <para style="b" />
@@ -1189,7 +1183,6 @@
 <para style="q2" vid="PRO 15:33">and before the face of honor <char style="add">is</char> humility. <verse eid="PRO 15:33"/></para>
 <chapter eid="PRO 15"/>
 <chapter number="16" style="c" sid="PRO 16"/>
-<para style="s1">The Reply of the Tongue Is from Yahweh</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 16:1"/>The plans of the heart <char style="add">are</char> unto man, </para>
 <para style="q2" vid="PRO 16:1">and from YHWH <char style="add">is</char> the answer of the tongue. <verse eid="PRO 16:1"/></para>
 <para style="b" />
@@ -1290,7 +1283,6 @@
 <para style="q2" vid="PRO 16:33">and all its judgment <char style="add">is</char> from YHWH. <verse eid="PRO 16:33"/></para>
 <chapter eid="PRO 16"/>
 <chapter number="17" style="c" sid="PRO 17"/>
-<para style="s1">Better a Dry Morsel in Quietness</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 17:1"/>Better <char style="add">is</char> a dry morsel and quietness with it, </para>
 <para style="q2" vid="PRO 17:1">than a house full of feasting<note caller="+" style="f"><char style="fr" closed="false">17.1 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">sacrifices</char></note> with strife. <verse eid="PRO 17:1"/></para>
 <para style="b" />
@@ -1376,7 +1368,6 @@
 <para style="q2" vid="PRO 17:28">one shutting his lips discerning. <verse eid="PRO 17:28"/></para>
 <chapter eid="PRO 17"/>
 <chapter number="18" style="c" sid="PRO 18"/>
-<para style="s1">The Selfishness of the Unfriendly</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 18:1"/>The one separating himself seeks his own desire, </para>
 <para style="q2" vid="PRO 18:1">against all sound wisdom he breaks out. <verse eid="PRO 18:1"/></para>
 <para style="b" />
@@ -1450,7 +1441,6 @@
 <para style="q2" vid="PRO 18:24">and there is a lover adhering more than a brother. <verse eid="PRO 18:24"/></para>
 <chapter eid="PRO 18"/>
 <chapter number="19" style="c" sid="PRO 19"/>
-<para style="s1">The Man of Integrity</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 19:1"/>Better <char style="add">is</char> one being poor walking in his integrity </para>
 <para style="q2" vid="PRO 19:1">than the one crooked <char style="add">in</char> his lips, and he <char style="add">is</char> a fool. <verse eid="PRO 19:1"/></para>
 <para style="b" />
@@ -1541,7 +1531,6 @@
 <para style="q2" vid="PRO 19:29">and beatings for the back of fools. <verse eid="PRO 19:29"/></para>
 <chapter eid="PRO 19"/>
 <chapter number="20" style="c" sid="PRO 20"/>
-<para style="s1">Wine Is a Mocker</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 20:1"/>Wine <char style="add">is</char> a mocker, strong drink a brawler, </para>
 <para style="q2" vid="PRO 20:1">and anyone led astray by it is not wise. <verse eid="PRO 20:1"/></para>
 <para style="b" />
@@ -1633,8 +1622,6 @@
 <para style="q2" vid="PRO 20:30">and beatings, the chambers of the belly. <verse eid="PRO 20:30"/></para>
 <chapter eid="PRO 20"/>
 <chapter number="21" style="c" sid="PRO 21"/>
-<para style="s1">The King’s Heart</para>
-<para style="r">(Psalm 21:1–13)</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 21:1"/>Channels of water <char style="add">is</char> the heart of a king in the hand of YHWH; </para>
 <para style="q2" vid="PRO 21:1">upon all that He wishes, He stretches it out. <verse eid="PRO 21:1"/></para>
 <para style="b" />
@@ -1728,7 +1715,6 @@
 <para style="q2" vid="PRO 21:31">and the victory <char style="add">is</char> of YHWH. <verse eid="PRO 21:31"/></para>
 <chapter eid="PRO 21"/>
 <chapter number="22" style="c" sid="PRO 22"/>
-<para style="s1">A Good Name</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 22:1"/>A name to be chosen <char style="add">is</char> greater than wealth; </para>
 <para style="q2" vid="PRO 22:1">favor is better than silver and gold. <verse eid="PRO 22:1"/></para>
 <para style="b" />
@@ -1777,10 +1763,9 @@
 <para style="q1"><verse number="16" style="v" sid="PRO 22:16"/>The one oppressing the poor, to increase for himself, giving to a rich one, </para>
 <para style="q2" vid="PRO 22:16">surely <char style="add">is</char> unto poverty. <verse eid="PRO 22:16"/></para>
 <para style="b" />
-<para style="ms2">Words of the Wise Vol. I</para>
+<para style="ms2">Words of the Wise, Vol. I</para>
 <para style="mr">(22:17–24:22)</para>
-<para style="s1">Thirty Sayings of the Wise</para>
-<para style="s1">Saying 1</para>
+<para style="s2">Prologue to the Thirty Sayings</para>
 <para style="q1"><verse number="17" style="v" sid="PRO 22:17"/>Incline your ear and hear the words of the wise ones, </para>
 <para style="q2" vid="PRO 22:17">and set your heart to my knowledge; <verse eid="PRO 22:17"/></para>
 <para style="q1"><verse number="18" style="v" sid="PRO 22:18"/>for <char style="add">it is</char> pleasant when you guard them in your belly; </para>
@@ -1791,46 +1776,44 @@
 <para style="q2" vid="PRO 22:20">of counsels and knowledge, <verse eid="PRO 22:20"/></para>
 <para style="q1"><verse number="21" style="v" sid="PRO 22:21"/>to make you know the truth of the words of faithfulness, </para>
 <para style="q2" vid="PRO 22:21">to return words of faithfulness to those sending you? <verse eid="PRO 22:21"/></para>
-<para style="s1">Saying 2</para>
+<para style="s2">Saying 1</para>
 <para style="q1"><verse number="22" style="v" sid="PRO 22:22"/>You must not rob a poor one because he <char style="add">is</char> poor, </para>
 <para style="q2" vid="PRO 22:22">and do not oppress an afflicted one at the gate. <verse eid="PRO 22:22"/></para>
 <para style="q1"><verse number="23" style="v" sid="PRO 22:23"/>For YHWH will fight their fight, </para>
 <para style="q2" vid="PRO 22:23">and will rob the soul of those robbing them. <verse eid="PRO 22:23"/></para>
-<para style="s1">Saying 3</para>
+<para style="s2">Saying 2</para>
 <para style="q1"><verse number="24" style="v" sid="PRO 22:24"/>Do not make friends with an owner of anger, </para>
 <para style="q2" vid="PRO 22:24">and with a man of rage do not go in, <verse eid="PRO 22:24"/></para>
 <para style="q1"><verse number="25" style="v" sid="PRO 22:25"/>lest you learn his ways </para>
 <para style="q2" vid="PRO 22:25">and receive a snare for your soul. <verse eid="PRO 22:25"/></para>
-<para style="s1">Saying 4</para>
+<para style="s2">Saying 3</para>
 <para style="q1"><verse number="26" style="v" sid="PRO 22:26"/>Do not be among those striking hands </para>
 <para style="q2" vid="PRO 22:26">in the pledging <char style="add">for</char> loans. <verse eid="PRO 22:26"/></para>
 <para style="q1"><verse number="27" style="v" sid="PRO 22:27"/>If there is nothing unto you to repay, </para>
 <para style="q2" vid="PRO 22:27">why should he take your bed from under you? <verse eid="PRO 22:27"/></para>
-<para style="s1">Saying 5</para>
+<para style="s2">Saying 4</para>
 <para style="q1"><verse number="28" style="v" sid="PRO 22:28"/>Do not remove a boundary of old, </para>
 <para style="q2" vid="PRO 22:28">which your fathers have made. <verse eid="PRO 22:28"/></para>
-<para style="s1">Saying 6</para>
+<para style="s2">Saying 5</para>
 <para style="q1"><verse number="29" style="v" sid="PRO 22:29"/>Do you see a man quick in his work? </para>
 <para style="q2" vid="PRO 22:29">Before the face of kings he will stand; </para>
 <para style="q2" vid="PRO 22:29">he will not stand before the face of obscure ones. <verse eid="PRO 22:29"/></para>
 <chapter eid="PRO 22"/>
 <chapter number="23" style="c" sid="PRO 23"/>
-<para style="s1">True Riches</para>
-<para style="r">(1 Timothy 6:17–19; James 5:1–6)</para>
-<para style="s1">Saying 7</para>
+<para style="s2">Saying 6</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 23:1"/>When you sit down to eat with a ruler, </para>
 <para style="q2" vid="PRO 23:1">discern carefully what is before your face,<note caller="+" style="f"><char style="fr" closed="false">23.1 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">who is before your face</char></note> <verse eid="PRO 23:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 23:2"/>and put a knife to your throat </para>
 <para style="q2" vid="PRO 23:2">if you are an owner of an appetite. <verse eid="PRO 23:2"/></para>
 <para style="q1"><verse number="3" style="v" sid="PRO 23:3"/>You should not mark out his delicacies, </para>
 <para style="q2" vid="PRO 23:3">for it is bread of lies. <verse eid="PRO 23:3"/></para>
-<para style="s1">Saying 8</para>
+<para style="s2">Saying 7</para>
 <para style="q1"><verse number="4" style="v" sid="PRO 23:4"/>Do not toil to become rich, </para>
 <para style="q2" vid="PRO 23:4">cease from your own understanding. <verse eid="PRO 23:4"/></para>
 <para style="q1"><verse number="5" style="v" sid="PRO 23:5"/>Will you make your eyes fly onto it, and it is not there? </para>
 <para style="q2" vid="PRO 23:5">For it certainly makes for itself wings like an eagle </para>
 <para style="q2" vid="PRO 23:5"><char style="add">and</char> flies away <char style="add">to</char> the heavens! <verse eid="PRO 23:5"/></para>
-<para style="s1">Saying 9</para>
+<para style="s2">Saying 8</para>
 <para style="q1"><verse number="6" style="v" sid="PRO 23:6"/>Do not eat the bread of one evil of eye, </para>
 <para style="q2" vid="PRO 23:6">and do not mark out his delicacies. <note caller="+" style="f"><char style="fr" closed="false">23.6 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">of one who is stingy</char></note><verse eid="PRO 23:6"/></para>
 <para style="q1"><verse number="7" style="v" sid="PRO 23:7"/>For like one who calculates in his soul, </para>
@@ -1839,40 +1822,40 @@
 <para style="q2" vid="PRO 23:7">and his heart <char style="add">is</char> not with you. <verse eid="PRO 23:7"/></para>
 <para style="q1"><verse number="8" style="v" sid="PRO 23:8"/>Your morsel <char style="add">that</char> you have eaten, you will vomit it up, </para>
 <para style="q2" vid="PRO 23:8">and you will ruin your pleasant words! <verse eid="PRO 23:8"/></para>
-<para style="s1">Saying 10</para>
+<para style="s2">Saying 9</para>
 <para style="q1"><verse number="9" style="v" sid="PRO 23:9"/>Do not speak in the ears of a fool, </para>
 <para style="q2" vid="PRO 23:9">for he will despise the wisdom of your words. <verse eid="PRO 23:9"/></para>
-<para style="s1">Saying 11</para>
+<para style="s2">Saying 10</para>
 <para style="q1"><verse number="10" style="v" sid="PRO 23:10"/>Do not remove a boundary of old, </para>
 <para style="q2" vid="PRO 23:10">and do not enter into the fields of the fatherless. <verse eid="PRO 23:10"/></para>
 <para style="q1"><verse number="11" style="v" sid="PRO 23:11"/>For their Redeemer <char style="add">is</char> strong—</para>
 <para style="q2" vid="PRO 23:11">He will contend their dispute against you. <verse eid="PRO 23:11"/></para>
-<para style="s1">Saying 12</para>
+<para style="s2">Saying 11</para>
 <para style="q1"><verse number="12" style="v" sid="PRO 23:12"/>You must bring your heart to discipline, </para>
 <para style="q2" vid="PRO 23:12">and your ears to the words of knowledge. <verse eid="PRO 23:12"/></para>
-<para style="s1">Saying 13</para>
+<para style="s2">Saying 12</para>
 <para style="q1"><verse number="13" style="v" sid="PRO 23:13"/>Do not withhold discipline from a child; </para>
 <para style="q2" vid="PRO 23:13">if you strike him with the rod, he will not die. <verse eid="PRO 23:13"/></para>
 <para style="q1"><verse number="14" style="v" sid="PRO 23:14"/>You strike him with the rod, </para>
 <para style="q2" vid="PRO 23:14">and you will deliver his soul from Sheol. <verse eid="PRO 23:14"/></para>
-<para style="s1">Saying 14</para>
+<para style="s2">Saying 13</para>
 <para style="q1"><verse number="15" style="v" sid="PRO 23:15"/>My son, if your heart is wise, </para>
 <para style="q2" vid="PRO 23:15">my heart will be glad—even I. <verse eid="PRO 23:15"/></para>
 <para style="q1"><verse number="16" style="v" sid="PRO 23:16"/>And my kidneys will exult </para>
 <para style="q2" vid="PRO 23:16">at the speaking of uprightness <char style="add">by</char> your lips. <verse eid="PRO 23:16"/></para>
-<para style="s1">Saying 15</para>
+<para style="s2">Saying 14</para>
 <para style="q1"><verse number="17" style="v" sid="PRO 23:17"/>Do not let your heart be jealous of the sinners, </para>
 <para style="q2" vid="PRO 23:17">but rather in the fear of YHWH all the day. <verse eid="PRO 23:17"/></para>
 <para style="q1"><verse number="18" style="v" sid="PRO 23:18"/>For surely there is a posterity, </para>
 <para style="q2" vid="PRO 23:18">and your hope will not be cut off. <verse eid="PRO 23:18"/></para>
-<para style="s1">Saying 16</para>
+<para style="s2">Saying 15</para>
 <para style="q1"><verse number="19" style="v" sid="PRO 23:19"/>Listen you, my son, and be wise, </para>
 <para style="q2" vid="PRO 23:19">and let your heart walk straight in the way. <verse eid="PRO 23:19"/></para>
 <para style="q1"><verse number="20" style="v" sid="PRO 23:20"/>Not Be among those getting drunk <char style="add">on</char> wine, </para>
 <para style="q2" vid="PRO 23:20">among those being gluttons of flesh to themselves. <verse eid="PRO 23:20"/></para>
 <para style="q1"><verse number="21" style="v" sid="PRO 23:21"/>For the drunkard and the glutton will be dispossessed, </para>
 <para style="q2" vid="PRO 23:21">and drowsiness will clothe <char style="add">them</char> in rags. <verse eid="PRO 23:21"/></para>
-<para style="s1">Saying 17</para>
+<para style="s2">Saying 16</para>
 <para style="q1"><verse number="22" style="v" sid="PRO 23:22"/>Listen to your father, this one begot you, </para>
 <para style="q2" vid="PRO 23:22">and do not despise your mother when she is old. <verse eid="PRO 23:22"/></para>
 <para style="q1"><verse number="23" style="v" sid="PRO 23:23"/>Acquire truth and do not sell <char style="add">it</char>—</para>
@@ -1881,14 +1864,14 @@
 <para style="q2" vid="PRO 23:24">and the one begetting a wise <char style="add">son</char> will be glad in him. <verse eid="PRO 23:24"/></para>
 <para style="q1"><verse number="25" style="v" sid="PRO 23:25"/>Let your father and your mother be glad, </para>
 <para style="q2" vid="PRO 23:25">and let she who bore you rejoice. <verse eid="PRO 23:25"/></para>
-<para style="s1">Saying 18</para>
+<para style="s2">Saying 17</para>
 <para style="q1"><verse number="26" style="v" sid="PRO 23:26"/>My son, give your heart to me, </para>
 <para style="q2" vid="PRO 23:26">and let your eyes delight <char style="add">in</char> my ways. <verse eid="PRO 23:26"/></para>
 <para style="q1"><verse number="27" style="v" sid="PRO 23:27"/>For a prostitute <char style="add">is</char> a deep pit, </para>
 <para style="q2" vid="PRO 23:27">and a strange woman <char style="add">is</char> a narrow well. <note caller="+" style="f"><char style="fr" closed="false">23.27 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">a foreign woman</char><char style="ft" closed="false"> or </char><char style="fq" closed="false">an adultress</char></note><verse eid="PRO 23:27"/></para>
 <para style="q1"><verse number="28" style="v" sid="PRO 23:28"/>She also, like a robber, lies in wait, </para>
 <para style="q2" vid="PRO 23:28">and she increases the treacherous ones among men. <verse eid="PRO 23:28"/></para>
-<para style="s1">Saying 19</para>
+<para style="s2">Saying 18</para>
 <para style="q1"><verse number="29" style="v" sid="PRO 23:29"/>To whom <char style="add">is</char> woe? To whom <char style="add">is</char> sorrow? </para>
 <para style="q2" vid="PRO 23:29">To whom <char style="add">are</char> quarrels? To whom <char style="add">is</char> complaining? </para>
 <para style="q2" vid="PRO 23:29">To whom <char style="add">are</char> wounds without cause? To whom <char style="add">is</char> dullness of eyes? <verse eid="PRO 23:29"/></para>
@@ -1909,69 +1892,69 @@
 <para style="q2" vid="PRO 23:35">I will add to seek it again?” <verse eid="PRO 23:35"/></para>
 <chapter eid="PRO 23"/>
 <chapter number="24" style="c" sid="PRO 24"/>
-<para style="s1">Do Not Envy</para>
-<para style="s1">Saying 20</para>
+<para style="s2">Saying 19</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 24:1"/>Do not be envious of men of evil, </para>
 <para style="q2" vid="PRO 24:1">and do not desire to be with them, <verse eid="PRO 24:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 24:2"/>for their heart devises violence </para>
 <para style="q2" vid="PRO 24:2">and their lips speak trouble. <verse eid="PRO 24:2"/></para>
-<para style="s1">Saying 21</para>
+<para style="s2">Saying 20</para>
 <para style="q1"><verse number="3" style="v" sid="PRO 24:3"/>By wisdom a house is built, </para>
 <para style="q2" vid="PRO 24:3">and by understanding it is established, <verse eid="PRO 24:3"/></para>
 <para style="q1"><verse number="4" style="v" sid="PRO 24:4"/>and by knowledge the rooms are filled </para>
 <para style="q2" vid="PRO 24:4">with all precious pleasant wealth. <verse eid="PRO 24:4"/></para>
-<para style="s1">Saying 22</para>
+<para style="s2">Saying 21</para>
 <para style="q1"><verse number="5" style="v" sid="PRO 24:5"/>A man of wisdom <char style="add">is</char> strong;<note caller="+" style="f"><char style="fr" closed="false">24.5 </char><char style="ft" closed="false"> LXX </char><char style="fq" closed="false">The wise are mightier than the strong</char></note> </para>
 <para style="q2" vid="PRO 24:5">and a man of knowledge strengthens power; <verse eid="PRO 24:5"/></para>
 <para style="q1"><verse number="6" style="v" sid="PRO 24:6"/>for by wise counsel you can fashion for yourself the battle, </para>
 <para style="q2" vid="PRO 24:6">and victory <char style="add">is</char> in a multitude counselors. <verse eid="PRO 24:6"/></para>
-<para style="s1">Saying 23</para>
+<para style="s2">Saying 22</para>
 <para style="q1"><verse number="7" style="v" sid="PRO 24:7"/>Wisdom <char style="add">is</char> high for a fool; </para>
 <para style="q2" vid="PRO 24:7">in the gate he does not open his mouth. <verse eid="PRO 24:7"/></para>
-<para style="s1">Saying 24</para>
+<para style="s2">Saying 23</para>
 <para style="q1"><verse number="8" style="v" sid="PRO 24:8"/>One planning to do evil, </para>
 <para style="q2" vid="PRO 24:8">they will call him an owner of schemes. <verse eid="PRO 24:8"/></para>
 <para style="q1"><verse number="9" style="v" sid="PRO 24:9"/>The plotting of foolishness <char style="add">is</char> sin, </para>
 <para style="q2" vid="PRO 24:9">and an abomination to man <char style="add">is</char> one mocking. <verse eid="PRO 24:9"/></para>
-<para style="s1">Saying 25</para>
+<para style="s2">Saying 24</para>
 <para style="q1"><verse number="10" style="v" sid="PRO 24:10"/><char style="add">If</char> you slacken in the day of distress, </para>
 <para style="q2" vid="PRO 24:10"><char style="add">then</char> narrow <char style="add">is</char> your strength. <verse eid="PRO 24:10"/></para>
+<para style="b" />
+<para style="s2">Saying 25</para>
 <para style="q1"><verse number="11" style="v" sid="PRO 24:11"/>Deliver those being led away to death, </para>
 <para style="q2" vid="PRO 24:11">and those stumbling to the slaughter, if only you would hold back. <verse eid="PRO 24:11"/></para>
 <para style="q1"><verse number="12" style="v" sid="PRO 24:12"/>If you say, “Behold we did not know this,” </para>
 <para style="q2" vid="PRO 24:12">does not the One weighing hearts Himself know <char style="add">it</char>, </para>
 <para style="q1" vid="PRO 24:12">and the One watching over your soul Himself know it? </para>
 <para style="q2" vid="PRO 24:12">And He has rendered to each man according to his work. <verse eid="PRO 24:12"/></para>
-<para style="s1">Saying 26</para>
+<para style="s2">Saying 26</para>
 <para style="q1"><verse number="13" style="v" sid="PRO 24:13"/>Eat honey, my son, for <char style="add">it is</char> good, </para>
 <para style="q2" vid="PRO 24:13">and the honeycomb <char style="add">is</char> sweet upon your palate. <verse eid="PRO 24:13"/></para>
 <para style="q1"><verse number="14" style="v" sid="PRO 24:14"/>Know that wisdom <char style="add">is</char> thus to your soul; </para>
 <para style="q2" vid="PRO 24:14">if you have found <char style="add">it</char>, then there is a posterity, </para>
 <para style="q2" vid="PRO 24:14">and your hope will not be cut off. <verse eid="PRO 24:14"/></para>
-<para style="s1">Saying 27</para>
+<para style="s2">Saying 27</para>
 <para style="q1"><verse number="15" style="v" sid="PRO 24:15"/>Do not lie in wait like a wicked one against the abode of the righteous; </para>
 <para style="q2" vid="PRO 24:15">do not spoil his resting place; <verse eid="PRO 24:15"/></para>
 <para style="q1"><verse number="16" style="v" sid="PRO 24:16"/>for seven times the righteous may fall and rise up, </para>
 <para style="q2" vid="PRO 24:16">and the wicked shall stumble into evil. <verse eid="PRO 24:16"/></para>
-<para style="s1">Saying 28</para>
+<para style="s2">Saying 28</para>
 <para style="q1"><verse number="17" style="v" sid="PRO 24:17"/>At the falling of your enemy, you should not be glad, </para>
 <para style="q2" vid="PRO 24:17">and in his stumbling do not let your heart rejoice, <verse eid="PRO 24:17"/></para>
 <para style="q1"><verse number="18" style="v" sid="PRO 24:18"/>lest YHWH should see and <char style="add">it be</char> evil in His eyes, </para>
 <para style="q2" vid="PRO 24:18">and He turns away His anger from him. <verse eid="PRO 24:18"/></para>
-<para style="s1">Saying 29</para>
+<para style="s2">Saying 29</para>
 <para style="q1"><verse number="19" style="v" sid="PRO 24:19"/>You must not fret at the evildoers, </para>
 <para style="q2" vid="PRO 24:19">and do not be envious of the wicked, <verse eid="PRO 24:19"/></para>
 <para style="q1"><verse number="20" style="v" sid="PRO 24:20"/>for there is no posterity for an evil one, </para>
 <para style="q2" vid="PRO 24:20"><char style="add">and</char> the lamp of the wicked ones will be extinguished. <verse eid="PRO 24:20"/></para>
-<para style="s1">Saying 30</para>
+<para style="s2">Saying 30</para>
 <para style="q1"><verse number="21" style="v" sid="PRO 24:21"/>Fear YHWH, my son, and the king; </para>
 <para style="q2" vid="PRO 24:21">do not pledge yourself with ones who change, <verse eid="PRO 24:21"/></para>
 <para style="q1"><verse number="22" style="v" sid="PRO 24:22"/>for suddenly their downfall will arise, </para>
 <para style="q2" vid="PRO 24:22">and the ruin of them both—who knows? <verse eid="PRO 24:22"/></para>
 <para style="b" />
-<para style="ms2">Words of the Wise Vol. II</para>
+<para style="ms2">Words of the Wise, Vol. II</para>
 <para style="mr">(24:23–34)</para>
-<para style="s1">Further Sayings of the Wise</para>
 <para style="m"><verse number="23" style="v" sid="PRO 24:23"/>These also are of the wise ones: </para>
 <para style="q1" vid="PRO 24:23">Recognizing faces in judgment </para>
 <para style="q2" vid="PRO 24:23"><char style="add">is</char> not good. <verse eid="PRO 24:23"/></para>
@@ -2006,7 +1989,6 @@
 <chapter number="25" style="c" sid="PRO 25"/>
 <para style="ms1">Collection of Solomon II</para>
 <para style="mr">(25:1–29:27)</para>
-<para style="s1">More Proverbs of Solomon</para>
 <para style="m"><verse number="1" style="v" sid="PRO 25:1"/>These also <char style="add">are</char> proverbs of Solomon, which the men of Hezekiah king of Judah copied down: <verse eid="PRO 25:1"/></para>
 <para style="b" />
 <para style="q1"><verse number="2" style="v" sid="PRO 25:2"/>The glory of God <char style="add">is</char> to conceal a matter, </para>
@@ -2089,7 +2071,6 @@
 <para style="q2" vid="PRO 25:28"><char style="add">is</char> a man who <char style="add">is</char> without restraint to his spirit. <verse eid="PRO 25:28"/></para>
 <chapter eid="PRO 25"/>
 <chapter number="26" style="c" sid="PRO 26"/>
-<para style="s1">Similitudes and Instructions</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 26:1"/>Like the snow in the summer, and like the rain in the harvest, </para>
 <para style="q2" vid="PRO 26:1">so honor is not fitting for a fool. <verse eid="PRO 26:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 26:2"/>Like the sparrow in fluttering, like the swallow in flying, </para>
@@ -2152,8 +2133,6 @@
 <para style="q2" vid="PRO 26:28">and a smooth mouth causes ruin. <verse eid="PRO 26:28"/></para>
 <chapter eid="PRO 26"/>
 <chapter number="27" style="c" sid="PRO 27"/>
-<para style="s1">Do Not Boast about Tomorrow</para>
-<para style="r">(James 4:13–17)</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 27:1"/>Do not boast about tomorrow </para>
 <para style="q2" vid="PRO 27:1">for, you do not know what a day will bring forth. <verse eid="PRO 27:1"/></para>
 <para style="b" />
@@ -2234,7 +2213,6 @@
 <para style="q2" vid="PRO 27:27">for the food of your house and the life of your maidservants. <verse eid="PRO 27:27"/></para>
 <chapter eid="PRO 27"/>
 <chapter number="28" style="c" sid="PRO 28"/>
-<para style="s1">The Boldness of the Righteous</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 28:1"/>The wicked flee and no one is pursuing, </para>
 <para style="q2" vid="PRO 28:1">and the righteous are confident as a young lion. <verse eid="PRO 28:1"/></para>
 <para style="b" />
@@ -2320,7 +2298,6 @@
 <para style="q2" vid="PRO 28:28">and with their perishing the righteous multiply. <verse eid="PRO 28:28"/></para>
 <chapter eid="PRO 28"/>
 <chapter number="29" style="c" sid="PRO 29"/>
-<para style="s1">The Flourishing of the Righteous</para>
 <para style="q1"><verse number="1" style="v" sid="PRO 29:1"/>A man often reproved hardening the neck, </para>
 <para style="q2" vid="PRO 29:1">suddenly will be broken, and there is no healing. <verse eid="PRO 29:1"/></para>
 <para style="b" />
@@ -2405,7 +2382,6 @@
 <chapter number="30" style="c" sid="PRO 30"/>
 <para style="ms2">Words of Agur</para>
 <para style="mr">(30:1–33)</para>
-<para style="s1">The Words of Agur</para>
 <para style="m"><verse number="1" style="v" sid="PRO 30:1"/>The words of Agur son of Jakeh—the burden. An utterance of the strong man to Ithiel; to Ithiel and Ucal.<note caller="+" style="f"><char style="fr" closed="false">30.1 </char><char style="ft" closed="false"> Or </char><char style="fq" closed="false">declared to Ithiel: “I am weary, O God, and am consumed.</char><char style="ft" closed="false"> (revocalizations)</char></note> <verse eid="PRO 30:1"/></para>
 <para style="q1"><verse number="2" style="v" sid="PRO 30:2"/>“Surely I <char style="add">am</char> more brutish than man, </para>
 <para style="q2" vid="PRO 30:2">and the understanding of man <char style="add">is</char> not unto me. <verse eid="PRO 30:2"/></para>
@@ -2498,7 +2474,6 @@
 <chapter number="31" style="c" sid="PRO 31"/>
 <para style="ms2">Words of Lemuel</para>
 <para style="mr">(31:1–9)</para>
-<para style="s1">The Sayings for King Lemuel</para>
 <para style="m"><verse number="1" style="v" sid="PRO 31:1"/>The words of Lemuel the king—the burden that his mother taught him: <verse eid="PRO 31:1"/></para>
 <para style="b" />
 <para style="q1"><verse number="2" style="v" sid="PRO 31:2"/>What, O my son? </para>
@@ -2522,9 +2497,8 @@
 <para style="q1"><verse number="9" style="v" sid="PRO 31:9"/>Open your mouth, judge with righteousness, </para>
 <para style="q2" vid="PRO 31:9">and plead the cause of the poor one and needy one. <verse eid="PRO 31:9"/></para>
 <para style="b" />
-<para style="ms2">Acrostic Poem of Lemuel's Mother</para>
+<para style="ms2">Acrostic Poem of Lemuel’s Mother</para>
 <para style="mr">(31:10–31)</para>
-<para style="s1">The Virtues of a Noble Woman</para>
 <para style="q1"><verse number="10" style="v" sid="PRO 31:10"/>A wife<note caller="+" style="f"><char style="fr" closed="false">31.10 </char><char style="ft" closed="false"> Verses 10–31 are an acrostic poem, each verse beginning with the successive letters of the Hebrew alphabet.</char></note> of worth, who can find <char style="add">her</char>? </para>
 <para style="q2" vid="PRO 31:10">And far above rubies <char style="add">is</char> her value. <verse eid="PRO 31:10"/></para>
 <para style="b" />
