@@ -240,6 +240,10 @@ main.text :is(.usfm-mr,.usfm-sr,.usfm-r) a:hover{color:inherit;text-decoration:n
    raised 0.679-0.4089=0.2701em of the body. `top` is in the number's own em
    (.58 of the body), i.e. 0.2701/0.58=0.4657em. */
 .usfm-v{color:var(--accent);padding:0 .12em 0 .2em;font-weight:600;font-family:var(--sans);font-size:.58em;line-height:0;vertical-align:baseline;position:relative;top:calc(0.705em - 0.679em / 0.58)}
+/* Mobile browsers inflate text automatically, especially in landscape (Kevin 30 Dec).
+   Keep Scripture and its verse numbers at the reader's own font sizes; the numbers
+   remain .58em of the surrounding verse text. Pinch zoom is unaffected. */
+main.text,main.text :is(.usfm-v,.usfm-va),.page > section.notes{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .usfm-va{font-family:var(--sans)}
 .usfm-va{padding-right:.12em}
 /* Notes: a separate block below the text */
@@ -380,10 +384,11 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 .panel-sec-row .panel-cell.nt{align-items:flex-start}
 .panel-sec-row .panel-cell a{padding:0}
 .panel-sec{font-size:.54rem;letter-spacing:.02em;text-transform:uppercase;color:#fff;font-weight:600;margin:0}
-.panel-row{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}
+.panel-row{display:grid;grid-template-columns:1fr 1fr;column-gap:1.3rem}
+.panel-cell{line-height:1.6rem}
 .panel-cell.ot{text-align:right}
 .panel-cell.nt{text-align:left}
-.panel-cell a{display:inline-block;padding:.2rem 0;text-decoration:none;line-height:1.3}
+.panel-cell a{display:inline-block;padding:.2rem 0;text-decoration:none;line-height:1.6}
 .panel-cell.ot a{color:var(--tan)}
 .panel-cell.nt a{color:var(--gold)}
 .panel-cell.off a{visibility:hidden}
@@ -674,6 +679,8 @@ body.read-pages main.text{
   body.read-split .site{display:none}
   body.read-split main.text{
     height:calc(100dvh - var(--bar) - 5rem);
+    /* Fill the first column to the bottom before using the second (Kevin 30 Dec). */
+    column-fill:auto;
     column-gap:3rem;
     /* same ink bleed room as Page view; the 3rem gap between pages is wider
        than both bleeds, so neighbouring pages never touch the pane edge. */
