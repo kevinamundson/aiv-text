@@ -1350,7 +1350,15 @@
     });
   }
   function isSectionHeading(el, type, name) {
-    return el && el.classList && el.classList.contains("usfm-" + type) && el.textContent.trim() === name;
+    if (!el || !el.classList || !el.classList.contains("usfm-" + type)) return false;
+    /* Footnote markers are not part of the section title (Proverbs 1:7). */
+    var text = el.textContent;
+    if (el.querySelector("a.fn-call")) {
+      var copy = el.cloneNode(true);
+      copy.querySelectorAll("a.fn-call").forEach(function (a) { a.remove(); });
+      text = copy.textContent;
+    }
+    return text.trim() === name;
   }
   /* Extract a slice of a chapter's main.text. fromSec: start at the section
      heading with this type and text (inclusive); null = from the start.
