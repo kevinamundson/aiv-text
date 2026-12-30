@@ -388,7 +388,7 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 .panel-cell{line-height:1.6rem}
 .panel-cell.ot{text-align:right}
 .panel-cell.nt{text-align:left}
-.panel-cell a{display:inline-block;padding:.2rem 0;text-decoration:none;line-height:1.3}
+.panel-cell a{display:inline-block;padding:.2rem 0;text-decoration:none;line-height:1.6}
 .panel-cell.ot a{color:var(--tan)}
 .panel-cell.nt a{color:var(--gold)}
 .panel-cell.off a{visibility:hidden}
