@@ -384,7 +384,8 @@ body.panel-open .page{transform:translateX(min(6rem,12vw))}
 .panel-sec-row .panel-cell.nt{align-items:flex-start}
 .panel-sec-row .panel-cell a{padding:0}
 .panel-sec{font-size:.54rem;letter-spacing:.02em;text-transform:uppercase;color:#fff;font-weight:600;margin:0}
-.panel-row{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}
+.panel-row{display:grid;grid-template-columns:1fr 1fr;column-gap:1.3rem}
+.panel-cell{line-height:1.6rem}
 .panel-cell.ot{text-align:right}
 .panel-cell.nt{text-align:left}
 .panel-cell a{display:inline-block;padding:.2rem 0;text-decoration:none;line-height:1.3}
