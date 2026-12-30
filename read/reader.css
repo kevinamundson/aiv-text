@@ -240,6 +240,10 @@ main.text :is(.usfm-mr,.usfm-sr,.usfm-r) a:hover{color:inherit;text-decoration:n
    raised 0.679-0.4089=0.2701em of the body. `top` is in the number's own em
    (.58 of the body), i.e. 0.2701/0.58=0.4657em. */
 .usfm-v{color:var(--accent);padding:0 .12em 0 .2em;font-weight:600;font-family:var(--sans);font-size:.58em;line-height:0;vertical-align:baseline;position:relative;top:calc(0.705em - 0.679em / 0.58)}
+/* Mobile browsers inflate text automatically, especially in landscape (Kevin 30 Dec).
+   Keep Scripture and its verse numbers at the reader's own font sizes; the numbers
+   remain .58em of the surrounding verse text. Pinch zoom is unaffected. */
+main.text,main.text :is(.usfm-v,.usfm-va),.page > section.notes{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .usfm-va{font-family:var(--sans)}
 .usfm-va{padding-right:.12em}
 /* Notes: a separate block below the text */
@@ -674,6 +678,8 @@ body.read-pages main.text{
   body.read-split .site{display:none}
   body.read-split main.text{
     height:calc(100dvh - var(--bar) - 5rem);
+    /* Fill the first column to the bottom before using the second (Kevin 30 Dec). */
+    column-fill:auto;
     column-gap:3rem;
     /* same ink bleed room as Page view; the 3rem gap between pages is wider
        than both bleeds, so neighbouring pages never touch the pane edge. */
